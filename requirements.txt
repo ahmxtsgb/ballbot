@@ -1,0 +1,11 @@
+numpy>=1.26,<3
+scipy>=1.11
+librosa>=0.10.2
+soundfile>=0.12
+opencv-python-headless>=4.9
+Pillow>=10
+cairocffi>=1.6
+requests>=2.31
+mutagen>=1.47
+gdown>=5.1
+shazamio>=0.7

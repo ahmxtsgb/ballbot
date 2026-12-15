@@ -1,0 +1,122 @@
+# Nightly job: next songs -> 2 videos each (justliftballs look + black-hole look) -> scheduled on TikTok via Zernio
+# for tomorrow -> previews + summary in Telegram -> reach check.   python -m bot.daily [--test]
+import os, sys, shutil, random, hashlib, subprocess, fcntl, time, datetime as dt
+from .common import P, ROOT, DRY, TZNAME, ACCOUNTS, NAMES, log, now, load, state, song_by_id, label, send, send_video, esc
+sys.path.insert(0, os.path.join(ROOT, 'engine'))
+import run_song
+from . import zernio, captions, songid, monitor
+
+WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+
+
+def pick(st, k):
+    out, refilled = [], False
+    while len(out) < k:
+        if st['priority']: sid = st['priority'].pop(0)
+        else:
+            if not st['queue']:
+                if refilled or not st['songs']: break
+                st['queue'] = [s['id'] for s in st['songs'] if s.get('fails', 0) < 2]; st['cycle'] += 1; refilled = True
+                send(f"🔁 Alle Songs sind durch – Runde {st['cycle']} startet wieder bei Song 1 (mit neuen Flugbahnen und Farben).")
+                if not st['queue']: break
+            sid = st['queue'].pop(0)
+        s = song_by_id(st, sid)
+        if s and s.get('fails', 0) < 2 and sid not in out: out.append(sid)
+    return out
+
+
+def preview(src):
+    dst = src[:-4] + '_preview.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30',
+                    '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst], check=True)
+    return dst
+
+
+def cleanup():
+    lim = time.time() - 2 * 86400
+    for base, days in ((P('work'), 2), (P('out'), 10)):
+        for d in os.listdir(base):
+            p = os.path.join(base, d)
+            if os.path.getmtime(p) < time.time() - days * 86400: shutil.rmtree(p, ignore_errors=True) if os.path.isdir(p) else os.remove(p)
+
+
+def run(test=False):
+    lk = open(P('daily.lock'), 'w')
+    try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: send('⏳ Es läuft gerade schon ein Durchgang.'); return
+    with state() as st:
+        if st['paused'] and not test: send('⏸ Pausiert – für morgen wird nichts geplant. /weiter schaltet es wieder ein.'); return
+        if not st['songs']: send('⚠️ Ich habe noch keine Songs. Schick mir welche (oder einen Google-Drive-Link zu einer ZIP).'); return
+        n = 1 if test else len(st['times'])
+        picks = (st['priority'] + st['queue'] + [s['id'] for s in st['songs']])[:1] if test else pick(st, n + 2)
+        cycle, pal0, times, offs = st['cycle'], st['pal_i'], list(st['times']), st['offset_min']
+        songs = {sid: dict(song_by_id(st, sid)) for sid in picks}
+    day = (now() + dt.timedelta(days=1)).date()
+    tag = day.isoformat() + ('-test' if test else '')
+    day_dir = P('work', tag); out_dir = P('out', tag); os.makedirs(out_dir, exist_ok=True)
+    send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n} Song(s) × 2 Videos für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {6 * n} Min.")
+    done, failed = [], []
+    for sid in picks:
+        if len(done) >= n: break
+        s = songs[sid]; t0 = time.time()
+        try:
+            res = run_song.run(s['file'], os.path.join(day_dir, sid), ('balls', 'bruv'), theme_idx=pal0 + len(done), do_render=True,
+                               a0_shift=0.37 * ((cycle - 1) % 5), avoid_w0=s.get('last_w0') if cycle > 1 else None)
+            bad = [v for v in ('balls', 'bruv') if not (res['variants'][v].get('ok') and res['variants'][v].get('video'))]
+            if bad: raise RuntimeError('Timing-Prüfung nicht bestanden (' + ', '.join(bad) + ')')
+            if not s.get('idtried'):
+                s['title'], s['artist'] = songid.identify(s['file'], s.get('orig')); s['idtried'] = True
+            done.append((sid, res)); log.info('song %s ok in %.0fs', sid, time.time() - t0)
+        except Exception as e:
+            log.exception('song %s failed', sid); failed.append((sid, str(e)[:160]))
+    rnd = random.Random(tag); lines, post_err = [], []
+    for i, (sid, res) in enumerate(done):
+        s = songs[sid]; hh, mm = map(int, times[i % len(times)].split(':'))
+        base_t = dt.datetime.combine(day, dt.time(hh, mm)); slot = []
+        for v in ('balls', 'bruv'):
+            when = base_t + (dt.timedelta(minutes=rnd.randint(*offs)) if v == 'bruv' else dt.timedelta(0))
+            cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}')
+            final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4'); shutil.copy(res['variants'][v]['video'], final)
+            status = '🧪'
+            if not test:
+                try:
+                    url = zernio.upload(final)
+                    zernio.schedule(ACCOUNTS[v], url, cap, when, TZNAME, hashlib.sha1(f'{tag}|{i}|{v}|{sid}'.encode()).hexdigest())
+                    status = '✅'
+                except Exception as e:
+                    status = '❌'; post_err.append(f'{NAMES[v]} {when:%H:%M}: {esc(str(e)[:160])}'); log.exception('post failed')
+            slot.append(f'{status} {NAMES[v]} {when:%H:%M}')
+            try: send_video(preview(final), f"{'🧪 TEST · ' if test else ''}{NAMES[v]} · {WD[day.weekday()]} {when:%H:%M}\n{cap}")
+            except Exception: log.exception('preview failed')
+        lines.append(f"{i + 1}) <b>{esc(label(s))}</b>\n    " + ' · '.join(slot))
+    if not test:
+        with state() as st:
+            for sid, res in done:
+                s = song_by_id(st, sid)
+                if s:
+                    s.update(uses=s.get('uses', 0) + 1, last_w0=res['w0'], last_used=day.isoformat(), title=songs[sid].get('title'),
+                             artist=songs[sid].get('artist'), idtried=True)
+            for sid, _ in failed:
+                s = song_by_id(st, sid)
+                if s: s['fails'] = s.get('fails', 0) + 1
+            unused = [sid for sid in picks if sid not in [d[0] for d in done] + [f[0] for f in failed]]
+            st['queue'][:0] = unused
+            st['pal_i'] = pal0 + len(done)
+            st['last_run'] = now().isoformat(timespec='minutes')
+            st['history'] = (st['history'] + [dict(day=day.isoformat(), songs=[d[0] for d in done], failed=[f[0] for f in failed])])[-200:]
+            left = len(st['queue']); tot = len(st['songs']); cyc = st['cycle']
+    msg = f"{'🧪 Testlauf fertig (nichts gepostet)' if test else '📅 Geplant für ' + WD[day.weekday()] + f' {day:%d.%m.}'}:\n\n" + '\n'.join(lines or ['– nichts –'])
+    if failed: msg += '\n\n⚠️ Übersprungen: ' + ', '.join(esc(label(songs[sid])) + f' ({esc(e)})' for sid, e in failed)
+    if post_err: msg += '\n\n❌ Posten fehlgeschlagen:\n' + '\n'.join(post_err)
+    if not test: msg += f'\n\n🎵 Sammlung: {tot} Songs · Runde {cyc} · noch {left} in dieser Runde'
+    if not test and len(done) < n: msg += f'\n⚠️ Nur {len(done)} von {n} Songs geschafft.'
+    send(msg)
+    if not test:
+        try: monitor.check()
+        except Exception: log.exception('monitor failed')
+    try: cleanup()
+    except Exception: log.exception('cleanup failed')
+
+
+if __name__ == '__main__':
+    run(test='--test' in sys.argv)

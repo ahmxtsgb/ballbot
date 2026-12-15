@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+# One song -> analysed, best part picked, timeline written, solver-checked, rendered (one video per variant).
+import sys, os, json, subprocess, re, shutil, argparse
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from analyze import analyze
+from director import Song, choose_window, build
+PY = sys.executable; R30 = os.path.join(HERE, 'render30.py')
+VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'), 'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space')}
+THEMES = ['purple', 'iceblue', 'gold', 'synth', 'glass', 'fire']
+
+
+def cut(src, out, w0, dur):
+    af = 'afade=t=in:st=0:d=0.06' if w0 > 0.01 else 'anull'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{w0:.3f}', '-t', f'{dur:.3f}', '-i', src, '-af', af,
+                    '-ar', '44100', '-ac', '2', out], check=True)
+
+
+def window_analysis(A, wd, w0, w1):
+    import librosa
+    y, sr = librosa.load(os.path.join(wd, 'song.wav'), sr=22050); hop = 256
+    rms = librosa.feature.rms(y=y, hop_length=hop)[0]; tr = librosa.frames_to_time(np.arange(len(rms)), sr=sr, hop_length=hop)
+    sel = lambda a: [float(x - w0) for x in a if w0 - 0.5 <= x <= w1 + 0.6]
+    json.dump(dict(onsets=sel(A['onsets']), rms_t=tr.tolist(), rms=rms.tolist(), beats=[x + 0.02 for x in sel(A['beats'])],
+                   accents=sel(A['accents'])), open(os.path.join(wd, 'analysis.json'), 'w'))
+
+
+def solve(wd):
+    r = subprocess.run([PY, R30, 'info'], cwd=wd, capture_output=True, text=True)
+    if r.returncode != 0: return None, (r.stderr + r.stdout)[-600:]
+    lines = [l for l in r.stdout.splitlines() if l.startswith('[')]
+    pat = r'\((?:np\.float64\()?([\d.]+)\)?,\s*(\d+),\s*(?:np\.float64\()?([\d.]+)\)?\)'
+    return ([(float(a), int(b), float(c)) for a, b, c in re.findall(pat, lines[-1])] if lines else []), None
+
+
+def check(cfg, st):
+    times = [s[0] for s in st]; hit = lambda T: any(abs(x - T) < 0.03 for x in times)
+    outs = [p[1] for p in cfg['PHASES'] if p[0] == 'out']; acc = [a for a in cfg['ACC_ONLY'] if a < 900]
+    return [o for o in outs if not hit(o)], [a for a in acc if not hit(a)], not hit(cfg['E_T'])
+
+
+def fit(wd, cfg, log):
+    """Write cfg, run the solver, repair until every drop, accent and the final escape is hit."""
+    st = None
+    for it in range(8):
+        json.dump(cfg, open(os.path.join(wd, 'cfg.json'), 'w'))
+        st, err = solve(wd)
+        if st is None:
+            m = re.search(r'no solution at t=([\d.]+)', err or ''); tt = float(m.group(1)) if m else -1
+            acc = [a for a in cfg['ACC_ONLY'] if a < 900]; nxt = [a for a in acc if a > tt]
+            if nxt: acc.remove(min(nxt)); cfg['ACC_ONLY'] = acc or [999.0]; log.append(f'solver stuck at {tt:.2f}: dropped accent')
+            else: cfg['a0'] = round(cfg.get('a0', -1.1) + 0.37, 3); log.append(f'solver stuck at {tt:.2f}: new start angle')
+            continue
+        md, ma, me = check(cfg, st)
+        if not (md or ma or me): log.append(f'all targets hit after {it} repairs'); return cfg, st, True
+        if ma: cfg['ACC_ONLY'] = [a for a in cfg['ACC_ONLY'] if a not in ma] or [999.0]; log.append(f'missed accents {ma}: removed')
+        for o in md:
+            prev = [h for h in cfg['HOLDS'] if h[0] < o]
+            acc_b = [a for a in cfg['ACC_ONLY'] if a < 900 and o - 1.6 < a < o]
+            if acc_b: cfg['ACC_ONLY'] = [a for a in cfg['ACC_ONLY'] if a not in acc_b] or [999.0]; log.append(f'missed drop {o}: removed accents before')
+            elif prev and prev[-1][1] - prev[-1][0] > 0.9:
+                h = prev[-1]; h[1] = round(h[0] + 0.75 * (h[1] - h[0]), 3); log.append(f'missed drop {o}: shortened hold {h}')
+            else: cfg['a0'] = round(cfg.get('a0', -1.1) - 0.29, 3); log.append(f'missed drop {o}: new start angle')
+        if me and not md:
+            cfg['ACC_ONLY'] = [a for a in cfg['ACC_ONLY'] if not (cfg['E_T'] - 1.3 < a < cfg['E_T'])] or [999.0]
+            log.append('missed final escape: cleared accents before it')
+    return cfg, st, False
+
+
+def render(wd, out, skin=None):
+    script = os.path.join(HERE, 'skin_space.py') if skin == 'space' else R30
+    subprocess.run([PY, R30, 'audio'], cwd=wd, check=True, capture_output=True)
+    ps = [subprocess.Popen([PY, script, 'part', str(k), '2'], cwd=wd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) for k in range(2)]
+    for p in ps:
+        _, e = p.communicate()
+        if p.returncode != 0: raise RuntimeError(e.decode()[-500:])
+    open(os.path.join(wd, 'l.txt'), 'w').write('file p21_0.mp4\nfile p21_1.mp4\n')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-i', 'l.txt', '-i', 'audio_fx.wav', '-c:v', 'copy', '-c:a', 'aac',
+                    '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], cwd=wd, check=True)
+
+
+def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixed=None, a0_shift=0.0, avoid_w0=None):
+    os.makedirs(wd, exist_ok=True)
+    A = analyze(song, cache=os.path.join(wd, 'full_feat.npz')); S = Song(A)
+    w0, ET, drops, hook = choose_window(S, fixed=fixed, avoid=avoid_w0)
+    tl, w0 = build(S, w0, ET, drops, hook)
+    base = json.load(open(os.path.join(HERE, 'base_cfg.json')))
+    res = dict(song=os.path.basename(song), w0=round(w0, 3), length=tl['T_END'], tempo=round(S.tempo, 1),
+               drops=[p[1] for p in tl['PHASES'] if p[0] == 'out'], variants={})
+    for vn in variants:
+        V = VARIANTS[vn]; vd = os.path.join(wd, vn); os.makedirs(vd, exist_ok=True)
+        if vn == variants[0]:
+            cut(song, os.path.join(vd, 'song.wav'), w0, tl['T_END'] + 0.6); window_analysis(A, vd, w0, w0 + tl['T_END'])
+        else:
+            for f in ('song.wav', 'analysis.json', 'feat.npz', 'eq.npz'):
+                src = os.path.join(wd, variants[0], f)
+                if os.path.exists(src): shutil.copy(src, vd)
+        cfg = dict(base); cfg.update(json.loads(json.dumps(tl)))
+        cfg['a0'] = round(V['a0'] + a0_shift, 3); cfg['gn'] = round(tl['gn'] + V['dgn'], 3)
+        cfg['THEMES'] = [[0.0, V['theme'] or THEMES[theme_idx % len(THEMES)]]]
+        cfg['space_pal'] = ['ember', 'aqua', 'rose'][theme_idx % 3]
+        log = []; cfg, st, ok = fit(vd, cfg, log)
+        info = dict(ok=ok, log=log, streaks=[(round(a, 2), b, round(c, 2)) for a, b, c in (st or [])])
+        if do_render and st:
+            out = os.path.abspath(os.path.join(wd, f'{vn}.mp4')); render(vd, out, V.get('skin')); info['video'] = out
+        res['variants'][vn] = info
+    json.dump(res, open(os.path.join(wd, 'result.json'), 'w'), indent=1)
+    return res
+
+
+if __name__ == '__main__':
+    ap = argparse.ArgumentParser(); ap.add_argument('song'); ap.add_argument('workdir')
+    ap.add_argument('--variants', default='balls,bruv'); ap.add_argument('--theme', type=int, default=0)
+    ap.add_argument('--render', action='store_true'); ap.add_argument('--fixed', default=None)
+    a = ap.parse_args()
+    fx = tuple(float(x) for x in a.fixed.split(',')) if a.fixed else None
+    r = run(a.song, a.workdir, tuple(a.variants.split(',')), a.theme, a.render, fx)
+    print(json.dumps(r))

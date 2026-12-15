@@ -1,0 +1,43 @@
+{
+"lscale": 1.0,
+"shake": 0.6,
+"sparks": 0.4,
+"punch": 1.0,
+"freeze": 0.0,
+"slowmo": 1.0,
+"roll": 0.0,
+"chroma": 0,
+"flash": 0.6,
+"zoom": 0.0,
+"multiball": false,
+"sfx": 0.0,
+"duck": 0.0,
+"hookL": 35,
+"leaves": false,
+"font": 118,
+"ball_rainbow": true,
+"smooth": false,
+"zoom_all": false,
+"colorflood": false,
+"eq": false,
+"ripples": false,
+"liquid": false,
+"warp": false,
+"viz": false,
+"notes": null,
+"count_rings": true,
+"flight_max": 3.2,
+"START_COUNT": 1000,
+"COUNTDOWN": [],
+"THEMES": [
+[
+0.0,
+"pastel"
+]
+],
+"gn": 2.2,
+"v0": 4.0,
+"spmax": 8.5,
+"spmin": 3.0,
+"HOOK": null
+}
