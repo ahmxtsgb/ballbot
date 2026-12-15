@@ -40,9 +40,18 @@ def download_link(url):
     """Downloads a shared link into a temp dir, returns the list of files."""
     tmp = tempfile.mkdtemp(dir=P('work'))
     if 'drive.google.com' in url or 'docs.google.com' in url:
-        import gdown
-        if '/folders/' in url: gdown.download_folder(url, output=tmp, quiet=True, use_cookies=False)
-        else: gdown.download(url, output=tmp + '/', quiet=True, fuzzy=True)
+        import gdown, time
+        last = None
+        for i in range(6):                       # unstable connections: retry and continue where it stopped
+            try:
+                if '/folders/' in url: gdown.download_folder(url, output=tmp, quiet=True, use_cookies=False, resume=True)
+                else:
+                    out = os.path.join(tmp, 'drive_download.zip') if i == 0 or not os.listdir(tmp) else os.path.join(tmp, sorted(os.listdir(tmp))[0])
+                    gdown.download(url, output=out, quiet=True, fuzzy=True, resume=True)
+                last = None; break
+            except Exception as e:
+                last = e; log.warning('drive download try %d: %s', i + 1, e); time.sleep(10 * (i + 1))
+        if last: raise last
     else:
         if 'dropbox.com' in url: url = re.sub(r'([?&])dl=0', r'\1dl=1', url) + ('' if 'dl=1' in url else ('&' if '?' in url else '?') + 'dl=1')
         with requests.get(url, stream=True, timeout=120) as r:
