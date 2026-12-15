@@ -8,4 +8,3 @@ cairocffi>=1.6
 requests>=2.31
 mutagen>=1.47
 gdown>=5.1
-shazamio>=0.7

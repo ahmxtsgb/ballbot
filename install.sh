@@ -13,6 +13,7 @@ echo "== 2/5 Python-Umgebung =="
 python3 -m venv "$APP/venv"
 "$APP/venv/bin/pip" install -q --upgrade pip wheel
 "$APP/venv/bin/pip" install -q -r "$APP/requirements.txt"
+"$APP/venv/bin/pip" install -q shazamio || echo "(Songerkennung optional – übersprungen)"
 echo "== 3/5 Schriften =="
 mkdir -p /usr/local/share/fonts/ballbot "$DATA" && cp "$APP"/fonts/* /usr/local/share/fonts/ballbot/ && fc-cache -f >/dev/null
 echo "== 4/5 Schlüssel =="
