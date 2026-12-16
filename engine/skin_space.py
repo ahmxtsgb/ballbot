@@ -118,7 +118,7 @@ def frame(t):
             g = th + R.S[q]; a0 = g + R.HALF + R.SPB[q]; a1 = g - R.HALF - R.SPA[q] + TAU
             col = ring_col(min(1.0, d_ / 46.0))
             al = min(1.0, (0.35 + 0.65 * math.exp(-d_ / 55.0)) * (0.62 + 0.45 * min(1.2, le)) * (1 + 0.7 * ke * math.exp(-d_ / 9.0)) * (1 + 0.25 * oa))
-            wd = min(8.5, max(2.4, 0.0105 * rs)) * (1 + 0.35 * be * math.exp(-d_ / 12.0))
+            wd = min(8.5, max(2.4, 0.0105 * rs)) * (1 + 0.35 * be * math.exp(-d_ / 12.0)) * R.CFG.get('lw', 1.0)
             sp = max(wd * 2.4, TAU * rs / 210.0)
             ctx.set_line_width(wd); ctx.set_dash([0.0, sp], 0.0)
             ctx.new_path(); ctx.arc(cx, cy, rs, a0, a1); ctx.set_source_rgba(*col, al); ctx.stroke()
@@ -158,7 +158,7 @@ def frame(t):
         ctx.restore()
 
     # ---- comet ball ----
-    zb = R.BN * R.RS; ntr = 110 if R.in_hold(tp) else 55
+    zb = R.BN * R.RS * R.CFG.get('ball_draw', 1.0); ntr = 110 if R.in_hold(tp) else 55
     pts = [S_(*R.gpos(max(0.0, tp - j * 0.0045)), scale_at(max(0.0, tp - j * 0.0045))) for j in range(ntr)]
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     for j in range(ntr - 1, 0, -1):

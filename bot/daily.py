@@ -35,8 +35,8 @@ def preview(src):
 def for_tiktok(src, dst, variant='balls'):
     """TikTok's API reportedly rejects/degrades videos above ~10 Mbit/s. Both versions stay under 9 Mbit/s.
     Test 17.12.: justliftballs gets 60 fps, justliftbruv 30 fps with blended frames - we measure which one TikTok plays in HD."""
-    vf = 'format=yuv420p' if variant == 'balls' else "tmix=frames=2:weights='1 1',fps=30,format=yuv420p"
-    fps = '60' if variant == 'balls' else '30'
+    vf = "tmix=frames=2:weights='1 1',fps=30,format=yuv420p"    # TikTok plays API uploads at 30 fps anyway
+    fps = '30'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
                     '-maxrate', '7500k', '-bufsize', '7500k', '-profile:v', 'high', '-level', '4.2', '-r', fps, '-g', str(2 * int(fps)),
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)

@@ -39,5 +39,7 @@
 "v0": 4.0,
 "spmax": 8.5,
 "spmin": 3.0,
-"HOOK": null
+"HOOK": null,
+"lw": 1.8,
+"ball_draw": 1.3
 }

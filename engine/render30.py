@@ -553,7 +553,7 @@ def frame(t):
             passed = PASS[q] <= tp
             bri = max(0.45, 0.95 * math.exp(-d_ / 90)) * (0.65 + 0.45 * min(1.2, le)) * (1 + 0.9 * acc_w * math.exp(-((d_ - acc_age * 150) / 5.0) ** 2))
             col = hsv(q * 0.045 + ball_hue(t) * 0.6, 0.22 + 0.25 * be * oa, 1)
-            wdt = max(2, min(4.5, 0.45 * EPS * rs)) + (1 if be > 0.7 and d_ < 20 else 0)
+            wdt = (max(2, min(4.5, 0.45 * EPS * rs)) + (1 if be > 0.7 and d_ < 20 else 0)) * CFG.get('lw', 1.0)
             if CFG.get('colorflood'):
                 ce_d = CE(tp - d_ / 110.0)
                 col = cmix(hsv(q * 0.045 + ball_hue(t) * 0.6, 0.6 + 0.35 * be, 1), ce_d); bri *= 0.8 + 0.28 * ce_d
@@ -778,7 +778,7 @@ def frame(t):
         gd.text((bx3 / HS, by3 / HS), btxt, font=font(bsz // HS), fill=hsv(ball_hue(t)) + (min(255, al3),))
         sd.text((bx3, by3), btxt, font=bf_, fill=(255, 255, 255, al3))
     if not (k_ == 'end' and t > E_T + 0.05):
-        zb = BN * RS
+        zb = BN * RS * CFG.get('ball_draw', 1.0)
         NTR_ = 80 if in_hold(tp) else 30
         for j in range(NTR_, 0, -1):
             tj = tp - j * 0.006

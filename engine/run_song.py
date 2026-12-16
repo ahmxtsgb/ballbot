@@ -96,6 +96,7 @@ def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixe
                 src = os.path.join(wd, variants[0], f)
                 if os.path.exists(src): shutil.copy(src, vd)
         cfg = dict(base); cfg.update(json.loads(json.dumps(tl)))
+        cfg['lw'] = 1.5 if V.get('skin') == 'space' else 1.8; cfg['ball_draw'] = 1.3
         cfg['a0'] = round(V['a0'] + a0_shift, 3); cfg['gn'] = round(tl['gn'] + V['dgn'], 3)
         cfg['THEMES'] = [[0.0, V['theme'] or THEMES[theme_idx % len(THEMES)]]]
         cfg['space_pal'] = ['ember', 'aqua', 'rose'][theme_idx % 3]
