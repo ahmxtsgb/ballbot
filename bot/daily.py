@@ -38,7 +38,7 @@ def for_tiktok(src, dst, variant='balls'):
     vf = 'format=yuv420p' if variant == 'balls' else "tmix=frames=2:weights='1 1',fps=30,format=yuv420p"
     fps = '60' if variant == 'balls' else '30'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
-                    '-maxrate', '8500k', '-bufsize', '17M', '-profile:v', 'high', '-level', '4.2', '-r', fps, '-g', str(2 * int(fps)),
+                    '-maxrate', '7500k', '-bufsize', '7500k', '-profile:v', 'high', '-level', '4.2', '-r', fps, '-g', str(2 * int(fps)),
                     '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
 
 
