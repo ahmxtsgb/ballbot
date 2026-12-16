@@ -32,6 +32,14 @@ def preview(src):
     return dst
 
 
+def for_tiktok(src, dst):
+    """TikTok's API wants 30 fps: blend each pair of 60-fps frames (smooth motion blur instead of dropped frames)
+    and keep the bitrate in TikTok's comfort zone so its own re-encode stays clean."""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', "tmix=frames=2:weights='1 1',fps=30,format=yuv420p",
+                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high',
+                    '-level', '4.2', '-r', '30', '-c:a', 'aac', '-b:a', '256k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
+
+
 def cleanup():
     lim = time.time() - 2 * 86400
     for base, days in ((P('work'), 2), (P('out'), 10)):
@@ -76,7 +84,7 @@ def run(test=False):
         for v in ('balls', 'bruv'):
             when = base_t + (dt.timedelta(minutes=rnd.randint(*offs)) if v == 'bruv' else dt.timedelta(0))
             cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}')
-            final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4'); shutil.copy(res['variants'][v]['video'], final)
+            final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4'); for_tiktok(res['variants'][v]['video'], final)
             status = '🧪'
             if not test:
                 try:
