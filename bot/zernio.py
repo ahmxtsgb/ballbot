@@ -43,7 +43,7 @@ def schedule(account_id, video_url, caption, when_local, tz, key, privacy=None):
     body = {'content': caption, 'mediaItems': [{'type': 'video', 'url': video_url}],
             'platforms': [{'platform': 'tiktok', 'accountId': account_id}],
             'scheduledFor': when_local.strftime('%Y-%m-%dT%H:%M:%S'), 'timezone': tz,
-            'tiktokSettings': dict(TIKTOK, **({'privacy_level': privacy} if privacy else {}))}
+            'tiktokSettings': dict(TIKTOK, **({'draft': True} if privacy == 'DRAFT' else {}))}
     j = _req('POST', '/posts', json=body, headers={'Idempotency-Key': key})
     p = j.get('post') or j
     return p.get('_id') or p.get('id') or ('duplicate' if j.get('duplicate') else None)

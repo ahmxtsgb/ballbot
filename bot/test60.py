@@ -1,4 +1,4 @@
-# Private quality test: today's first justliftballs video in 60 fps, only visible to you.   python -m bot.test60 2026-12-16
+# Quality test as TikTok draft: today's first justliftballs video in 60 fps, only visible to you.   python -m bot.test60 2026-12-16
 import sys, glob, subprocess, datetime as dt
 from .common import P, ACCOUNTS, TZNAME, now
 from . import zernio
@@ -10,5 +10,5 @@ subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-c:v', 'libx264', '-p
                 '-c:a', 'aac', '-b:a', '256k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
 url = zernio.upload(dst)
 when = (now() + dt.timedelta(minutes=3)).replace(tzinfo=None)
-zernio.schedule(ACCOUNTS['balls'], url, 'test 60fps', when, TZNAME, 'test60-' + dst[-30:] + str(when), privacy='SELF_ONLY')
-print(f'✅ Privater 60-fps-Test eingeplant für {when:%H:%M} auf justliftballs (nur für dich sichtbar)')
+zernio.schedule(ACCOUNTS['balls'], url, 'test 60fps', when, TZNAME, 'test60d-' + dst[-30:] + str(when), privacy='DRAFT')
+print(f'✅ Privater 60-fps-Test eingeplant für {when:%H:%M} auf justliftballs (landet in deinen TikTok-Entwürfen)')
