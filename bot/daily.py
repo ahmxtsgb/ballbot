@@ -32,12 +32,14 @@ def preview(src):
     return dst
 
 
-def for_tiktok(src, dst):
-    """TikTok's API wants 30 fps: blend each pair of 60-fps frames (smooth motion blur instead of dropped frames)
-    and keep the bitrate in TikTok's comfort zone so its own re-encode stays clean."""
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', "tmix=frames=2:weights='1 1',fps=30,format=yuv420p",
-                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-maxrate', '16M', '-bufsize', '32M', '-profile:v', 'high',
-                    '-level', '4.2', '-r', '30', '-c:a', 'aac', '-b:a', '256k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
+def for_tiktok(src, dst, variant='balls'):
+    """TikTok's API reportedly rejects/degrades videos above ~10 Mbit/s. Both versions stay under 9 Mbit/s.
+    Test 17.12.: justliftballs gets 60 fps, justliftbruv 30 fps with blended frames - we measure which one TikTok plays in HD."""
+    vf = 'format=yuv420p' if variant == 'balls' else "tmix=frames=2:weights='1 1',fps=30,format=yuv420p"
+    fps = '60' if variant == 'balls' else '30'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
+                    '-maxrate', '8500k', '-bufsize', '17M', '-profile:v', 'high', '-level', '4.2', '-r', fps, '-g', str(2 * int(fps)),
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
 
 
 def cleanup():
@@ -84,7 +86,7 @@ def run(test=False):
         for v in ('balls', 'bruv'):
             when = base_t + (dt.timedelta(minutes=rnd.randint(*offs)) if v == 'bruv' else dt.timedelta(0))
             cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}')
-            final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4'); for_tiktok(res['variants'][v]['video'], final)
+            final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4'); for_tiktok(res['variants'][v]['video'], final, v)
             status = '🧪'
             if not test:
                 try:

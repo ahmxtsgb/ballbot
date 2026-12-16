@@ -16,7 +16,7 @@ for i in [s - 1 for s in slots]:
         src = [f for f in glob.glob(P('out', tag, f'{i + 1}_{NAMES[v]}_s*.mp4')) if 'preview' not in f and '_tt' not in f][0]
         sid = os.path.basename(src).split('_')[-1][:-4]; s = song_by_id(st, sid) or {}
         if when < soon: when = soon + dt.timedelta(minutes=3 if v == 'bruv' else 0)
-        tt = src[:-4] + '_tt.mp4'; for_tiktok(src, tt)
+        tt = src[:-4] + '_tt.mp4'; for_tiktok(src, tt, v)
         cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}')
         url = zernio.upload(tt)
         zernio.schedule(ACCOUNTS[v], url, cap, when.replace(tzinfo=None), TZNAME, hashlib.sha1(f'redo|{tag}|{i}|{v}|{sid}'.encode()).hexdigest())
