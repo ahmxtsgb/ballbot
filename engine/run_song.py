@@ -6,7 +6,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from analyze import analyze
 from director import Song, choose_window, choose_window_long, build
 PY = sys.executable; R30 = os.path.join(HERE, 'render30.py')
-VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'), 'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space')}
+VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'), 'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space'),
+            'neo': dict(a0=-1.7, dgn=-0.07, theme=None, skin='neo'), 'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='ocean')}
 THEMES = ['purple', 'iceblue', 'gold', 'synth', 'glass', 'fire']
 
 
@@ -70,7 +71,7 @@ def fit(wd, cfg, log):
 
 
 def render(wd, out, skin=None):
-    script = os.path.join(HERE, 'skin_space.py') if skin == 'space' else R30
+    script = os.path.join(HERE, f'skin_{skin}.py') if skin else R30
     subprocess.run([PY, R30, 'audio'], cwd=wd, check=True, capture_output=True)
     ps = [subprocess.Popen([PY, script, 'part', str(k), '2'], cwd=wd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE) for k in range(2)]
     for p in ps:
@@ -102,10 +103,10 @@ def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixe
                 src = os.path.join(wd, variants[0], f)
                 if os.path.exists(src): shutil.copy(src, vd)
         cfg = dict(base); cfg.update(json.loads(json.dumps(tl)))
-        cfg['lw'] = 1.5 if V.get('skin') == 'space' else 1.8; cfg['ball_draw'] = 1.3
+        cfg['lw'] = 1.5 if V.get('skin') in ('space', 'neo', 'ocean') else 1.8; cfg['ball_draw'] = 1.3
         cfg['a0'] = round(V['a0'] + a0_shift, 3); cfg['gn'] = round(tl['gn'] + V['dgn'], 3)
         cfg['THEMES'] = [[0.0, V['theme'] or THEMES[theme_idx % len(THEMES)]]]
-        cfg['space_pal'] = ['ember', 'aqua', 'rose'][theme_idx % 3]
+        cfg['space_pal'] = ['ember', 'aqua', 'rose'][theme_idx % 3]; cfg['neo_pal'] = ['sunset', 'ice', 'lime'][theme_idx % 3]; cfg['ocean_pal'] = ['deep', 'reef', 'arctic'][theme_idx % 3]
         log = []; cfg, st, ok = fit(vd, cfg, log)
         info = dict(ok=ok, log=log, streaks=[(round(a, 2), b, round(c, 2)) for a, b, c in (st or [])])
         if do_render and st:

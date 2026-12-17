@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+"""Ball-Bot 2: letballout (synthwave look) + ocean account (deep-ocean look), both with the STREAK counter.
+Same engine as the ball bot, songs in REVERSE order (so the two bots never post the same song on the same day).
+Separate from everything else: own env (/etc/ballbot2.env), own data (/srv/ballbot2), own time (01:00).
+Reads (never writes) the ball bot's song library + titles and its Telegram owner.
+   /opt/ballbot/venv/bin/python shapes/ballbot2.py          nightly run (plans today)
+   ... --now        1 song -> both accounts, posted in ~5 min
+   ... --accounts   list the TikTok accounts of the Zernio key"""
+import os, sys, json, time, random, hashlib, fcntl, subprocess, datetime as dt, logging, glob
+from zoneinfo import ZoneInfo
+import requests
+
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'engine'))
+DATA = os.environ.get('B2_DATA', '/srv/ballbot2'); os.makedirs(os.path.join(DATA, 'out'), exist_ok=True)
+KEY = os.environ.get('B2_ZERNIO_KEY', '')
+ACC = {'neo': os.environ.get('B2_NEO_ID', ''), 'ocean': os.environ.get('B2_OCEAN_ID', '')}
+NAMES = {'neo': os.environ.get('B2_NEO_NAME', 'letballout'), 'ocean': os.environ.get('B2_OCEAN_NAME', 'ocean')}
+ICON = {'neo': '🌅', 'ocean': '🌊'}
+TIMES = os.environ.get('B2_TIMES', '11:30 15:30 19:30').split()
+LIB = os.environ.get('B2_LIBRARY', '/srv/ballbot/state.json')
+TZN = 'Europe/Berlin'; TZ = ZoneInfo(TZN); BASE = 'https://zernio.com/api/v1'; DRY = os.environ.get('B2_DRY') == '1'
+TG = os.environ.get('TELEGRAM_TOKEN', '')
+logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s',
+                    handlers=[logging.StreamHandler(), logging.FileHandler(os.path.join(DATA, 'ballbot2.log'))])
+log = logging.getLogger('b2')
+TIKTOK = dict(privacy_level='PUBLIC_TO_EVERYONE', allow_comment=True, allow_duet=True, allow_stitch=True,
+              content_preview_confirmed=True, express_consent_given=True)
+
+
+def owner():
+    try: return json.load(open('/srv/ballbot/state.json')).get('owner_chat')
+    except Exception: return None
+
+
+def tg(text, video=None):
+    chat = owner()
+    if DRY or not TG or not chat: log.info('TG %s', text[:200]); return
+    try:
+        if video:
+            with open(video, 'rb') as f:
+                requests.post(f'https://api.telegram.org/bot{TG}/sendVideo', data=dict(chat_id=chat, caption=text[:1000], supports_streaming='true'),
+                              files={'video': f}, timeout=300)
+        else: requests.post(f'https://api.telegram.org/bot{TG}/sendMessage', data=dict(chat_id=chat, text=text), timeout=60)
+    except Exception as e: log.warning('telegram: %s', e)
+
+
+def zr(method, path, **kw):
+    if DRY: log.info('ZERNIO %s %s', method, path); return {'publicUrl': 'https://dry/x.mp4', 'uploadUrl': None, 'accounts': []}
+    h = dict(kw.pop('headers', {})); h['Authorization'] = f'Bearer {KEY}'; last = ''
+    for i in range(4):
+        try:
+            r = requests.request(method, BASE + path, headers=h, timeout=120, **kw)
+            if r.status_code == 409: return {'duplicate': True}
+            if r.status_code < 500 and r.status_code != 429:
+                if r.status_code >= 400: raise RuntimeError(f'Zernio {r.status_code}: {r.text[:300]}')
+                return r.json()
+            last = f'{r.status_code} {r.text[:200]}'
+        except requests.RequestException as e: last = str(e)
+        time.sleep(6 * (i + 1))
+    raise RuntimeError(f'Zernio {method} {path}: {last}')
+
+
+def upload(path):
+    pre = zr('POST', '/media/presign', json={'filename': os.path.basename(path), 'contentType': 'video/mp4', 'size': os.path.getsize(path)})
+    if DRY: return pre['publicUrl']
+    for i in range(3):
+        try:
+            with open(path, 'rb') as f: r = requests.put(pre['uploadUrl'], data=f, headers={'Content-Type': 'video/mp4'}, timeout=1200)
+            if r.status_code < 300: return pre['publicUrl']
+        except requests.RequestException as e: log.warning('upload: %s', e)
+        time.sleep(8)
+    raise RuntimeError('Upload zu Zernio fehlgeschlagen')
+
+
+def schedule(acc, url, caption, when, key):
+    body = {'content': caption, 'mediaItems': [{'type': 'video', 'url': url}], 'platforms': [{'platform': 'tiktok', 'accountId': acc}],
+            'scheduledFor': when.strftime('%Y-%m-%dT%H:%M:%S'), 'timezone': TZN, 'tiktokSettings': TIKTOK}
+    return zr('POST', '/posts', json=body, headers={'Idempotency-Key': key})
+
+
+def for_tiktok(src, dst):
+    """Same export as the ball bot (30 fps with soft frame blend, under 7.5 Mbit/s)."""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', "tmix=frames=2:weights='1 1',fps=30,format=yuv420p",
+                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '7500k', '-bufsize', '7500k', '-profile:v', 'high',
+                    '-level', '4.2', '-r', '30', '-g', '60', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
+
+
+def preview(src):
+    dst = src[:-4] + '_p.mp4'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30',
+                    '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst], check=True); return dst
+
+
+CAP = {'neo': ['{t} but the ball breaks out on every drop 🌅', 'wait for the streak… {t} 🔥', '{t} × synthwave 🌆 how big is the streak?',
+               'can it break out? {t} 🎶'],
+       'ocean': ['{t} but it’s underwater 🌊', 'the pearl can’t hold it… {t} 🫧', '{t} × deep ocean 🌊 watch the streak',
+                 'breaking out of the deep 🌊 {t}']}
+CAP_NO = {'neo': ['wait for the streak… 🔥', 'perfect drops only 🌅'], 'ocean': ['breaking out of the deep 🌊', 'watch the streak 🫧']}
+TAGS = {'neo': ['#synthwave', '#satisfying', '#beatdrop', '#fyp', '#musicvisualizer'],
+        'ocean': ['#ocean', '#satisfying', '#oddlysatisfying', '#foryou', '#beatsync']}
+
+
+def caption(v, s, rnd):
+    t = s.get('title')
+    txt = rnd.choice(CAP[v]).format(t=t) if t else rnd.choice(CAP_NO[v])
+    tag = '#' + ''.join(c for c in (t or '').lower() if c.isalnum())[:28]
+    return txt + '\n' + ' '.join(rnd.sample(TAGS[v], 4) + ([tag] if len(tag) > 3 else []))
+
+
+def load():
+    try: return json.load(open(os.path.join(DATA, 'state.json')))
+    except FileNotFoundError: return dict(pos=0, round=1, history=[], fails={})
+
+
+def save(st):
+    tmp = os.path.join(DATA, 'state.tmp'); json.dump(st, open(tmp, 'w'), indent=1, ensure_ascii=False); os.replace(tmp, os.path.join(DATA, 'state.json'))
+
+
+def run(mode='nightly'):
+    import run_song
+    lk = open(os.path.join(DATA, 'lock'), 'w')
+    try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: print('läuft schon'); return
+    songs = [s for s in json.load(open(LIB)).get('songs', []) if os.path.exists(s.get('file', ''))][::-1]     # reverse order
+    if not songs: tg('🌅🌊 Ball-Bot 2: keine Songs gefunden.'); return
+    st = load(); n = 1 if mode == 'now' else len(TIMES); day = dt.datetime.now(TZ).date()
+    tagd = day.isoformat() + ('-now' if mode == 'now' else ''); od = os.path.join(DATA, 'out', tagd); os.makedirs(od, exist_ok=True)
+    tg(f"🌅🌊 Ball-Bot 2: ich mache jetzt {n} Song(s) × 2 Videos (dauert ca. {10 * n} Min.) …")
+    lines, done, tries = [], 0, 0
+    while done < n and tries < n + 4:
+        if st['pos'] >= len(songs): st['pos'] = 0; st['round'] += 1
+        s = songs[st['pos']]; st['pos'] += 1; tries += 1
+        if st['fails'].get(s['id'], 0) >= 2: continue
+        seed = int(hashlib.sha1(f"{tagd}-{s['id']}".encode()).hexdigest()[:8], 16); rnd = random.Random(seed)
+        try:
+            res = run_song.run(s['file'], os.path.join(od, s['id']), ('neo', 'ocean'), theme_idx=seed % 3, do_render=True,
+                               a0_shift=0.37 * ((st['round'] - 1) % 5))
+            bad = [v for v in ('neo', 'ocean') if not (res['variants'][v].get('ok') and res['variants'][v].get('video'))]
+            if bad: raise RuntimeError('Timing-Prüfung nicht bestanden')
+        except Exception as e:
+            log.exception('song %s', s['id']); st['fails'][s['id']] = st['fails'].get(s['id'], 0) + 1
+            lines.append(f"⚠️ übersprungen: {s.get('title') or s.get('orig')}"); continue
+        if mode == 'now': base = (dt.datetime.now(TZ) + dt.timedelta(minutes=5)).replace(tzinfo=None, second=0, microsecond=0)
+        else:
+            hh, mm = map(int, TIMES[done % len(TIMES)].split(':')); base = dt.datetime.combine(day, dt.time(hh, mm))
+        for v in ('neo', 'ocean'):
+            when = base + (dt.timedelta(minutes=(2 if mode == 'now' else rnd.randint(30, 60))) if v == 'ocean' else dt.timedelta(0))
+            fin = os.path.join(od, f"{done + 1}_{NAMES[v]}.mp4"); cap = caption(v, s, rnd)
+            try:
+                for_tiktok(res['variants'][v]['video'], fin)
+                schedule(ACC[v], upload(fin), cap, when, hashlib.sha1(f"{tagd}|{done}|{v}|{s['id']}".encode()).hexdigest())
+                lines.append(f"✅ {NAMES[v]} {when:%H:%M}  {s.get('title') or s.get('orig')}")
+                tg(f"{ICON[v]} {NAMES[v]} · {when:%H:%M}\n{cap}", preview(fin))
+            except Exception as e:
+                log.exception('post'); lines.append(f"❌ {NAMES[v]}: {str(e)[:150]}")
+        done += 1
+    st['history'] = (st['history'] + [dict(day=tagd, pos=st['pos'])])[-300:]; save(st)
+    tg('🌅🌊 Ball-Bot 2 ' + (f'für {day:%d.%m.} geplant' if mode != 'now' else 'Test') + ':\n' + '\n'.join(lines))
+    for d in glob.glob(os.path.join(DATA, 'out', '*')):
+        if os.path.getmtime(d) < time.time() - 4 * 86400: subprocess.run(['rm', '-rf', d])
+    print('\n'.join(lines))
+
+
+if __name__ == '__main__':
+    if '--accounts' in sys.argv:
+        for a in zr('GET', '/accounts').get('accounts', []):
+            print(a.get('_id') or a.get('id'), a.get('platform'), a.get('username') or a.get('displayName') or a.get('name'))
+    else: run('now' if '--now' in sys.argv else 'nightly')
