@@ -135,7 +135,7 @@ def song_bed(song, n):
 
 
 def mix(dur, sim, out, song=None):
-    n = int(dur * SR); y = np.zeros((n, 2), np.float32); cache = {}
+    n = int(dur * SR); y = np.zeros((n, 2), np.float32); cache = {}; lasthit = {}
     def put(f, t, g, st=0, pan=0.0):
         key = (f, st); cache.setdefault(key, pitch(load_wav(os.path.join(SFX, f)), st)); x = cache[key]
         i = int(t * SR); j = min(n, i + len(x))
@@ -144,13 +144,14 @@ def mix(dur, sim, out, song=None):
         if ev[0] == 'coin':
             for f, g, st in coin_sound(ev[3]): put(f, ev[1], g, st, pan=-0.35 if ev[2] == 0 else 0.35)
         elif ev[0] == 'finish': put('boom-hit-medium.flac', ev[1], 0.6)
-        elif ev[0] == 'hit': put('pop-small-out.flac', ev[1], 0.08 + 0.14 * ev[5], int(-3 + 6 * ev[5]), pan=-0.3 if ev[2] == 0 else 0.3)
+        elif ev[0] == 'hit' and ev[5] > 0.4 and ev[1] - lasthit.get(ev[2], -9) > 0.6:     # only hard hits, not every bump
+            lasthit[ev[2]] = ev[1]; put('pop-small-out.flac', ev[1], 0.03 + 0.05 * ev[5], int(-3 + 6 * ev[5]), pan=-0.3 if ev[2] == 0 else 0.3)
     te = sim['end'] + 0.3
     for f, g in (('money-register.flac', 1.0), ('money-coins-pour.flac', 0.9), ('boom-drop-strong.flac', 0.9),
                  ('celebration-confetti.flac', 0.8), ('celebration-applause-big.flac', 0.6)): put(f, te, g)
-    y = y / max(1.0, np.abs(y).max() / 0.9) * 0.62            # sound effects a bit quieter
+    y = y / max(1.0, np.abs(y).max() / 0.9) * 0.45            # sound effects quieter
     if song:                                                  # every song at the same, low loudness
-        b = song_bed(song, n); b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.024; y = y + np.clip(b, -0.4, 0.4)
+        b = song_bed(song, n); b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.013; y = y + np.clip(b, -0.3, 0.3)
     y = y / max(1.0, np.abs(y).max() / 0.97)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', out], input=y.astype(np.float32).tobytes(), check=True)
 
