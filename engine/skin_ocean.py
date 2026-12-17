@@ -67,10 +67,10 @@ for _ in range(9):                                             # god rays from t
     tmp = np.zeros_like(RAYS); cv2.fillPoly(tmp, [pts], float(_r.uniform(0.35, 1.0))); RAYS += tmp
 RAYS = cv2.GaussianBlur(RAYS, (0, 0), 35) * np.linspace(1.0, 0.05, H, dtype=np.float32)[:, None]
 RAYS = (np.clip(RAYS, 0, 1) * 70).astype(np.uint8)
-BUB = [(_r.uniform(0, W), _r.uniform(0, H), _r.uniform(3, 11), _r.uniform(60, 190), _r.uniform(0, 6.3)) for _ in range(70)]
+BUB = [(_r.uniform(0, W), _r.uniform(0, H), _r.uniform(7, 15), _r.uniform(50, 120), _r.uniform(0, 6.3)) for _ in range(22)]
 def star_layer(t):
     """light rays swaying + bubbles rising"""
-    off = int(200 + 120 * math.sin(t * 0.25)); r_ = RAYS[:, off:off + W]
+    off = int(200 + 60 * math.sin(t * 0.15)); r_ = RAYS[:, off:off + W]
     img = cv2.merge([r_, (r_ * 0.9).astype(np.uint8), (r_ * 0.55).astype(np.uint8)])
     for (x, y0, rr, v, ph) in BUB:
         y = (y0 - v * t) % (H + 40) - 20; xx = x + 14 * math.sin(t * 1.5 + ph)
@@ -127,7 +127,7 @@ def frame(t):
         pg = cairo.RadialGradient(cx - rcore * 0.35, cy - rcore * 0.4, rcore * 0.05, cx, cy, rcore)
         pg.add_color_stop_rgb(0, 1, 1, 1); pg.add_color_stop_rgb(0.45, *lerp(P[0], (0.80, 0.88, 1.0), 0.5)); pg.add_color_stop_rgb(1, *lerp(P[2], (0.6, 0.75, 0.95), 0.4))
         ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_source(pg); ctx.fill()
-        for j in range(3):                                             # iridescent sheen
+        for j in range(2):                                             # iridescent sheen
             an = t * 0.6 + j * 2.1; ctx.new_path(); ctx.arc(cx, cy, rcore * (0.82 - 0.08 * j), an, an + 1.3)
             ctx.set_line_width(rcore * 0.07); ctx.set_source_rgba(*[(1, 0.7, 0.9), (0.7, 1, 0.9), (0.75, 0.8, 1)][j], 0.35); ctx.stroke()
         ctx.new_path(); ctx.arc(cx, cy, rcore + 4, 0, TAU); ctx.set_line_width(6); ctx.set_source_rgba(1, 1, 1, min(1, 0.55 * fl)); ctx.stroke()
@@ -141,7 +141,7 @@ def frame(t):
             ctx.new_path(); ctx.arc(cx, cy, rc + (900 if big else 520) * f ** 0.7, 0, TAU)
             ctx.set_line_width((14 if big else 7) * (1 - f) + 1); ctx.set_source_rgba(*RIM, (0.75 if big else 0.45) * (1 - f) ** 1.5); ctx.stroke()
 
-    # ---- dashed glowing rings (their gaps form the rotating arm) ----
+    # ---- glowing rings (their gaps form the rotating arm) ----
     if k_ != 'end':
         th = R.theta(tp); q0 = max(0, math.ceil(u - 1e-9)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         for q in range(q0, R.NR):
@@ -149,10 +149,10 @@ def frame(t):
             if rs > 1260: break
             g = th + R.S[q]; a0 = g + R.HALF + R.SPB[q]; a1 = g - R.HALF - R.SPA[q] + TAU
             col = lerp(lerp(P[0], P[1], min(1.0, d_ / 6.0)), P[3], min(1.0, d_ / 46.0))
-            al = 0.8 * min(1.0, (0.12 + 0.88 * math.exp(-d_ / 22.0)) * (0.62 + 0.45 * min(1.2, le)) * (1 + 0.7 * ke * math.exp(-d_ / 9.0)) * (1 + 0.25 * oa))
+            al = 0.8 * min(1.0, (0.06 + 0.94 * math.exp(-d_ / 16.0)) * (0.62 + 0.45 * min(1.2, le)) * (1 + 0.7 * ke * math.exp(-d_ / 9.0)) * (1 + 0.25 * oa))
             wd = min(8.5, max(2.4, 0.0105 * rs)) * (1 + 0.35 * be * math.exp(-d_ / 12.0)) * R.CFG.get('lw', 1.0)
             sp = max(wd * 2.4, TAU * rs / 210.0)
-            ctx.set_line_width(wd); ctx.set_dash([wd * 5.0, wd * 2.2], (t * 40 + q * 7) % 100)
+            ctx.set_line_width(wd * 0.9); ctx.set_dash([], 0.0)              # solid: fewer fine details -> sharper on TikTok
             ctx.new_path(); ctx.arc(cx, cy, rs, a0, a1); ctx.set_source_rgba(*col, al); ctx.stroke()
             if d_ < 30:                                                       # bright caps at the gap edges
                 ctx.set_dash([], 0.0)
