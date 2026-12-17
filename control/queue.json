@@ -5,5 +5,14 @@
   "args": {},
   "reason": "neue erlaubte Aktion fill_bruv auf den Server holen",
   "approved": "Nutzer am 17.12. 23:46: 'kannst das jetzt nicht mehr du für mich machen?' (fehlendes justliftbruv-Video nachholen)"
+ },
+ {
+  "id": "2026-12-18-fill-1",
+  "action": "fill_bruv",
+  "args": {
+   "date": "2026-12-18"
+  },
+  "reason": "fehlendes justliftbruv-Video (All I Want for Christmas) für Fr 18.12. nachplanen",
+  "approved": "Nutzer am 17.12. 23:46: 'kannst das jetzt nicht mehr du für mich machen?'"
  }
 ]
