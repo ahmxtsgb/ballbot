@@ -68,7 +68,10 @@ def main():
         if not key or not acc: snap['accounts'][name] = dict(error='kein Key/Account eingerichtet', bot=bot, format=fmt); continue
         a = get(key, '/analytics', dict(platform='tiktok', accountId=acc, fromDate=frm, toDate=TODAY.isoformat()))
         f = get(key, '/accounts/follower-stats', dict(accountIds=acc, fromDate=frm30, toDate=TODAY.isoformat(), granularity='daily'))
-        snap['accounts'][name] = dict(bot=bot, format=fmt, account_id=acc, analytics=trim(a), followers=trim(f))
+        dm = get(key, '/analytics/daily-metrics', dict(platform='tiktok', accountId=acc, fromDate=frm30, toDate=TODAY.isoformat()))
+        bt = get(key, '/analytics/best-time', dict(platform='tiktok', accountId=acc))
+        snap['accounts'][name] = dict(bot=bot, format=fmt, account_id=acc, analytics=trim(a), followers=trim(f),
+                                      daily_metrics=trim(dm), best_time=trim(bt))
         time.sleep(1)
     os.makedirs(os.path.join(REPO, 'snapshots'), exist_ok=True)
     js = json.dumps(snap, indent=1, ensure_ascii=False)
