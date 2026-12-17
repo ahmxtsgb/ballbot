@@ -1,42 +1,47 @@
 #!/usr/bin/env python3
-"""Every evening: TikTok numbers of all 6 accounts (via each bot's own Zernio key) -> branch `stats` of the GitHub repo,
-so the analysis (every 3 days) can read them. Read-only towards Zernio, touches no bot.
+"""Every evening (20:40): TikTok numbers of all 6 accounts (via each bot's own Zernio key) + a short server health report
+-> branch `stats` of the GitHub repo, so the analysis (every 3 days) can read them. Read-only towards Zernio and the bots.
    /opt/ballbot/venv/bin/python /opt/ballbot/shapes/stats_push.py"""
-import os, json, time, subprocess, datetime as dt
+import os, sys, json, time, subprocess, datetime as dt
 import requests
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import statsrepo as SR
 
-BASE = 'https://zernio.com/api/v1'; REPO = '/srv/statsrepo'; TODAY = dt.date.today()
+BASE = 'https://zernio.com/api/v1'; TODAY = dt.date.today()
+ETC = os.environ.get('CTRL_ETC', '/etc'); SRV = os.environ.get('CTRL_SRV', '/srv')
 
 
 def envfile(p):
     d = {}
     try:
         for line in open(p):
-            if '=' in line and not line.strip().startswith('#'): k, v = line.strip().split('=', 1); d[k] = v
+            if '=' in line and not line.strip().startswith('#'):
+                k, v = line.strip().split('=', 1); d[k] = v.strip().strip('"')
     except FileNotFoundError: pass
     return d
 
 
-E1, E2, E3 = envfile('/etc/ballbot.env'), envfile('/etc/battlebot.env'), envfile('/etc/ballbot2.env')
+E1, E2, E3 = envfile(f'{ETC}/ballbot.env'), envfile(f'{ETC}/battlebot.env'), envfile(f'{ETC}/ballbot2.env')
 ACCOUNTS = [  # name, key, account id, bot, format
     ('justliftballs', E1.get('ZERNIO_API_KEY'), E1.get('ZERNIO_BALLS_ID', '6b210fc12f7e36fda9ac2595'), 'ballbot', 'ball escape, pastel rings'),
     ('justliftbruv', E1.get('ZERNIO_API_KEY'), E1.get('ZERNIO_BRUV_ID', '6aff1338b7eed013b9bcff7d'), 'ballbot', 'ball escape, black hole look'),
-    ('triangletho', E2.get('BATTLE_ZERNIO_KEY'), E2.get('BATTLE_ACCOUNT_ID'), 'battlebot', '1vs1 money battle marble race'),
-    ('cubethat', E2.get('BATTLE_ZERNIO_KEY'), E2.get('CUBE_ACCOUNT_ID'), 'battlebot --cube', '$2 -> $4 billion merge'),
+    ('triangletho', E2.get('BATTLE_ZERNIO_KEY'), E2.get('BATTLE_ACCOUNT_ID'), 'triangletho', '1vs1 money battle marble race'),
+    ('cubethat', E2.get('BATTLE_ZERNIO_KEY'), E2.get('CUBE_ACCOUNT_ID'), 'cubethat', '$2 -> $4 billion merge'),
     (E3.get('B2_NEO_NAME', 'letballout'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_NEO_ID'), 'ballbot2', 'ball escape, synthwave + streak'),
     (E3.get('B2_OCEAN_NAME', 'ocean'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_OCEAN_ID'), 'ballbot2', 'ball escape, deep ocean + streak'),
 ]
 
 
 def get(key, path, params):
+    err = 'request failed'
     for i in range(3):
         try:
             r = requests.get(BASE + path, params=params, headers={'Authorization': f'Bearer {key}'}, timeout=90)
             if r.status_code == 429 or r.status_code >= 500: time.sleep(10 * (i + 1)); continue
             if r.status_code >= 400: return {'error': f'{r.status_code}: {r.text[:300]}'}
             return r.json()
-        except requests.RequestException as e: err = str(e); time.sleep(5)
-    return {'error': 'request failed'}
+        except requests.RequestException as e: err = str(e)[:200]; time.sleep(5)
+    return {'error': err}
 
 
 def trim(x, depth=0):
@@ -48,17 +53,44 @@ def trim(x, depth=0):
 
 
 def bot_context():
-    """what the bots posted (song / matchup history), so numbers can be tied to content"""
+    """what the bots posted (song / matchup history) + their current post times"""
     out = {}
-    for name, path in (('ballbot', '/srv/ballbot/state.json'), ('battlebot', '/srv/battlebot/state.json'),
-                       ('cubebot', '/srv/battlebot/cube_state.json'), ('ballbot2', '/srv/ballbot2/state.json')):
+    for name, path in (('ballbot', f'{SRV}/ballbot/state.json'), ('triangletho', f'{SRV}/battlebot/state.json'),
+                       ('cubethat', f'{SRV}/battlebot/cube_state.json'), ('ballbot2', f'{SRV}/ballbot2/state.json')):
         try:
-            st = json.load(open(path)); h = st.get('history', [])[-15:]
-            out[name] = dict(history=h, times=st.get('times'))
+            st = json.load(open(path)); out[name] = dict(history=st.get('history', [])[-15:])
             if name == 'ballbot':
-                out[name]['songs'] = {s['id']: (s.get('title') or s.get('orig')) for s in st.get('songs', [])}
+                out[name].update(times=st.get('times'), paused=st.get('paused'), songs_total=len(st.get('songs', [])),
+                                 songs={s['id']: (s.get('title') or s.get('orig')) for s in st.get('songs', [])})
         except Exception as e: out[name] = {'error': str(e)[:120]}
+    out['triangletho_times'] = E2.get('BATTLE_TIMES', '13:00 17:30 21:30'); out['cubethat_times'] = E2.get('CUBE_TIMES', '12:00 16:30 20:30')
+    out['ballbot2_times'] = E3.get('B2_TIMES', '11:30 15:30 19:30')
     return out
+
+
+def sh(cmd):
+    try: return subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=60).stdout[-3000:]
+    except Exception as e: return f'error: {e}'
+
+
+def server_report():
+    units = 'ballbot-daily ballbot2-daily battlebot-daily cubebot-daily stats-push control-agent'
+    return dict(
+        timers=sh('systemctl list-timers --all --no-pager | grep -E "ballbot|battlebot|cubebot|stats-push|control-agent"'),
+        last_results=sh(f'for u in {units}; do echo "$u: $(systemctl show -p Result,ExecMainStatus,ExecMainExitTimestamp --value $u.service | tr "\\n" " ")"; done'),
+        telegram_bot=sh('systemctl is-active ballbot-bot'),
+        logs={n: sh(f'tail -n 25 {p} 2>/dev/null') for n, p in (('ballbot', f'{SRV}/ballbot/logs/ballbot.log'), ('battle_cube', f'{SRV}/battlebot/battlebot.log'),
+                                                              ('ballbot2', f'{SRV}/ballbot2/ballbot2.log'))},
+        disk=sh('df -h / | tail -1'), memory=sh('free -m | head -2'), uptime=sh('uptime'), code_version=sh('git -C /opt/ballbot log -1 --format="%h %s %cd"'))
+
+
+def notify(text):
+    tok = E1.get('TELEGRAM_TOKEN')
+    try: chat = json.load(open(f'{SRV}/ballbot/state.json')).get('owner_chat')
+    except Exception: chat = None
+    if tok and chat:
+        try: requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', data=dict(chat_id=chat, text=text), timeout=30)
+        except Exception: pass
 
 
 def main():
@@ -73,27 +105,19 @@ def main():
         snap['accounts'][name] = dict(bot=bot, format=fmt, account_id=acc, analytics=trim(a), followers=trim(f),
                                       daily_metrics=trim(dm), best_time=trim(bt))
         time.sleep(1)
-    os.makedirs(os.path.join(REPO, 'snapshots'), exist_ok=True)
+    snap['server'] = server_report()
     js = json.dumps(snap, indent=1, ensure_ascii=False)
-    open(os.path.join(REPO, 'snapshots', f'{TODAY.isoformat()}.json'), 'w').write(js)
-    open(os.path.join(REPO, 'latest.json'), 'w').write(js)
-    g = lambda *a: subprocess.run(['git', '-C', REPO] + list(a), capture_output=True, text=True)
-    g('add', '-A'); g('-c', 'user.name=statsbot', '-c', 'user.email=statsbot@localhost', 'commit', '-qm', f'stats {TODAY}')
-    r = g('push', '-q', 'origin', 'stats')
-    if r.returncode != 0:
-        print('PUSH FEHLGESCHLAGEN:', r.stderr.strip()[-400:]); notify('⚠️ Statistik konnte nicht zu GitHub hochgeladen werden: ' + r.stderr.strip()[-200:])
+    with SR.lock():
+        SR.sync()
+        os.makedirs(os.path.join(SR.REPO, 'snapshots'), exist_ok=True)
+        open(os.path.join(SR.REPO, 'snapshots', f'{TODAY.isoformat()}.json'), 'w').write(js)
+        open(os.path.join(SR.REPO, 'latest.json'), 'w').write(js)
+        ok, err = SR.commit_push(f'stats {TODAY}')
+    if not ok:
+        print('PUSH FEHLGESCHLAGEN:', err[-400:]); notify('⚠️ Statistik konnte nicht zu GitHub hochgeladen werden: ' + err[-200:])
         raise SystemExit(1)
-    ok = [n for n, v in snap['accounts'].items() if 'error' not in v and 'error' not in (v.get('analytics') or {})]
-    print('OK ✅', TODAY, '| Accounts mit Daten:', ', '.join(ok) or '–')
-
-
-def notify(text):
-    tok = E1.get('TELEGRAM_TOKEN')
-    try: chat = json.load(open('/srv/ballbot/state.json')).get('owner_chat')
-    except Exception: chat = None
-    if tok and chat:
-        try: requests.post(f'https://api.telegram.org/bot{tok}/sendMessage', data=dict(chat_id=chat, text=text), timeout=30)
-        except Exception: pass
+    good = [n for n, v in snap['accounts'].items() if 'error' not in v and 'error' not in (v.get('analytics') or {})]
+    print('OK ✅', TODAY, '| Accounts mit Daten:', ', '.join(good) or '–')
 
 
 if __name__ == '__main__':
