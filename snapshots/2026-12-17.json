@@ -1,0 +1,4643 @@
+{
+ "date": "2026-12-17",
+ "created": "2026-12-17T23:43",
+ "accounts": {
+  "justliftballs": {
+   "bot": "ballbot",
+   "format": "ball escape, pastel rings",
+   "account_id": "6b210fc12f7e36fda9ac2595",
+   "analytics": {
+    "overview": {
+     "totalPosts": 26,
+     "publishedPosts": 26,
+     "scheduledPosts": 0,
+     "lastSync": "2026-12-17T22:10:17.039Z",
+     "dataStaleness": {
+      "staleAccountCount": 0,
+      "syncTriggered": false
+     }
+    },
+    "posts": [
+     {
+      "_id": "6b245dc72cf50e0b1df32d1d",
+      "latePostId": "6b22dd7f35bdc4b3bfd2f09d",
+      "content": "wait for the drop… Dancing On My Own (Live) 🔥 #escapeball #perfecttiming #fy #satisfying #dancingonmyownlive",
+      "publishedAt": "2026-12-17T21:30:54.000Z",
+      "scheduledFor": "2026-12-17T21:30:54.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 13,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 279,
+       "follows": 0,
+       "igReelsAvgWatchTime": 6350,
+       "igReelsVideoViewTotalTime": 894000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0496,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.667,
+       "engagementRate": 4.66,
+       "lastUpdated": "2026-12-17T22:10:15Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7720388673358892327?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oYFSK4WrJE8TDcOLEfaFwBVBmLkfIr7lwMXQID~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_693c6126&x-expires=1797631200&x-signature=ssHZMs36b8HdHJgQbwtb3m%2BMF5w%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b242a2237704ffd50db2b50",
+      "latePostId": "6b22db840579a4b6dadfcd8d",
+      "content": "Like a Prayer but the ball escapes on every beat #escapeball #perfecttiming #fy #beatdrop #likeaprayer",
+      "publishedAt": "2026-12-17T17:31:41.000Z",
+      "scheduledFor": "2026-12-17T17:31:41.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 26,
+       "comments": 5,
+       "shares": 3,
+       "saves": 4,
+       "clicks": 0,
+       "views": 4136,
+       "follows": 2,
+       "igReelsAvgWatchTime": 7410,
+       "igReelsVideoViewTotalTime": 28511000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0395,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 31.267,
+       "engagementRate": 0.92,
+       "lastUpdated": "2026-12-17T22:10:15Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7720327039416356135?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oEMDSfLJhDuGOBCdvUeDS7ejgkGLIOIWggUgEj~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_163a3cdd&x-expires=1797616800&x-signature=Y8OfvzsWKrFVNaouFexMA4fkmx0%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b23f61e092c412efc9566d2",
+      "latePostId": "6b22d9ae01a725f0f510a300",
+      "content": "Time Back but every drop hits perfectly #escapeball #perfecttiming #fy #music #timeback",
+      "publishedAt": "2026-12-17T13:03:10.000Z",
+      "scheduledFor": "2026-12-17T13:03:10.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 17,
+       "comments": 4,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 2675,
+       "follows": 0,
+       "igReelsAvgWatchTime": 8290,
+       "igReelsVideoViewTotalTime": 31804000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0847,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.334,
+       "engagementRate": 0.79,
+       "lastUpdated": "2026-12-17T22:10:15Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7720257822079864097?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oIkjsWeeQPx7JWQ0LUMQegG3hdtRDaMwgQa8Dh~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_31ae1d62&x-expires=1797602400&x-signature=XW2317h8kKPbOtgkYIdej6CEbE4%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b22dee1694566e198672de7",
+      "latePostId": "6b22cc63d9b408fec590817d",
+      "content": "the cure but every drop hits perfectly #escapeball #perfecttiming #fy #beatdrop #thecure",
+      "publishedAt": "2026-12-16T17:39:39.000Z",
+      "scheduledFor": "2026-12-16T17:39:39.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 17634,
+       "comments": 63,
+       "shares": 1870,
+       "saves": 1110,
+       "clicks": 0,
+       "views": 167355,
+       "follows": 97,
+       "igReelsAvgWatchTime": 15250,
+       "igReelsVideoViewTotalTime": 3698675000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.2205,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.767,
+       "engagementRate": 12.36,
+       "lastUpdated": "2026-12-17T22:10:15Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7719957998529023265?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/osBVBfDzIcsfznrriD5dmDbEUcwFQwr0DQQEPE~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_41b9610e&x-expires=1797631200&x-signature=YSVVFqYy65WpejiRQ5HYJ6tudAs%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b9c",
+      "latePostId": null,
+      "content": "chistmas time #escapeball #fy #song #christmas ",
+      "publishedAt": "2026-12-14T20:15:58.000Z",
+      "scheduledFor": "2026-12-14T20:15:58.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 5880,
+       "likes": 19,
+       "comments": 1,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 6792,
+       "follows": 2,
+       "igReelsAvgWatchTime": 6970,
+       "igReelsVideoViewTotalTime": 54056000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0409,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.934,
+       "engagementRate": 0.37,
+       "lastUpdated": "2026-12-17T22:10:15Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7719256023474720033?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ooCq1FIozOAiliCT0IIRwkfnjcBGBARIVJo1Dg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_19de99ed&x-expires=1797616800&x-signature=Ow1i5uLvdLJ9kdG2IAMMQdeXJd8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b9b",
+      "latePostId": null,
+      "content": "escape ball #fy #song #escapeball #timing #banger ",
+      "publishedAt": "2026-12-11T17:23:24.000Z",
+      "scheduledFor": "2026-12-11T17:23:24.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 2045,
+       "likes": 48,
+       "comments": 4,
+       "shares": 2,
+       "saves": 10,
+       "clicks": 0,
+       "views": 2626,
+       "follows": 1,
+       "igReelsAvgWatchTime": 5000,
+       "igReelsVideoViewTotalTime": 13763000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0563,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 12.8,
+       "engagementRate": 3.13,
+       "lastUpdated": "2026-12-17T22:10:15Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7718098269414411559?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ocSEmYFH1QDtI4UAGCUQfaE2r4QeRb7DmkxDYB~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_3b29527f&x-expires=1797616800&x-signature=vwtwNQdNqurTYZ9fTQWODsT0L%2FM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b9a",
+      "latePostId": null,
+      "content": "escape ball #song #timing #perfect #fy #sad ",
+      "publishedAt": "2026-12-10T20:24:36.000Z",
+      "scheduledFor": "2026-12-10T20:24:36.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 4364,
+       "likes": 61,
+       "comments": 4,
+       "shares": 2,
+       "saves": 9,
+       "clicks": 0,
+       "views": 4670,
+       "follows": 3,
+       "igReelsAvgWatchTime": 7720,
+       "igReelsVideoViewTotalTime": 45124000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0481,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 24.7,
+       "engagementRate": 1.74,
+       "lastUpdated": "2026-12-17T18:29:54Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7717773894895127847?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0WSQtNWNAeSGepSQyNhgjFDMx28QDj6IfygQM~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_ca7d9d8a&x-expires=1797616800&x-signature=2sUiRgGhPg7Y%2BPyk70yu6gOAxhM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b99",
+      "latePostId": null,
+      "content": "perfect timing #fy #song #escapeball #goviral #timing ",
+      "publishedAt": "2026-12-10T17:28:45.000Z",
+      "scheduledFor": "2026-12-10T17:28:45.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 5099,
+       "likes": 80,
+       "comments": 1,
+       "shares": 3,
+       "saves": 15,
+       "clicks": 0,
+       "views": 5412,
+       "follows": 2,
+       "igReelsAvgWatchTime": 11180,
+       "igReelsVideoViewTotalTime": 75236000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0223,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60.034,
+       "engagementRate": 1.94,
+       "lastUpdated": "2026-12-17T14:47:58Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7717728575700454689?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oEO1e7HE3HjZVQfQ8DFWAwQDgsMbRG9pfcNITs~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_c71ec5e2&x-expires=1797562800&x-signature=0iQ8fiXTD6O45OdYhH7%2BEn22EX8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b98",
+      "latePostId": null,
+      "content": "i see you in the city #escapeball #timing #fy #goviral #song ",
+      "publishedAt": "2026-12-10T16:57:50.000Z",
+      "scheduledFor": "2026-12-10T16:57:50.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1312,
+       "likes": 16,
+       "comments": 1,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 1560,
+       "follows": 2,
+       "igReelsAvgWatchTime": 4070,
+       "igReelsVideoViewTotalTime": 6629000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0172,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 32.634,
+       "engagementRate": 1.45,
+       "lastUpdated": "2026-12-17T14:47:58Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7717720605243526433?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/owsBSz1IaUVB4AY2o5zhWfiaiCAIMMj3k2oGII~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_14eda364&x-expires=1797562800&x-signature=OhF9YV65ga0c%2FIxTT3A1n99dMxo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b97",
+      "latePostId": null,
+      "content": "timing is ok #escapeball #fy #song #timing #banger ",
+      "publishedAt": "2026-12-08T16:05:04.000Z",
+      "scheduledFor": "2026-12-08T16:05:04.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 2533,
+       "likes": 45,
+       "comments": 5,
+       "shares": 0,
+       "saves": 8,
+       "clicks": 0,
+       "views": 2815,
+       "follows": 1,
+       "igReelsAvgWatchTime": 7340,
+       "igReelsVideoViewTotalTime": 20643000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0142,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60.034,
+       "engagementRate": 2.29,
+       "lastUpdated": "2026-12-17T18:29:54Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7716964866174553377?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447316798_38f5af602617649e_6b210fc3dc1e999fcf3f9b97-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b96",
+      "latePostId": null,
+      "content": "need that #banger #fy #escapeball #song #timing ",
+      "publishedAt": "2026-12-07T13:28:01.000Z",
+      "scheduledFor": "2026-12-07T13:28:01.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 7380,
+       "likes": 104,
+       "comments": 1,
+       "shares": 2,
+       "saves": 15,
+       "clicks": 0,
+       "views": 7532,
+       "follows": 2,
+       "igReelsAvgWatchTime": 6070,
+       "igReelsVideoViewTotalTime": 48701000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0168,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 36.834,
+       "engagementRate": 1.65,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7716553311293328679?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447316617_60653a11a0491c35_6b210fc3dc1e999fcf3f9b96-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b95",
+      "latePostId": null,
+      "content": "timing on point #escapeball #timing #banger #fy #song ",
+      "publishedAt": "2026-12-06T19:24:10.000Z",
+      "scheduledFor": "2026-12-06T19:24:10.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 10285,
+       "likes": 184,
+       "comments": 2,
+       "shares": 0,
+       "saves": 29,
+       "clicks": 0,
+       "views": 10630,
+       "follows": 8,
+       "igReelsAvgWatchTime": 7280,
+       "igReelsVideoViewTotalTime": 82008000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0786,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 27.434,
+       "engagementRate": 2.09,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7716274009163205921?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436361117_2ba7801137ceb04e_6b210fc3dc1e999fcf3f9b95-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b94",
+      "latePostId": null,
+      "content": "wow #perfect #timing #escapeball #fy #song ",
+      "publishedAt": "2026-12-05T18:20:11.000Z",
+      "scheduledFor": "2026-12-05T18:20:11.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 7493,
+       "likes": 104,
+       "comments": 1,
+       "shares": 2,
+       "saves": 14,
+       "clicks": 0,
+       "views": 7794,
+       "follows": 2,
+       "igReelsAvgWatchTime": 5880,
+       "igReelsVideoViewTotalTime": 48618000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0135,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 40.7,
+       "engagementRate": 1.61,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7715886446317554977?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447316464_f16462c376cc5cb8_6b210fc3dc1e999fcf3f9b94-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b93",
+      "latePostId": null,
+      "content": "perfect timing #fy #escapeball #song #timing #goviral ",
+      "publishedAt": "2026-12-04T22:41:04.000Z",
+      "scheduledFor": "2026-12-04T22:41:04.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 19712,
+       "likes": 634,
+       "comments": 3,
+       "shares": 27,
+       "saves": 68,
+       "clicks": 0,
+       "views": 21657,
+       "follows": 6,
+       "igReelsAvgWatchTime": 9820,
+       "igReelsVideoViewTotalTime": 215668000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0437,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.334,
+       "engagementRate": 3.71,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7715582569462500647?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360840_2ddba3c11e624906_6b210fc3dc1e999fcf3f9b93-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b92",
+      "latePostId": null,
+      "content": "timing by mj #escapeball #michealjackson #mj #song #fy ",
+      "publishedAt": "2026-12-04T15:47:52.000Z",
+      "scheduledFor": "2026-12-04T15:47:52.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 57695,
+       "likes": 5870,
+       "comments": 67,
+       "shares": 340,
+       "saves": 1216,
+       "clicks": 0,
+       "views": 61584,
+       "follows": 82,
+       "igReelsAvgWatchTime": 16430,
+       "igReelsVideoViewTotalTime": 1112052000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.063,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60.034,
+       "engagementRate": 12.99,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7715476105485946145?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360730_c561ef71ab9e1a5a_6b210fc3dc1e999fcf3f9b92-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b91",
+      "latePostId": null,
+      "content": "money talks #timing #fy #song #money #escapeball",
+      "publishedAt": "2026-12-03T22:59:14.000Z",
+      "scheduledFor": "2026-12-03T22:59:14.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 10072,
+       "likes": 76,
+       "comments": 1,
+       "shares": 1,
+       "saves": 11,
+       "clicks": 0,
+       "views": 10138,
+       "follows": 4,
+       "igReelsAvgWatchTime": 7740,
+       "igReelsVideoViewTotalTime": 84325000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0942,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 25.567,
+       "engagementRate": 0.88,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7715216143044185377?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360868_20ca492354901aff_6b210fc3dc1e999fcf3f9b91-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b90",
+      "latePostId": null,
+      "content": "wow timing #fy #timing #escapeball #fall #song ",
+      "publishedAt": "2026-12-03T17:23:01.000Z",
+      "scheduledFor": "2026-12-03T17:23:01.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 6235,
+       "likes": 108,
+       "comments": 2,
+       "shares": 5,
+       "saves": 8,
+       "clicks": 0,
+       "views": 6419,
+       "follows": 3,
+       "igReelsAvgWatchTime": 5780,
+       "igReelsVideoViewTotalTime": 39392000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0886,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 22.534,
+       "engagementRate": 1.97,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7715129538325335329?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447316512_555c654bce3c1d34_6b210fc3dc1e999fcf3f9b90-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b8f",
+      "latePostId": null,
+      "content": "that timing #fy #escapeballs #perfecttiming #goviral #song ",
+      "publishedAt": "2026-12-03T07:22:15.000Z",
+      "scheduledFor": "2026-12-03T07:22:15.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 3046,
+       "likes": 57,
+       "comments": 1,
+       "shares": 0,
+       "saves": 11,
+       "clicks": 0,
+       "views": 3374,
+       "follows": 2,
+       "igReelsAvgWatchTime": 6530,
+       "igReelsVideoViewTotalTime": 22486000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0586,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 29.234,
+       "engagementRate": 2.27,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714974711846817063?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447315903_ad0da1f206652d2a_6b210fc3dc1e999fcf3f9b8f-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b8e",
+      "latePostId": null,
+      "content": "perfect timing #escapeball #song #sad #fy #timing ",
+      "publishedAt": "2026-12-02T21:10:51.000Z",
+      "scheduledFor": "2026-12-02T21:10:51.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 448054,
+       "likes": 46057,
+       "comments": 239,
+       "shares": 1810,
+       "saves": 5599,
+       "clicks": 0,
+       "views": 480761,
+       "follows": 289,
+       "igReelsAvgWatchTime": 10670,
+       "igReelsVideoViewTotalTime": 5678551000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1885,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 21.534,
+       "engagementRate": 11.99,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714817166335315239?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360583_f2821b30bec8a3ab_6b210fc3dc1e999fcf3f9b8e-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b8d",
+      "latePostId": null,
+      "content": "just a ball #perfect #timing #song #escapeball #fypp ",
+      "publishedAt": "2026-12-02T20:31:33.000Z",
+      "scheduledFor": "2026-12-02T20:31:33.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 7606,
+       "likes": 240,
+       "comments": 1,
+       "shares": 9,
+       "saves": 30,
+       "clicks": 0,
+       "views": 8559,
+       "follows": 2,
+       "igReelsAvgWatchTime": 7170,
+       "igReelsVideoViewTotalTime": 60396000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.093,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 21.9,
+       "engagementRate": 3.68,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714807048558349607?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447315973_afad65991ffc19df_6b210fc3dc1e999fcf3f9b8d-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b8c",
+      "latePostId": null,
+      "content": "#perfecttiming #escapeball #fy #goviral #song ",
+      "publishedAt": "2026-12-02T17:56:37.000Z",
+      "scheduledFor": "2026-12-02T17:56:37.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 858701,
+       "likes": 168480,
+       "comments": 649,
+       "shares": 13443,
+       "saves": 17060,
+       "clicks": 0,
+       "views": 873224,
+       "follows": 601,
+       "igReelsAvgWatchTime": 13260,
+       "igReelsVideoViewTotalTime": 14786580000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1905,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 36.317,
+       "engagementRate": 23.25,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714767111985368353?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360122_afc768ac669d60d0_6b210fc3dc1e999fcf3f9b8c-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b8b",
+      "latePostId": null,
+      "content": "love that song #escapeball #fy #goviral #song #timing ",
+      "publishedAt": "2026-12-02T05:10:18.000Z",
+      "scheduledFor": "2026-12-02T05:10:18.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 4041,
+       "likes": 38,
+       "comments": 1,
+       "shares": 2,
+       "saves": 9,
+       "clicks": 0,
+       "views": 4262,
+       "follows": 2,
+       "igReelsAvgWatchTime": 5670,
+       "igReelsVideoViewTotalTime": 25483000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0561,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 21.534,
+       "engagementRate": 1.24,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714569538444070183?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447315866_b3fd4339f167c9fa_6b210fc3dc1e999fcf3f9b8b-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b8a",
+      "latePostId": null,
+      "content": "timing perfect #fy #goviral #escapeball #song #strangerthings ",
+      "publishedAt": "2026-12-01T22:32:33.000Z",
+      "scheduledFor": "2026-12-01T22:32:33.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 429058,
+       "likes": 58694,
+       "comments": 512,
+       "shares": 5021,
+       "saves": 6978,
+       "clicks": 0,
+       "views": 464404,
+       "follows": 455,
+       "igReelsAvgWatchTime": 9640,
+       "igReelsVideoViewTotalTime": 5445305000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1238,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 29.634,
+       "engagementRate": 16.6,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714467124495781153?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360121_db49bfac82f6c10e_6b210fc3dc1e999fcf3f9b8a-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b89",
+      "latePostId": null,
+      "content": "timing on point #escapeballs #timing #fy #goviral ",
+      "publishedAt": "2026-12-01T14:47:47.000Z",
+      "scheduledFor": "2026-12-01T14:47:47.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 3822,
+       "likes": 32,
+       "comments": 1,
+       "shares": 1,
+       "saves": 4,
+       "clicks": 0,
+       "views": 4046,
+       "follows": 0,
+       "igReelsAvgWatchTime": 7070,
+       "igReelsVideoViewTotalTime": 30011000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0867,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 29.234,
+       "engagementRate": 0.99,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714347365053893921?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797447316216_880b96e968159460_6b210fc3dc1e999fcf3f9b89-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b88",
+      "latePostId": null,
+      "content": "purple rain but with perfect timing #timing #escapeballs #fy #purplerain #song ",
+      "publishedAt": "2026-11-30T22:18:55.000Z",
+      "scheduledFor": "2026-11-30T22:18:55.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1581141,
+       "likes": 178013,
+       "comments": 548,
+       "shares": 7637,
+       "saves": 12926,
+       "clicks": 0,
+       "views": 1657855,
+       "follows": 710,
+       "igReelsAvgWatchTime": 13230,
+       "igReelsVideoViewTotalTime": 23832369000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.2199,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 28.734,
+       "engagementRate": 12.59,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714092521315421473?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360123_aa165dc1355b71a0_6b210fc3dc1e999fcf3f9b88-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b210fc3dc1e999fcf3f9b87",
+      "latePostId": null,
+      "content": "wow the timing 😍 #timing #escapeball #fy #goviral ",
+      "publishedAt": "2026-11-30T19:56:22.000Z",
+      "scheduledFor": "2026-11-30T19:56:22.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 14867,
+       "likes": 425,
+       "comments": 16,
+       "shares": 32,
+       "saves": 75,
+       "clicks": 0,
+       "views": 17902,
+       "follows": 18,
+       "igReelsAvgWatchTime": 11590,
+       "igReelsVideoViewTotalTime": 197619000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0959,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 29.434,
+       "engagementRate": 3.69,
+       "lastUpdated": "2026-12-17T11:03:23Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7714055801303846177?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797436360167_79b7a5a45e53b445_6b210fc3dc1e999fcf3f9b87-0.jpg",
+      "mediaType": "video"
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "limit": 50,
+     "total": 26,
+     "pages": 1
+    },
+    "accounts": [
+     {
+      "_id": "6aff1338b7eed013b9bcff7d",
+      "platform": "tiktok",
+      "username": "justliftbruv",
+      "displayName": "lift",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=28596fad&x-expires=1797678000&x-signature=ze3jAx5tlO5P4rh4DGx1G60OALg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profileId": "6aff12ef4d2386b60f787838",
+      "followersCount": 9469,
+      "followersLastUpdated": "2026-12-17T11:31:26.007Z"
+     },
+     {
+      "_id": "6b210fc12f7e36fda9ac2595",
+      "platform": "tiktok",
+      "username": "justliftballs",
+      "displayName": "justliftballs",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=65fd16b3&x-expires=1797696000&x-signature=Qbm272eyHCC8l8NxU6KOJ6OH%2Bks%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profileId": "6aff12ef4d2386b60f787838",
+      "followersCount": 1727,
+      "followersLastUpdated": "2026-12-17T16:06:16.501Z"
+     }
+    ],
+    "hasAnalyticsAccess": true
+   },
+   "followers": {
+    "accounts": [
+     {
+      "_id": "6b210fc12f7e36fda9ac2595",
+      "profileId": "6aff12ef4d2386b60f787838",
+      "isActive": true,
+      "platform": "tiktok",
+      "username": "justliftballs",
+      "displayName": "justliftballs",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=65fd16b3&x-expires=1797696000&x-signature=Qbm272eyHCC8l8NxU6KOJ6OH%2Bks%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "currentFollowers": 1727,
+      "lastUpdated": "2026-12-17T16:06:16.501Z",
+      "growth": 184,
+      "growthPercentage": 11.92,
+      "dataPoints": 3,
+      "accountStats": {
+       "followingCount": 0,
+       "videoCount": 24,
+       "likesCount": 473979
+      }
+     }
+    ],
+    "stats": {
+     "6b210fc12f7e36fda9ac2595": [
+      {
+       "date": "2026-12-15",
+       "followers": 1543
+      },
+      {
+       "date": "2026-12-16",
+       "followers": 1623
+      },
+      {
+       "date": "2026-12-17",
+       "followers": 1727
+      }
+     ]
+    },
+    "dateRange": {
+     "from": "2026-11-17T00:00:00.000Z",
+     "to": "2026-12-17T23:59:59.999Z"
+    },
+    "granularity": "daily"
+   },
+   "daily_metrics": {
+    "dailyData": [
+     {
+      "date": "2026-11-30",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 1596008,
+       "likes": 178438,
+       "comments": 564,
+       "shares": 7669,
+       "saves": 13001,
+       "clicks": 0,
+       "views": 1675757
+      }
+     },
+     {
+      "date": "2026-12-01",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 432880,
+       "likes": 58726,
+       "comments": 513,
+       "shares": 5022,
+       "saves": 6982,
+       "clicks": 0,
+       "views": 468450
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "postCount": 4,
+      "platforms": {
+       "tiktok": 4
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 1318402,
+       "likes": 214815,
+       "comments": 890,
+       "shares": 15264,
+       "saves": 22698,
+       "clicks": 0,
+       "views": 1366806
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "postCount": 3,
+      "platforms": {
+       "tiktok": 3
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 19353,
+       "likes": 241,
+       "comments": 4,
+       "shares": 6,
+       "saves": 30,
+       "clicks": 0,
+       "views": 19931
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 77407,
+       "likes": 6504,
+       "comments": 70,
+       "shares": 367,
+       "saves": 1284,
+       "clicks": 0,
+       "views": 83241
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 7493,
+       "likes": 104,
+       "comments": 1,
+       "shares": 2,
+       "saves": 14,
+       "clicks": 0,
+       "views": 7794
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 10285,
+       "likes": 184,
+       "comments": 2,
+       "shares": 0,
+       "saves": 29,
+       "clicks": 0,
+       "views": 10630
+      }
+     },
+     {
+      "date": "2026-12-07",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 7380,
+       "likes": 104,
+       "comments": 1,
+       "shares": 2,
+       "saves": 15,
+       "clicks": 0,
+       "views": 7532
+      }
+     },
+     {
+      "date": "2026-12-08",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 2533,
+       "likes": 45,
+       "comments": 5,
+       "shares": 0,
+       "saves": 8,
+       "clicks": 0,
+       "views": 2815
+      }
+     },
+     {
+      "date": "2026-12-10",
+      "postCount": 3,
+      "platforms": {
+       "tiktok": 3
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 10775,
+       "likes": 157,
+       "comments": 6,
+       "shares": 5,
+       "saves": 26,
+       "clicks": 0,
+       "views": 11642
+      }
+     },
+     {
+      "date": "2026-12-11",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 2045,
+       "likes": 48,
+       "comments": 4,
+       "shares": 2,
+       "saves": 10,
+       "clicks": 0,
+       "views": 2626
+      }
+     },
+     {
+      "date": "2026-12-14",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 5880,
+       "likes": 19,
+       "comments": 1,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 6792
+      }
+     },
+     {
+      "date": "2026-12-16",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 17635,
+       "comments": 64,
+       "shares": 1870,
+       "saves": 1110,
+       "clicks": 0,
+       "views": 167439
+      }
+     },
+     {
+      "date": "2026-12-17",
+      "postCount": 3,
+      "platforms": {
+       "tiktok": 3
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 56,
+       "comments": 9,
+       "shares": 3,
+       "saves": 4,
+       "clicks": 0,
+       "views": 7090
+      }
+     }
+    ],
+    "platformBreakdown": [
+     {
+      "platform": "tiktok",
+      "postCount": 27,
+      "impressions": 0,
+      "reach": 3490441,
+      "likes": 477076,
+      "comments": 2134,
+      "shares": 30212,
+      "saves": 45213,
+      "clicks": 0,
+      "views": 3838545
+     }
+    ],
+    "totals": {
+     "postCount": 27,
+     "impressions": 0,
+     "reach": 3490441,
+     "likes": 477076,
+     "comments": 2134,
+     "shares": 30212,
+     "saves": 45213,
+     "clicks": 0,
+     "views": 3838545,
+     "engagement": 554635
+    }
+   },
+   "best_time": {
+    "slots": [
+     {
+      "day_of_week": 0,
+      "hour": 22,
+      "avg_engagement": 199124,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 17,
+      "avg_engagement": 110154.5,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 1,
+      "hour": 22,
+      "avg_engagement": 71205,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 21,
+      "avg_engagement": 53705,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 15,
+      "avg_engagement": 7493,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 22,
+      "avg_engagement": 732,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 0,
+      "hour": 19,
+      "avg_engagement": 548,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 20,
+      "avg_engagement": 280,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 6,
+      "hour": 19,
+      "avg_engagement": 215,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 0,
+      "hour": 13,
+      "avg_engagement": 122,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 5,
+      "hour": 18,
+      "avg_engagement": 121,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 22,
+      "avg_engagement": 89,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 17,
+      "avg_engagement": 86.66666666666667,
+      "post_count": 3
+     },
+     {
+      "day_of_week": 3,
+      "hour": 20,
+      "avg_engagement": 76,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 7,
+      "avg_engagement": 69,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 17,
+      "avg_engagement": 64,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 1,
+      "hour": 16,
+      "avg_engagement": 58,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 5,
+      "avg_engagement": 50,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 1,
+      "hour": 14,
+      "avg_engagement": 38,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 0,
+      "hour": 20,
+      "avg_engagement": 22,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 13,
+      "avg_engagement": 21,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 16,
+      "avg_engagement": 19,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 21,
+      "avg_engagement": 13,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 13,
+      "avg_engagement": 2,
+      "post_count": 1
+     }
+    ]
+   }
+  },
+  "justliftbruv": {
+   "bot": "ballbot",
+   "format": "ball escape, black hole look",
+   "account_id": "6aff1338b7eed013b9bcff7d",
+   "analytics": {
+    "overview": {
+     "totalPosts": 30,
+     "publishedPosts": 30,
+     "scheduledPosts": 0,
+     "lastSync": "2026-12-17T22:10:17.039Z",
+     "dataStaleness": {
+      "staleAccountCount": 0,
+      "syncTriggered": false
+     }
+    },
+    "posts": [
+     {
+      "_id": "6b242a1c6da358a713821560",
+      "latePostId": "6b22dc96b4bdfb53ff95c361",
+      "content": "Like a Prayer × black hole 🌌 #blackhole #space #satisfying #fyp #beatsync #likeaprayer",
+      "publishedAt": "2026-12-17T18:07:42.000Z",
+      "scheduledFor": "2026-12-17T18:07:42.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 6,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 397,
+       "follows": 0,
+       "igReelsAvgWatchTime": 9740,
+       "igReelsVideoViewTotalTime": 3662000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.117,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 31.267,
+       "engagementRate": 1.76,
+       "lastUpdated": "2026-12-17T22:10:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7720336332169497895?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/o0dEgtgAPIf8pUBWJoYfgSgIengxPDGM0GQDSL~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_49526d02&x-expires=1797616800&x-signature=NMyaRcncC%2B1hQewaXcXui8q2ctQ%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b23f61b56644a1daad18891",
+      "latePostId": "6b22da98290d830c012e0205",
+      "content": "the star escapes on every drop… Time Back ✨ #blackhole #space #satisfying #fyp #beatsync #timeback",
+      "publishedAt": "2026-12-17T13:53:43.000Z",
+      "scheduledFor": "2026-12-17T13:53:43.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 6,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 437,
+       "follows": 1,
+       "igReelsAvgWatchTime": 8690,
+       "igReelsVideoViewTotalTime": 3977000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1048,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.355,
+       "engagementRate": 1.83,
+       "lastUpdated": "2026-12-17T22:10:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7720270879317314855?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/o8gvBpMXhjBIA0ZTQ3caziI2SFYy6iIaBP4J1~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_63d84c01&x-expires=1797602400&x-signature=Xqm%2F2bkQ9F5tyOVcOlebZB6Sa5I%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&id",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b22dedf03f5c6a1bbf5fa3c",
+      "latePostId": "6b22b730bc750b2ab84cb56f",
+      "content": "hate that i made you love me × black hole 🌌 #blackhole #space #satisfying #fyp #beatsync #hatethatimadeyouloveme",
+      "publishedAt": "2026-12-16T16:07:18.000Z",
+      "scheduledFor": "2026-12-16T16:07:18.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 14,
+       "comments": 0,
+       "shares": 0,
+       "saves": 4,
+       "clicks": 0,
+       "views": 648,
+       "follows": 0,
+       "igReelsAvgWatchTime": 9900,
+       "igReelsVideoViewTotalTime": 7365000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1183,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 29.467,
+       "engagementRate": 2.78,
+       "lastUpdated": "2026-12-17T22:10:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7719934216267468065?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oI10t2aZXicAMiivZ33Gy5JBJgsNAWIKuIMBK~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_6e5bead3&x-expires=1797631200&x-signature=Z8j25GJ1mXEix8XFLHhkBAv9L9M%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b22a779dfd142519725e999",
+      "latePostId": "6b219b474b68d2a670a37f6d",
+      "content": "hate that i made you love me × black hole 🌌 #blackhole #space #satisfying #fyp #beatsync #hatethatimadeyouloveme",
+      "publishedAt": "2026-12-16T13:33:49.000Z",
+      "scheduledFor": "2026-12-16T13:33:49.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 121,
+       "follows": 0,
+       "igReelsAvgWatchTime": 8090,
+       "igReelsVideoViewTotalTime": 1059000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.084,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 29.467,
+       "engagementRate": 0.83,
+       "lastUpdated": "2026-12-16T15:00:09Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7719894664618233127?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b1711244d9002518977d6be",
+      "latePostId": "6b15e0a93430689ca91beae4",
+      "content": "Gerichtskosten, Anwälte in Vorkasse – und trotzdem macht er weiter 🙏 Was haltet ihr davon? #omid #omidmouazzen #helfen #gericht #kosten #youtube #deutschland #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-07T19:03:02.000Z",
+      "scheduledFor": "2026-12-07T19:03:02.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 421,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 465,
+       "follows": 0,
+       "igReelsAvgWatchTime": 7460,
+       "igReelsVideoViewTotalTime": 3587000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0166,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 63.285,
+       "engagementRate": 0.95,
+       "lastUpdated": "2026-12-14T16:05:33Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7716639768242670881?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b1711244d9002518977d6bd",
+      "latePostId": "6b15e0a76fc0c59cb231d688",
+      "content": "Nach der Niederlage vor Gericht liest Omid den Artikel der Gegen-Kanzlei vor 😳 Respekt oder Ironie? #omid #omidmouazzen #gericht #niederlage #anwalt #youtube #deutschland #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-07T17:03:52.000Z",
+      "scheduledFor": "2026-12-07T17:03:52.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1335,
+       "likes": 24,
+       "comments": 1,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 1488,
+       "follows": 3,
+       "igReelsAvgWatchTime": 24660,
+       "igReelsVideoViewTotalTime": 38439000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1353,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 89.861,
+       "engagementRate": 1.95,
+       "lastUpdated": "2026-12-14T16:05:33Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7716609033100152097?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b16d14679678cf9032f01cb",
+      "latePostId": "6b15e0a43430689ca91bead8",
+      "content": "Die gegnerische Kanzlei nennt ihn „besonders bemerkenswert“ – und Omid bedankt sich für 600.000 Klicks 💀 #omid #omidmouazzen #anwalt #gericht #youtube #klicks #urteil #deutschland #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-07T14:02:38.000Z",
+      "scheduledFor": "2026-12-07T14:02:38.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 633,
+       "likes": 11,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 669,
+       "follows": 1,
+       "igReelsAvgWatchTime": 16030,
+       "igReelsVideoViewTotalTime": 11219000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0714,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 82.51,
+       "engagementRate": 1.74,
+       "lastUpdated": "2026-12-15T11:11:46Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7716562318934543649?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b16517dbd5f51b6b17ff18e",
+      "latePostId": "6b15e1143fc89e5bdfc38cd5",
+      "content": "Die Gegenanwälte werfen Omid „Zwangskommerzialisierung“ vor – und er feiert das Wort 😂 #omid #omidmouazzen #anwalt #gericht #zwangskommerzialisierung #lustig #youtube #deutschland #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-07T06:01:52.000Z",
+      "scheduledFor": "2026-12-07T06:01:52.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 514,
+       "likes": 6,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 543,
+       "follows": 0,
+       "igReelsAvgWatchTime": 19830,
+       "igReelsVideoViewTotalTime": 11499000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1241,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 70.641,
+       "engagementRate": 1.17,
+       "lastUpdated": "2026-12-15T01:35:00Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7716438371547090215?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b15921aa8f1785dbc08e5cc",
+      "latePostId": "6b12a110c03367c2eeb0898e",
+      "content": "Seit 3 Jahren hier, Deutsch gelernt, Ausbildung startet – und trotzdem Rassismus 🙏 Respekt an ihn. #integration #ausbildung #deutschland #marcant #demo #respekt #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-06T14:02:36.000Z",
+      "scheduledFor": "2026-12-06T14:02:36.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 712,
+       "likes": 59,
+       "comments": 2,
+       "shares": 0,
+       "saves": 3,
+       "clicks": 0,
+       "views": 867,
+       "follows": 2,
+       "igReelsAvgWatchTime": 17940,
+       "igReelsVideoViewTotalTime": 16267000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.054,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 90.44,
+       "engagementRate": 8.99,
+       "lastUpdated": "2026-12-14T16:05:33Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7716191230975053089?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b1512b9628ef127907efc9a",
+      "latePostId": "6b12a10dc03367c2eeb0897d",
+      "content": "Eine einzige Aufgabe: erst rufen, dann klatschen 😂 #fail #lustig #marcant #demo #afd #deutschland #comedy #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-06T06:01:37.000Z",
+      "scheduledFor": "2026-12-06T06:01:37.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 850,
+       "likes": 53,
+       "comments": 0,
+       "shares": 0,
+       "saves": 4,
+       "clicks": 0,
+       "views": 884,
+       "follows": 0,
+       "igReelsAvgWatchTime": 18620,
+       "igReelsVideoViewTotalTime": 17630000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1383,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 55.6,
+       "engagementRate": 6.71,
+       "lastUpdated": "2026-12-15T06:22:58Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7716067160119905569?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b1493a69cdede2fba9631b3",
+      "latePostId": "6b12a107c03367c2eeb0894e",
+      "content": "In welches Land sind die meisten Syrer geflohen? Wusstet ihr's? 😬 #syrien #türkei #fakten #marcant #demo #politik #deutschland #quiz #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-05T19:01:39.000Z",
+      "scheduledFor": "2026-12-05T19:01:39.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1446,
+       "likes": 25,
+       "comments": 4,
+       "shares": 1,
+       "saves": 5,
+       "clicks": 0,
+       "views": 1534,
+       "follows": 0,
+       "igReelsAvgWatchTime": 19490,
+       "igReelsVideoViewTotalTime": 32443000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.167,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 62.214,
+       "engagementRate": 2.42,
+       "lastUpdated": "2026-12-15T01:35:00Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715897225599061287?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b145490efff2d6b273ddf0c",
+      "latePostId": "6b12a2deac4dda1e7ba7e193",
+      "content": "Fast alle Frauen stehen in der ersten Reihe – Zufall? 🤔 Was meint ihr? #frauen #marcant #afd #demo #politik #deutschland #diskussion #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-05T17:03:47.000Z",
+      "scheduledFor": "2026-12-05T17:03:47.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 851,
+       "likes": 48,
+       "comments": 1,
+       "shares": 3,
+       "saves": 6,
+       "clicks": 0,
+       "views": 905,
+       "follows": 0,
+       "igReelsAvgWatchTime": 21180,
+       "igReelsVideoViewTotalTime": 20357000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.102,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 87.006,
+       "engagementRate": 6.82,
+       "lastUpdated": "2026-12-15T01:35:00Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715866883261533473?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b145490efff2d6b273ddf0b",
+      "latePostId": "6b129dda0c7118e2df32d31c",
+      "content": "„Ukraine ist mir egal“ – aber was, wenn Deutschland mal Hilfe braucht? 🤐 #ukraine #marcant #demo #politik #deutschland #interview #diskussion #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-05T14:02:11.000Z",
+      "scheduledFor": "2026-12-05T14:02:11.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 536,
+       "likes": 6,
+       "comments": 0,
+       "shares": 1,
+       "saves": 4,
+       "clicks": 0,
+       "views": 574,
+       "follows": 0,
+       "igReelsAvgWatchTime": 21330,
+       "igReelsVideoViewTotalTime": 13140000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1136,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 61.576,
+       "engagementRate": 2.05,
+       "lastUpdated": "2026-12-14T20:52:26Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715820020395298081?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b13d643873aa5b9c225cd54",
+      "latePostId": "6b129dd59b37b29c17193874",
+      "content": "Er lästert über Leute in WGs … und wohnt selbst bei seinen Eltern 💀 #marcant #demo #azubi #wg #lustig #fail #deutschland #straßenumfrage #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-05T06:01:34.000Z",
+      "scheduledFor": "2026-12-05T06:01:34.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 7387,
+       "likes": 166,
+       "comments": 4,
+       "shares": 8,
+       "saves": 8,
+       "clicks": 0,
+       "views": 7432,
+       "follows": 1,
+       "igReelsAvgWatchTime": 27200,
+       "igReelsVideoViewTotalTime": 222244000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1719,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 76.086,
+       "engagementRate": 2.52,
+       "lastUpdated": "2026-12-15T11:11:46Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715696108424498471?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b13199e43e923caf7c427c3",
+      "latePostId": "6b129b70bc0d88ba4f2a0592",
+      "content": "Döner oder Leberkäse – 365 Tage im Jahr? 😂 Was wählt ihr? #döner #leberkäse #lustig #marcant #demo #deutschland #comedy #straßenumfrage #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-04T19:02:21.000Z",
+      "scheduledFor": "2026-12-04T19:02:21.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 840,
+       "likes": 28,
+       "comments": 2,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 854,
+       "follows": 0,
+       "igReelsAvgWatchTime": 21090,
+       "igReelsVideoViewTotalTime": 19401000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 62.106,
+       "engagementRate": 3.57,
+       "lastUpdated": "2026-12-15T01:35:00Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715526324185566503?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b13199e43e923caf7c427c2",
+      "latePostId": "6b129b6a40e7bcb1de7afd79",
+      "content": "10 Millionen erben, ohne etwas dafür getan zu haben – fair oder nicht? 💰 Schreibt eure Meinung! #erbschaftssteuer #geld #reich #steuern #marcant #politik #deutschland #diskussion #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-04T17:03:17.000Z",
+      "scheduledFor": "2026-12-04T17:03:17.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 635,
+       "likes": 14,
+       "comments": 2,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 657,
+       "follows": 0,
+       "igReelsAvgWatchTime": 23080,
+       "igReelsVideoViewTotalTime": 15950000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0839,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 88.49,
+       "engagementRate": 2.52,
+       "lastUpdated": "2026-12-15T01:35:00Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715495634484071719?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b12db5e9ad01c5ee7c17761",
+      "latePostId": "6b129a072c9ebe872a95b1ec",
+      "content": "„Hätte Jesus Menschen abgeschoben?“ – „Ja, natürlich.“ 😳 Was sagt ihr dazu? #marcant #afd #demo #jesus #christentum #politik #deutschland #diskussion #fyp #viral #foryou 🎥 Credit: marcant (YouTube)",
+      "publishedAt": "2026-12-04T14:03:03.000Z",
+      "scheduledFor": "2026-12-04T14:03:03.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 653,
+       "likes": 25,
+       "comments": 3,
+       "shares": 1,
+       "saves": 0,
+       "clicks": 0,
+       "views": 676,
+       "follows": 0,
+       "igReelsAvgWatchTime": 14240,
+       "igReelsVideoViewTotalTime": 10452000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0613,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 73.906,
+       "engagementRate": 4.44,
+       "lastUpdated": "2026-12-15T01:35:00Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715449179425770791?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b11e2d1b7c03b5630bd6369",
+      "latePostId": "6b0f53aefbd675756e0f19c7",
+      "content": "50.000–60.000 € für einen einzigen Fall – und trotzdem kein Rückzieher 💰 Respekt oder Wahnsinn? #omid #omidmouazzen #geld #gericht #autohaus #betrug #deutschland #anwalt #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-03T19:01:57.000Z",
+      "scheduledFor": "2026-12-03T19:01:57.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 796,
+       "likes": 11,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 835,
+       "follows": 2,
+       "igReelsAvgWatchTime": 12480,
+       "igReelsVideoViewTotalTime": 11032000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0611,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 69.03,
+       "engagementRate": 1.38,
+       "lastUpdated": "2026-12-15T06:22:58Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715155138008091937?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b11a57681265da96b00da89",
+      "latePostId": "6b0f5319420efed3efad2b09",
+      "content": "Das Video ist 1:29 Stunden lang – als Beweis kommt ein 1:33-Minuten-Clip auf USB-Stick, einen Tag vor der Verhandlung 🤨 Fair oder nicht? #anwalt #gericht #omid #omidmouazzen #recht #beweis #deutschland #rechtsstaat #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-03T17:02:51.000Z",
+      "scheduledFor": "2026-12-03T17:02:51.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1828,
+       "likes": 17,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 1857,
+       "follows": 2,
+       "igReelsAvgWatchTime": 28150,
+       "igReelsVideoViewTotalTime": 55179000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1464,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 90.042,
+       "engagementRate": 0.98,
+       "lastUpdated": "2026-12-15T06:22:58Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715124428891376929?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b11a57681265da96b00da88",
+      "latePostId": "6b0f5272bbe4aa7bb89712ec",
+      "content": "Für ein Wochenupdate direkt die nächste Klage: Löschung + 20.000 € 💸 Wo soll das noch enden? #omid #omidmouazzen #klage #youtube #geld #recht #deutschland #abmahnung #creator #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-03T14:01:47.000Z",
+      "scheduledFor": "2026-12-03T14:01:47.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1095,
+       "likes": 20,
+       "comments": 0,
+       "shares": 0,
+       "saves": 3,
+       "clicks": 0,
+       "views": 1185,
+       "follows": 0,
+       "igReelsAvgWatchTime": 16910,
+       "igReelsVideoViewTotalTime": 20664000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1072,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 61.704,
+       "engagementRate": 2.1,
+       "lastUpdated": "2026-12-15T06:22:58Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7715077759789272359?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b112ac4dea03af48d6484e1",
+      "latePostId": "6b0f51f1699ae5397d06eb1c",
+      "content": "„Ich spreche nicht mit Ihnen darüber.“ 😶 Muss in Deutschland erst das Kind in den Brunnen fallen, bevor man berichten darf? 👇 #omid #omidmouazzen #gericht #richter #rechtsstaat #meinungsfreiheit #deutschland #autohaus #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-03T06:01:42.000Z",
+      "scheduledFor": "2026-12-03T06:01:42.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1503,
+       "likes": 38,
+       "comments": 0,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 1536,
+       "follows": 5,
+       "igReelsAvgWatchTime": 24360,
+       "igReelsVideoViewTotalTime": 39096000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0947,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 72.089,
+       "engagementRate": 2.66,
+       "lastUpdated": "2026-12-14T20:52:26Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7714954034330799393?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b1073ef5119184bf3361752",
+      "latePostId": "6b0f5160c33c3532d2cfde1f",
+      "content": "Das soll der Richter wirklich gesagt haben?! 🤯 Selbst der Anwalt ist sprachlos. Was denkt ihr? #omid #omidmouazzen #richter #gericht #youtube #urteil #deutschland #rechtsstaat #krass #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-02T19:02:01.000Z",
+      "scheduledFor": "2026-12-02T19:02:01.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1233,
+       "likes": 23,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 1359,
+       "follows": 2,
+       "igReelsAvgWatchTime": 19470,
+       "igReelsVideoViewTotalTime": 27115000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.117,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 64.021,
+       "engagementRate": 1.95,
+       "lastUpdated": "2026-12-15T11:11:46Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7714784069019536679?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b1073ef5119184bf3361751",
+      "latePostId": "6b0f50dfead0ae60492c6b4a",
+      "content": "Ein Anwalt macht ein Video über den Fall – 2 Tage später kommt die Abmahnung 😳 Würdet ihr unterschreiben oder kämpfen? #abmahnung #youtube #creator #anwalt #omid #omidmouazzen #recht #deutschland #plottwist #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-02T17:03:26.000Z",
+      "scheduledFor": "2026-12-02T17:03:26.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 1107,
+       "likes": 14,
+       "comments": 0,
+       "shares": 0,
+       "saves": 5,
+       "clicks": 0,
+       "views": 1258,
+       "follows": 0,
+       "igReelsAvgWatchTime": 17720,
+       "igReelsVideoViewTotalTime": 22783000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1781,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 66.656,
+       "engagementRate": 1.72,
+       "lastUpdated": "2026-12-15T06:22:58Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7714753490974739751?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b1038065b0e0c75c08cce6f",
+      "latePostId": "6b0f505526320937d2653b72",
+      "content": "Die Anwältin redet einfach weiter, obwohl die Richter schon weg sind 😂 Wie peinlich ist das bitte? #omid #omidmouazzen #gericht #anwalt #richter #lustig #fail #deutschland #storytime #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-02T14:02:55.000Z",
+      "scheduledFor": "2026-12-02T14:02:55.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 40248,
+       "likes": 866,
+       "comments": 5,
+       "shares": 11,
+       "saves": 147,
+       "clicks": 0,
+       "views": 47551,
+       "follows": 48,
+       "igReelsAvgWatchTime": 31630,
+       "igReelsVideoViewTotalTime": 1420913000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.2589,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 63.277,
+       "engagementRate": 2.56,
+       "lastUpdated": "2026-12-15T11:11:46Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7714706971882032417?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797354107860_f07c39467f46e6aa_6b1038065b0e0c75c08cce6f-0.jpg",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b0fbf51066aa873dae810f6",
+      "latePostId": "6b0f4fb7a260f16c936b18c5",
+      "content": "Omid verliert vor Gericht und rastet komplett aus 😤 „Wer kämpft in Deutschland noch um das Recht der Menschen?“ Hat er recht? 👇 #omid #omidmouazzen #gericht #rechtsstaat #deutschland #urteil #autohaus #betrug #autos #fyp #viral #foryou 🎥 Credit: Omid Mouazzen (YouTube)",
+      "publishedAt": "2026-12-02T06:01:46.000Z",
+      "scheduledFor": "2026-12-02T06:01:46.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 840,
+       "likes": 55,
+       "comments": 0,
+       "shares": 0,
+       "saves": 5,
+       "clicks": 0,
+       "views": 919,
+       "follows": 1,
+       "igReelsAvgWatchTime": 15900,
+       "igReelsVideoViewTotalTime": 14863000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0481,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 73.378,
+       "engagementRate": 7.14,
+       "lastUpdated": "2026-12-14T20:52:26Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7714582941380234535?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b0ddfddbe49a1583cdefaf9",
+      "latePostId": null,
+      "content": "real #fy #sad #goviral #thoughts ",
+      "publishedAt": "2026-11-30T18:00:58.000Z",
+      "scheduledFor": "2026-11-30T18:00:58.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 10,
+       "comments": 0,
+       "shares": 1,
+       "saves": 1,
+       "clicks": 0,
+       "views": 162,
+       "follows": 0,
+       "igReelsAvgWatchTime": 4760,
+       "igReelsVideoViewTotalTime": 766000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0062,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60,
+       "engagementRate": 7.41,
+       "lastUpdated": "2026-11-30T20:43:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7714026063214529831?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b0da493c85b60db6d1c7cb8",
+      "latePostId": null,
+      "content": "real #fy #sad #real #thoughts #goviral ",
+      "publishedAt": "2026-11-30T12:25:32.000Z",
+      "scheduledFor": "2026-11-30T12:25:32.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 8,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 215,
+       "follows": 0,
+       "igReelsAvgWatchTime": 8620,
+       "igReelsVideoViewTotalTime": 1983000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0304,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60,
+       "engagementRate": 3.72,
+       "lastUpdated": "2026-11-30T20:43:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7713939609952062759?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b0cb6adc9815f42112aa714",
+      "latePostId": null,
+      "content": "real #fy #fypage #goviral #sad #help ",
+      "publishedAt": "2026-11-29T20:34:10.000Z",
+      "scheduledFor": "2026-11-29T20:34:10.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 15,
+       "comments": 0,
+       "shares": 1,
+       "saves": 1,
+       "clicks": 0,
+       "views": 182,
+       "follows": 0,
+       "igReelsAvgWatchTime": 8410,
+       "igReelsVideoViewTotalTime": 1674000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0201,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60,
+       "engagementRate": 9.34,
+       "lastUpdated": "2026-11-30T20:43:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7713694461515091239?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b0c7b2604627decc8675bf9",
+      "latePostId": null,
+      "content": "real #fy #fypage #goviral ",
+      "publishedAt": "2026-11-29T15:32:12.000Z",
+      "scheduledFor": "2026-11-29T15:32:12.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 13,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 214,
+       "follows": 0,
+       "igReelsAvgWatchTime": 5100,
+       "igReelsVideoViewTotalTime": 1173000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0043,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60,
+       "engagementRate": 6.07,
+       "lastUpdated": "2026-11-30T20:43:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7713616640646155553?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b0b53d85183794aec7641ed",
+      "latePostId": null,
+      "content": "real #fy #goviral #fypage #sad ",
+      "publishedAt": "2026-11-28T21:53:02.000Z",
+      "scheduledFor": "2026-11-28T21:53:02.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 216,
+       "likes": 24,
+       "comments": 0,
+       "shares": 1,
+       "saves": 1,
+       "clicks": 0,
+       "views": 268,
+       "follows": 0,
+       "igReelsAvgWatchTime": 6420,
+       "igReelsVideoViewTotalTime": 1983000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0129,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 60,
+       "engagementRate": 12.04,
+       "lastUpdated": "2026-11-30T20:43:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7713343697416359201?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": null,
+      "mediaType": "video"
+     }
+    ],
+    "pagination": {
+     "page": 1,
+     "limit": 50,
+     "total": 30,
+     "pages": 1
+    },
+    "accounts": [
+     {
+      "_id": "6aff1338b7eed013b9bcff7d",
+      "platform": "tiktok",
+      "username": "justliftbruv",
+      "displayName": "lift",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=28596fad&x-expires=1797678000&x-signature=ze3jAx5tlO5P4rh4DGx1G60OALg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profileId": "6aff12ef4d2386b60f787838",
+      "followersCount": 9469,
+      "followersLastUpdated": "2026-12-17T11:31:26.007Z"
+     },
+     {
+      "_id": "6b210fc12f7e36fda9ac2595",
+      "platform": "tiktok",
+      "username": "justliftballs",
+      "displayName": "justliftballs",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=65fd16b3&x-expires=1797696000&x-signature=Qbm272eyHCC8l8NxU6KOJ6OH%2Bks%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profileId": "6aff12ef4d2386b60f787838",
+      "followersCount": 1727,
+      "followersLastUpdated": "2026-12-17T16:06:16.501Z"
+     }
+    ],
+    "hasAnalyticsAccess": true
+   },
+   "followers": {
+    "accounts": [
+     {
+      "_id": "6aff1338b7eed013b9bcff7d",
+      "profileId": "6aff12ef4d2386b60f787838",
+      "isActive": true,
+      "platform": "tiktok",
+      "username": "justliftbruv",
+      "displayName": "lift",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=28596fad&x-expires=1797678000&x-signature=ze3jAx5tlO5P4rh4DGx1G60OALg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "currentFollowers": 9469,
+      "lastUpdated": "2026-12-17T11:31:26.007Z",
+      "growth": 1682,
+      "growthPercentage": 21.6,
+      "dataPoints": 28,
+      "accountStats": {
+       "followingCount": 6,
+       "videoCount": 1,
+       "likesCount": 188204
+      }
+     }
+    ],
+    "stats": {
+     "6aff1338b7eed013b9bcff7d": [
+      {
+       "date": "2026-11-20",
+       "followers": 7787
+      },
+      {
+       "date": "2026-11-21",
+       "followers": 7791
+      },
+      {
+       "date": "2026-11-22",
+       "followers": 7792
+      },
+      {
+       "date": "2026-11-23",
+       "followers": 7791
+      },
+      {
+       "date": "2026-11-24",
+       "followers": 7793
+      },
+      {
+       "date": "2026-11-25",
+       "followers": 7793
+      },
+      {
+       "date": "2026-11-26",
+       "followers": 7791
+      },
+      {
+       "date": "2026-11-27",
+       "followers": 7791
+      },
+      {
+       "date": "2026-11-28",
+       "followers": 7790
+      },
+      {
+       "date": "2026-11-29",
+       "followers": 8262
+      },
+      {
+       "date": "2026-11-30",
+       "followers": 8813
+      },
+      {
+       "date": "2026-12-01",
+       "followers": 8911
+      },
+      {
+       "date": "2026-12-02",
+       "followers": 9022
+      },
+      {
+       "date": "2026-12-03",
+       "followers": 9344
+      },
+      {
+       "date": "2026-12-04",
+       "followers": 9307
+      },
+      {
+       "date": "2026-12-05",
+       "followers": 10324
+      },
+      {
+       "date": "2026-12-06",
+       "followers": 11138
+      },
+      {
+       "date": "2026-12-07",
+       "followers": 11136
+      },
+      {
+       "date": "2026-12-08",
+       "followers": 9580
+      },
+      {
+       "date": "2026-12-09",
+       "followers": 9473
+      },
+      {
+       "date": "2026-12-10",
+       "followers": 9471
+      },
+      {
+       "date": "2026-12-11",
+       "followers": 9472
+      },
+      {
+       "date": "2026-12-12",
+       "followers": 9470
+      },
+      {
+       "date": "2026-12-13",
+       "followers": 9470
+      },
+      {
+       "date": "2026-12-14",
+       "followers": 9469
+      },
+      {
+       "date": "2026-12-15",
+       "followers": 9471
+      },
+      {
+       "date": "2026-12-16",
+       "followers": 9468
+      },
+      {
+       "date": "2026-12-17",
+       "followers": 9469
+      }
+     ]
+    },
+    "dateRange": {
+     "from": "2026-11-17T00:00:00.000Z",
+     "to": "2026-12-17T23:59:59.999Z"
+    },
+    "granularity": "daily"
+   },
+   "daily_metrics": {
+    "dailyData": [
+     {
+      "date": "2026-11-18",
+      "postCount": 3,
+      "platforms": {
+       "tiktok": 3
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 1484,
+       "likes": 91,
+       "comments": 0,
+       "shares": 6,
+       "saves": 12,
+       "clicks": 0,
+       "views": 1583
+      }
+     },
+     {
+      "date": "2026-11-19",
+      "postCount": 4,
+      "platforms": {
+       "tiktok": 4
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 2148,
+       "likes": 121,
+       "comments": 3,
+       "shares": 0,
+       "saves": 5,
+       "clicks": 0,
+       "views": 2176
+      }
+     },
+     {
+      "date": "2026-11-20",
+      "postCount": 8,
+      "platforms": {
+       "tiktok": 8
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 3261,
+       "likes": 165,
+       "comments": 2,
+       "shares": 2,
+       "saves": 13,
+       "clicks": 0,
+       "views": 3387
+      }
+     },
+     {
+      "date": "2026-11-21",
+      "postCount": 8,
+      "platforms": {
+       "tiktok": 8
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 1682,
+       "likes": 115,
+       "comments": 2,
+       "shares": 0,
+       "saves": 7,
+       "clicks": 0,
+       "views": 2989
+      }
+     },
+     {
+      "date": "2026-11-22",
+      "postCount": 3,
+      "platforms": {
+       "tiktok": 3
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 917,
+       "likes": 32,
+       "comments": 1,
+       "shares": 1,
+       "saves": 2,
+       "clicks": 0,
+       "views": 978
+      }
+     },
+     {
+      "date": "2026-11-23",
+      "postCount": 4,
+      "platforms": {
+       "tiktok": 4
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 1154,
+       "likes": 37,
+       "comments": 1,
+       "shares": 0,
+       "saves": 5,
+       "clicks": 0,
+       "views": 1235
+      }
+     },
+     {
+      "date": "2026-11-24",
+      "postCount": 3,
+      "platforms": {
+       "tiktok": 3
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 893,
+       "likes": 20,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 933
+      }
+     },
+     {
+      "date": "2026-11-25",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 665,
+       "likes": 28,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 805
+      }
+     },
+     {
+      "date": "2026-11-28",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 216,
+       "likes": 24,
+       "comments": 0,
+       "shares": 1,
+       "saves": 1,
+       "clicks": 0,
+       "views": 268
+      }
+     },
+     {
+      "date": "2026-11-29",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 28,
+       "comments": 0,
+       "shares": 1,
+       "saves": 1,
+       "clicks": 0,
+       "views": 396
+      }
+     },
+     {
+      "date": "2026-11-30",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 18,
+       "comments": 0,
+       "shares": 1,
+       "saves": 1,
+       "clicks": 0,
+       "views": 377
+      }
+     },
+     {
+      "date": "2026-12-02",
+      "postCount": 4,
+      "platforms": {
+       "tiktok": 4
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 43428,
+       "likes": 958,
+       "comments": 5,
+       "shares": 11,
+       "saves": 158,
+       "clicks": 0,
+       "views": 51087
+      }
+     },
+     {
+      "date": "2026-12-03",
+      "postCount": 4,
+      "platforms": {
+       "tiktok": 4
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 5222,
+       "likes": 86,
+       "comments": 0,
+       "shares": 0,
+       "saves": 6,
+       "clicks": 0,
+       "views": 5413
+      }
+     },
+     {
+      "date": "2026-12-04",
+      "postCount": 3,
+      "platforms": {
+       "tiktok": 3
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 2128,
+       "likes": 67,
+       "comments": 7,
+       "shares": 1,
+       "saves": 0,
+       "clicks": 0,
+       "views": 2187
+      }
+     },
+     {
+      "date": "2026-12-05",
+      "postCount": 4,
+      "platforms": {
+       "tiktok": 4
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 10220,
+       "likes": 245,
+       "comments": 9,
+       "shares": 13,
+       "saves": 23,
+       "clicks": 0,
+       "views": 10445
+      }
+     },
+     {
+      "date": "2026-12-06",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 1562,
+       "likes": 112,
+       "comments": 2,
+       "shares": 0,
+       "saves": 7,
+       "clicks": 0,
+       "views": 1751
+      }
+     },
+     {
+      "date": "2026-12-07",
+      "postCount": 4,
+      "platforms": {
+       "tiktok": 4
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 2903,
+       "likes": 44,
+       "comments": 1,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 3165
+      }
+     },
+     {
+      "date": "2026-12-16",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 15,
+       "comments": 0,
+       "shares": 0,
+       "saves": 4,
+       "clicks": 0,
+       "views": 769
+      }
+     },
+     {
+      "date": "2026-12-17",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 12,
+       "comments": 0,
+       "shares": 0,
+       "saves": 3,
+       "clicks": 0,
+       "views": 834
+      }
+     }
+    ],
+    "platformBreakdown": [
+     {
+      "platform": "tiktok",
+      "postCount": 65,
+      "impressions": 0,
+      "reach": 77883,
+      "likes": 2218,
+      "comments": 33,
+      "shares": 37,
+      "saves": 251,
+      "clicks": 0,
+      "views": 90778
+     }
+    ],
+    "totals": {
+     "postCount": 65,
+     "impressions": 0,
+     "reach": 77883,
+     "likes": 2218,
+     "comments": 33,
+     "shares": 37,
+     "saves": 251,
+     "clicks": 0,
+     "views": 90778,
+     "engagement": 2539
+    }
+   },
+   "best_time": {
+    "slots": [
+     {
+      "day_of_week": 2,
+      "hour": 14,
+      "avg_engagement": 356,
+      "post_count": 3
+     },
+     {
+      "day_of_week": 5,
+      "hour": 6,
+      "avg_engagement": 186,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 6,
+      "hour": 14,
+      "avg_engagement": 64,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 21,
+      "avg_engagement": 58,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 5,
+      "hour": 17,
+      "avg_engagement": 58,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 6,
+      "hour": 6,
+      "avg_engagement": 57,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 22,
+      "avg_engagement": 48,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 6,
+      "avg_engagement": 42,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 3,
+      "hour": 6,
+      "avg_engagement": 40,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 15,
+      "avg_engagement": 38,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 1,
+      "avg_engagement": 35,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 5,
+      "hour": 19,
+      "avg_engagement": 35,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 19,
+      "avg_engagement": 30,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 14,
+      "avg_engagement": 29,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 1,
+      "avg_engagement": 28,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 22,
+      "avg_engagement": 27,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 5,
+      "hour": 21,
+      "avg_engagement": 26,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 5,
+      "hour": 15,
+      "avg_engagement": 25,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 3,
+      "hour": 14,
+      "avg_engagement": 23,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 0,
+      "hour": 17,
+      "avg_engagement": 22,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 2,
+      "hour": 19,
+      "avg_engagement": 20.5,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 6,
+      "hour": 19,
+      "avg_engagement": 19,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 17,
+      "avg_engagement": 19,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 16,
+      "avg_engagement": 18,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 17,
+      "avg_engagement": 18,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 6,
+      "hour": 20,
+      "avg_engagement": 17,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 17,
+      "avg_engagement": 16,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 6,
+      "hour": 13,
+      "avg_engagement": 16,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 5,
+      "hour": 22,
+      "avg_engagement": 16,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 4,
+      "hour": 20,
+      "avg_engagement": 15,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 3,
+      "hour": 20,
+      "avg_engagement": 15,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 15,
+      "avg_engagement": 14,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 0,
+      "hour": 18,
+      "avg_engagement": 12,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 19,
+      "avg_engagement": 11,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 5,
+      "hour": 14,
+      "avg_engagement": 11,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 0,
+      "hour": 14,
+      "avg_engagement": 11,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 6,
+      "hour": 17,
+      "avg_engagement": 11,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 5,
+      "hour": 20,
+      "avg_engagement": 10.5,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 5,
+      "hour": 1,
+      "avg_engagement": 10.5,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 1,
+      "hour": 19,
+      "avg_engagement": 10,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 6,
+      "hour": 15,
+      "avg_engagement": 9.5,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 0,
+      "hour": 12,
+      "avg_engagement": 8,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 13,
+      "avg_engagement": 8,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 18,
+      "avg_engagement": 7,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 0,
+      "hour": 19,
+      "avg_engagement": 7,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 1,
+      "hour": 14,
+      "avg_engagement": 6,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 0,
+      "hour": 6,
+      "avg_engagement": 5,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 1,
+      "hour": 17,
+      "avg_engagement": 4,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 2,
+      "hour": 13,
+      "avg_engagement": 1,
+      "post_count": 1
+     }
+    ]
+   }
+  },
+  "triangletho": {
+   "bot": "triangletho",
+   "format": "1vs1 money battle marble race",
+   "account_id": "6b2429ac91cb4e20a5a2d80d",
+   "analytics": {
+    "overview": {
+     "totalPosts": 0,
+     "publishedPosts": 0,
+     "scheduledPosts": 0,
+     "lastSync": "2026-12-17T18:44:52.248Z",
+     "dataStaleness": {
+      "staleAccountCount": 1,
+      "syncTriggered": true
+     }
+    },
+    "posts": [],
+    "pagination": {
+     "page": 1,
+     "limit": 50,
+     "total": 0,
+     "pages": 1
+    },
+    "accounts": [
+     {
+      "_id": "6b2429ac91cb4e20a5a2d80d",
+      "platform": "tiktok",
+      "username": "triangletho",
+      "displayName": "triangletho",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533015315_e37d89cea34fb583_tiktok-avatar--000uwN_HXGRobeIs6weM2Rh5ZzlsOBxgWIU.jpg",
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "followersCount": 7,
+      "followersLastUpdated": "2026-12-17T18:43:35.570Z"
+     },
+     {
+      "_id": "6b242da16dfbf755fea7536b",
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "followersCount": 0,
+      "followersLastUpdated": "2026-12-17T18:44:49.827Z"
+     }
+    ],
+    "hasAnalyticsAccess": true
+   },
+   "followers": {
+    "accounts": [
+     {
+      "_id": "6b2429ac91cb4e20a5a2d80d",
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "isActive": true,
+      "platform": "tiktok",
+      "username": "triangletho",
+      "displayName": "triangletho",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533015315_e37d89cea34fb583_tiktok-avatar--000uwN_HXGRobeIs6weM2Rh5ZzlsOBxgWIU.jpg",
+      "currentFollowers": 7,
+      "lastUpdated": "2026-12-17T18:43:35.570Z",
+      "growth": 0,
+      "growthPercentage": 0,
+      "dataPoints": 0
+     }
+    ],
+    "stats": {
+     "6b2429ac91cb4e20a5a2d80d": []
+    },
+    "dateRange": {
+     "from": "2026-11-17T00:00:00.000Z",
+     "to": "2026-12-17T23:59:59.999Z"
+    },
+    "granularity": "daily"
+   },
+   "daily_metrics": {
+    "dailyData": [],
+    "platformBreakdown": [],
+    "totals": {
+     "postCount": 0,
+     "impressions": 0,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 0,
+     "engagement": 0
+    }
+   },
+   "best_time": {
+    "slots": []
+   }
+  },
+  "cubethat": {
+   "bot": "cubethat",
+   "format": "$2 -> $4 billion merge",
+   "account_id": "6b242da16dfbf755fea7536b",
+   "analytics": {
+    "overview": {
+     "totalPosts": 0,
+     "publishedPosts": 0,
+     "scheduledPosts": 0,
+     "lastSync": "2026-12-17T18:44:52.248Z",
+     "dataStaleness": {
+      "staleAccountCount": 1,
+      "syncTriggered": true
+     }
+    },
+    "posts": [],
+    "pagination": {
+     "page": 1,
+     "limit": 50,
+     "total": 0,
+     "pages": 1
+    },
+    "accounts": [
+     {
+      "_id": "6b2429ac91cb4e20a5a2d80d",
+      "platform": "tiktok",
+      "username": "triangletho",
+      "displayName": "triangletho",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533015315_e37d89cea34fb583_tiktok-avatar--000uwN_HXGRobeIs6weM2Rh5ZzlsOBxgWIU.jpg",
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "followersCount": 7,
+      "followersLastUpdated": "2026-12-17T18:43:35.570Z"
+     },
+     {
+      "_id": "6b242da16dfbf755fea7536b",
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "followersCount": 0,
+      "followersLastUpdated": "2026-12-17T18:44:49.827Z"
+     }
+    ],
+    "hasAnalyticsAccess": true
+   },
+   "followers": {
+    "accounts": [
+     {
+      "_id": "6b242da16dfbf755fea7536b",
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "isActive": true,
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "currentFollowers": 0,
+      "lastUpdated": "2026-12-17T18:44:49.827Z",
+      "growth": 0,
+      "growthPercentage": 0,
+      "dataPoints": 0
+     }
+    ],
+    "stats": {
+     "6b242da16dfbf755fea7536b": []
+    },
+    "dateRange": {
+     "from": "2026-11-17T00:00:00.000Z",
+     "to": "2026-12-17T23:59:59.999Z"
+    },
+    "granularity": "daily"
+   },
+   "daily_metrics": {
+    "dailyData": [],
+    "platformBreakdown": [],
+    "totals": {
+     "postCount": 0,
+     "impressions": 0,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 0,
+     "engagement": 0
+    }
+   },
+   "best_time": {
+    "slots": []
+   }
+  },
+  "letballout": {
+   "bot": "ballbot2",
+   "format": "ball escape, synthwave + streak",
+   "account_id": "6b2455da3b352e8cb34868e3",
+   "analytics": {
+    "overview": {
+     "totalPosts": 0,
+     "publishedPosts": 0,
+     "scheduledPosts": 0,
+     "lastSync": "2026-12-17T21:36:29.545Z",
+     "dataStaleness": {
+      "staleAccountCount": 0,
+      "syncTriggered": false
+     }
+    },
+    "posts": [],
+    "pagination": {
+     "page": 1,
+     "limit": 50,
+     "total": 0,
+     "pages": 1
+    },
+    "accounts": [
+     {
+      "_id": "6b2455da3b352e8cb34868e3",
+      "platform": "tiktok",
+      "username": "letballout",
+      "displayName": "letballout",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543386194_6207783a7ea39044_tiktok-avatar--000308IyK_EHnXL6IySBl3IesdW3cVuYlAn.jpg",
+      "profileId": "6b2454651aa410b21045edd8",
+      "followersCount": 0,
+      "followersLastUpdated": "2026-12-17T21:36:26.406Z"
+     },
+     {
+      "_id": "6b2454e4f7d9d941e59bc7eb",
+      "platform": "tiktok",
+      "username": "justproductslift",
+      "displayName": "oceanball",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543140676_0a5bf0f5a537e2fa_tiktok-avatar--000cT-63gBaehLkt1thmL7GYc1Q9aVgPQuF.jpg",
+      "profileId": "6b2454651aa410b21045edd8",
+      "followersCount": 0,
+      "followersLastUpdated": "2026-12-17T21:32:20.858Z"
+     }
+    ],
+    "hasAnalyticsAccess": true
+   },
+   "followers": {
+    "accounts": [
+     {
+      "_id": "6b2455da3b352e8cb34868e3",
+      "profileId": "6b2454651aa410b21045edd8",
+      "isActive": true,
+      "platform": "tiktok",
+      "username": "letballout",
+      "displayName": "letballout",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543386194_6207783a7ea39044_tiktok-avatar--000308IyK_EHnXL6IySBl3IesdW3cVuYlAn.jpg",
+      "currentFollowers": 0,
+      "lastUpdated": "2026-12-17T21:36:26.406Z",
+      "growth": 0,
+      "growthPercentage": 0,
+      "dataPoints": 0
+     }
+    ],
+    "stats": {
+     "6b2455da3b352e8cb34868e3": []
+    },
+    "dateRange": {
+     "from": "2026-11-17T00:00:00.000Z",
+     "to": "2026-12-17T23:59:59.999Z"
+    },
+    "granularity": "daily"
+   },
+   "daily_metrics": {
+    "dailyData": [],
+    "platformBreakdown": [],
+    "totals": {
+     "postCount": 0,
+     "impressions": 0,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 0,
+     "engagement": 0
+    }
+   },
+   "best_time": {
+    "slots": []
+   }
+  },
+  "justproductslift": {
+   "bot": "ballbot2",
+   "format": "ball escape, deep ocean + streak",
+   "account_id": "6b2454e4f7d9d941e59bc7eb",
+   "analytics": {
+    "overview": {
+     "totalPosts": 0,
+     "publishedPosts": 0,
+     "scheduledPosts": 0,
+     "lastSync": "2026-12-17T21:36:29.545Z",
+     "dataStaleness": {
+      "staleAccountCount": 0,
+      "syncTriggered": false
+     }
+    },
+    "posts": [],
+    "pagination": {
+     "page": 1,
+     "limit": 50,
+     "total": 0,
+     "pages": 1
+    },
+    "accounts": [
+     {
+      "_id": "6b2455da3b352e8cb34868e3",
+      "platform": "tiktok",
+      "username": "letballout",
+      "displayName": "letballout",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543386194_6207783a7ea39044_tiktok-avatar--000308IyK_EHnXL6IySBl3IesdW3cVuYlAn.jpg",
+      "profileId": "6b2454651aa410b21045edd8",
+      "followersCount": 0,
+      "followersLastUpdated": "2026-12-17T21:36:26.406Z"
+     },
+     {
+      "_id": "6b2454e4f7d9d941e59bc7eb",
+      "platform": "tiktok",
+      "username": "justproductslift",
+      "displayName": "oceanball",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543140676_0a5bf0f5a537e2fa_tiktok-avatar--000cT-63gBaehLkt1thmL7GYc1Q9aVgPQuF.jpg",
+      "profileId": "6b2454651aa410b21045edd8",
+      "followersCount": 0,
+      "followersLastUpdated": "2026-12-17T21:32:20.858Z"
+     }
+    ],
+    "hasAnalyticsAccess": true
+   },
+   "followers": {
+    "accounts": [
+     {
+      "_id": "6b2454e4f7d9d941e59bc7eb",
+      "profileId": "6b2454651aa410b21045edd8",
+      "isActive": true,
+      "platform": "tiktok",
+      "username": "justproductslift",
+      "displayName": "oceanball",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543140676_0a5bf0f5a537e2fa_tiktok-avatar--000cT-63gBaehLkt1thmL7GYc1Q9aVgPQuF.jpg",
+      "currentFollowers": 0,
+      "lastUpdated": "2026-12-17T21:32:20.858Z",
+      "growth": 0,
+      "growthPercentage": 0,
+      "dataPoints": 0
+     }
+    ],
+    "stats": {
+     "6b2454e4f7d9d941e59bc7eb": []
+    },
+    "dateRange": {
+     "from": "2026-11-17T00:00:00.000Z",
+     "to": "2026-12-17T23:59:59.999Z"
+    },
+    "granularity": "daily"
+   },
+   "daily_metrics": {
+    "dailyData": [],
+    "platformBreakdown": [],
+    "totals": {
+     "postCount": 0,
+     "impressions": 0,
+     "reach": 0,
+     "likes": 0,
+     "comments": 0,
+     "shares": 0,
+     "saves": 0,
+     "clicks": 0,
+     "views": 0,
+     "engagement": 0
+    }
+   },
+   "best_time": {
+    "slots": []
+   }
+  }
+ },
+ "bots": {
+  "ballbot": {
+   "history": [
+    {
+     "day": "2026-12-16",
+     "songs": [
+      "s0001",
+      "s0002",
+      "s0003"
+     ],
+     "failed": []
+    },
+    {
+     "day": "2026-12-17",
+     "songs": [
+      "s0004",
+      "s0005",
+      "s0006"
+     ],
+     "failed": []
+    },
+    {
+     "day": "2026-12-18",
+     "songs": {
+      "balls": [
+       "s0007",
+       "s0008",
+       "s0009"
+      ]
+     },
+     "failed": []
+    }
+   ],
+   "times": [
+    "14:00",
+    "18:30",
+    "22:30"
+   ],
+   "paused": false,
+   "songs_total": 80,
+   "songs": {
+    "s0001": "hate that i made you love me",
+    "s0002": "Housewife",
+    "s0003": "the cure",
+    "s0004": "Time Back",
+    "s0005": "Like a Prayer",
+    "s0006": "Dancing On My Own (Live)",
+    "s0007": "Faded (Slowed Remix)",
+    "s0008": "Closer (feat. Halsey)",
+    "s0009": "All I Want for Christmas Is You",
+    "s0010": "ssstik.io_1797357760816.mp3",
+    "s0011": "ssstik.io_1797357967038.mp3",
+    "s0012": "ssstik.io_1797358004437.mp3",
+    "s0013": "ssstik.io_1797358034488.mp3",
+    "s0014": "ssstik.io_1797358066460.mp3",
+    "s0015": "ssstik.io_1797358123013.mp3",
+    "s0016": "ssstik.io_1797358171519.mp3",
+    "s0017": "ssstik.io_1797358206615.mp3",
+    "s0018": "ssstik.io_1797358240316.mp3",
+    "s0019": "ssstik.io_1797358267304.mp3",
+    "s0020": "ssstik.io_1797358309170.mp3",
+    "s0021": "ssstik.io_1797358339249.mp3",
+    "s0022": "ssstik.io_1797358367697.mp3",
+    "s0023": "ssstik.io_1797358397480.mp3",
+    "s0024": "ssstik.io_1797358428854.mp3",
+    "s0025": "ssstik.io_1797358455506.mp3",
+    "s0026": "ssstik.io_1797358573688.mp3",
+    "s0027": "ssstik.io_1797358599524.mp3",
+    "s0028": "ssstik.io_1797358626167.mp3",
+    "s0029": "ssstik.io_1797358653484.mp3",
+    "s0030": "ssstik.io_1797358684726.mp3",
+    "s0031": "ssstik.io_1797358714495.mp3",
+    "s0032": "ssstik.io_1797358740339.mp3",
+    "s0033": "ssstik.io_1797358768418.mp3",
+    "s0034": "ssstik.io_1797358800410.mp3",
+    "s0035": "ssstik.io_1797358817640.mp3",
+    "s0036": "ssstik.io_1797358844533.mp3",
+    "s0037": "ssstik.io_1797358868176.mp3",
+    "s0038": "ssstik.io_1797358893115.mp3",
+    "s0039": "ssstik.io_1797358919540.mp3",
+    "s0040": "ssstik.io_1797358945554.mp3",
+    "s0041": "ssstik.io_1797358972944.mp3",
+    "s0042": "ssstik.io_1797359010152.mp3",
+    "s0043": "ssstik.io_1797359049033.mp3",
+    "s0044": "ssstik.io_1797359080727.mp3",
+    "s0045": "ssstik.io_1797359105740.mp3",
+    "s0046": "ssstik.io_1797359133808.mp3",
+    "s0047": "ssstik.io_1797359163484.mp3",
+    "s0048": "ssstik.io_1797359194844.mp3",
+    "s0049": "ssstik.io_1797359236517.mp3",
+    "s0050": "ssstik.io_1797359263155.mp3",
+    "s0051": "ssstik.io_1797359322557.mp3",
+    "s0052": "ssstik.io_1797359346954.mp3",
+    "s0053": "ssstik.io_1797359421118.mp3",
+    "s0054": "ssstik.io_1797359446262.mp3",
+    "s0055": "ssstik.io_1797359510191.mp3",
+    "s0056": "ssstik.io_1797359535960.mp3",
+    "s0057": "ssstik.io_1797359569887.mp3",
+    "s0058": "ssstik.io_1797359595275.mp3",
+    "s0059": "ssstik.io_1797359623171.mp3",
+    "s0060": "ssstik.io_1797359650205.mp3",
+    "s0061": "ssstik.io_1797359695834.mp3",
+    "s0062": "ssstik.io_1797359722766.mp3",
+    "s0063": "ssstik.io_1797359940154.mp3",
+    "s0064": "ssstik.io_1797359963231.mp3",
+    "s0065": "ssstik.io_1797360088849.mp3",
+    "s0066": "ssstik.io_1797360115227.mp3",
+    "s0067": "ssstik.io_1797360149912.mp3",
+    "s0068": "ssstik.io_1797360208041.mp3",
+    "s0069": "ssstik.io_1797360232566.mp3",
+    "s0070": "ssstik.io_1797360259496.mp3",
+    "s0071": "ssstik.io_1797360285285.mp3",
+    "s0072": "ssstik.io_1797360313149.mp3",
+    "s0073": "ssstik.io_1797360346191.mp3",
+    "s0074": "ssstik.io_1797360439174.mp3",
+    "s0075": "ssstik.io_1797360465402.mp3",
+    "s0076": "ssstik.io_1797360492742.mp3",
+    "s0077": "ssstik.io_1797360583039.mp3",
+    "s0078": "ssstik.io_1797360610456.mp3",
+    "s0079": "ssstik.io_1797360632116.mp3",
+    "s0080": "ssstik.io_1797360654795.mp3"
+   }
+  },
+  "triangletho": {
+   "history": [
+    {
+     "day": "2026-12-17-now",
+     "matches": [
+      51
+     ]
+    },
+    {
+     "day": "2026-12-17-now",
+     "matches": [
+      4
+     ]
+    },
+    {
+     "day": "2026-12-17-now",
+     "matches": [
+      42
+     ]
+    }
+   ]
+  },
+  "cubethat": {
+   "history": [
+    {
+     "day": "2026-12-17-now",
+     "matches": [
+      0
+     ]
+    },
+    {
+     "day": "2026-12-17-now",
+     "matches": [
+      1
+     ]
+    }
+   ]
+  },
+  "ballbot2": {
+   "history": [
+    {
+     "day": "2026-12-17-now",
+     "pos": 1
+    }
+   ]
+  },
+  "triangletho_times": "13:00 17:30 21:30",
+  "cubethat_times": "12:00 16:30 20:30",
+  "ballbot2_times": "11:30 15:30 19:30"
+ },
+ "server": {
+  "timers": "Fri 2026-12-18 01:00:00 CET 1h 15min -                                      - ballbot2-daily.timer         ballbot2-daily.service\nFri 2026-12-18 04:00:00 CET 4h 15min -                                      - battlebot-daily.timer        battlebot-daily.service\nFri 2026-12-18 05:00:00 CET 5h 15min -                                      - cubebot-daily.timer          cubebot-daily.service\nFri 2026-12-18 19:00:00 CET      19h Thu 2026-12-17 19:00:16 CET 4h 43min ago ballbot-daily.timer          ballbot-daily.service\nFri 2026-12-18 20:40:00 CET      20h -                                      - stats-push.timer             stats-push.service\n",
+  "last_results": "ballbot-daily: success Thu 2026-12-17 19:28:23 CET 0 \nballbot2-daily: success  0 \nbattlebot-daily: success  0 \ncubebot-daily: success  0 \nstats-push: success  0 \ncontrol-agent: success  0 \n",
+  "telegram_bot": "active\n",
+  "logs": {
+   "ballbot": "2026-12-17 19:19:58,579 INFO bot started\n2026-12-17 19:23:55,219 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 19:28:22,478 WARNING Aiohttp retry client was not closed\n2026-12-17 19:28:22,479 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f235896dd30>\n2026-12-17 19:28:22,479 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f23589f8250>, 175477.524398848)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f235896dfd0>\n2026-12-17 19:28:22,480 WARNING Aiohttp retry client was not closed\n2026-12-17 19:28:22,480 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f2358110190>\n2026-12-17 19:28:22,480 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f23589fad50>, 175832.839372525)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f2358110410>\n2026-12-17 19:28:22,481 WARNING Aiohttp retry client was not closed\n2026-12-17 19:28:22,482 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f2358110910>\n2026-12-17 19:28:22,482 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f23589fb250>, 176149.856912038)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f2358110b90>\n2026-12-17 20:10:12,235 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 20:41:57,233 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 22:03:23,223 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 22:04:21,000 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 23:19:37,715 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n",
+   "battle_cube": "2026-12-17 20:49:37,740 /srv/battlebot/out/2026-12-17-now/1_triangletho.mp4 in 257s: {'seed': 9784047, 'end': 23.3, 'ks': [6, 7], 'changes': 3, 'winner': 'CHARIZARD'}\n2026-12-17 21:15:37,240 /srv/battlebot/out/2026-12-17-now/1_triangletho.mp4 in 237s: {'seed': 9784047, 'end': 23.3, 'ks': [6, 7], 'changes': 3, 'winner': 'XBOX'}\n2026-12-17 21:20:43,350 /srv/battlebot/out/cube_2026-12-17-now/1_cubethat.mp4 in 293s: {'final_t': 27.57, 'length': 30.37, 'spawned': 36, 'seed': 457031}\n2026-12-17 21:29:12,540 /srv/battlebot/out/2026-12-17-now/1_triangletho.mp4 in 222s: {'seed': 9784047, 'end': 23.3, 'ks': [6, 7], 'changes': 3, 'winner': 'EBAY'}\n2026-12-17 21:33:25,709 /srv/battlebot/out/cube_2026-12-17-now/1_cubethat.mp4 in 241s: {'final_t': 27.49, 'length': 30.29, 'spawned': 36, 'seed': 457000}\n",
+   "ballbot2": ""
+  },
+  "disk": "/dev/vda4        62G   11G   49G  18% /\n",
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:            3921        1265         813           0        2110        2656\n",
+  "uptime": " 23:44:08 up 2 days,  5:22,  3 users,  load average: 5.44, 4.99, 4.08\n",
+  "code_version": "be3a8b8 Fernbedienung: control_agent (nur erlaubte, freigegebene Aktionen über control/queue.json), statsrepo-Modul, Server-Bericht in der Statistik, CONTROL.md Thu Dec 17 23:41:21 2026 +0100\n"
+ }
+}
