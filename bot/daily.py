@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.join(ROOT, 'engine'))
 import run_song
 from . import zernio, captions, songid, monitor
 
-LONG = {'bruv': 61.0}          # justliftbruv: 1-minute videos (60 s music + 1 s silence), songs under ~59 s are skipped
+LONG = {'bruv': 61.0}          # /minute an: justliftbruv makes 1-minute videos (60 s music + 1 s silence) from its own 1-minute library
 WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
 
 
@@ -60,7 +60,11 @@ def run(test=False):
     with state() as st:
         if st['paused'] and not test: send('⏸ Pausiert – für morgen wird nichts geplant. /weiter schaltet es wieder ein.'); return
         n = 1 if test else len(st['times'])
+        long_on = st['bruv_long']
         for v in ('balls', 'bruv'):
+            if v == 'bruv' and not long_on:                      # normal mode: same songs as justliftballs
+                if 'balls' in jobs: jobs['bruv'] = dict(jobs['balls'], shared=True)
+                continue
             lib = LIB_OF[v]; q, pr, cy = LIBS[lib]
             if not lib_songs(st, lib): continue
             ids = (st[pr] + st[q] + [s['id'] for s in lib_songs(st, lib)])[:1] if test else pick(st, n + 2, lib)
@@ -71,8 +75,8 @@ def run(test=False):
     day = (now() + dt.timedelta(days=1)).date()
     tag = day.isoformat() + ('-test' if test else '')
     day_dir = P('work', tag); out_dir = P('out', tag); os.makedirs(out_dir, exist_ok=True)
-    send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n * len(jobs)} Video(s) für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {4 * n * len(jobs) + (4 * n if 'bruv' in jobs else 0)} Min."
-         + ('' if 'bruv' in jobs else '\n⏸ justliftbruv: noch keine deutschen Songs – pausiert. Schick mir /de und einen Drive-Link.'))
+    send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n * len(jobs)} Video(s) für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {4 * n * len(jobs) + (5 * n if long_on and 'bruv' in jobs else 0)} Min."
+         + ('' if 'bruv' in jobs else '\n⏸ justliftbruv: 1-Minuten-Modus ist an, aber noch keine 1-Minuten-Sounds – pausiert. Schick mir /min und einen Drive-Link.'))
     rnd = random.Random(tag); blocks, failed, post_err, used = [], [], [], {}
     for v, job in jobs.items():
         done = []
@@ -80,7 +84,7 @@ def run(test=False):
             if len(done) >= n: break
             s = songs[sid]; t0 = time.time()
             try:
-                res = run_song.run(s['file'], os.path.join(day_dir, v, sid), (v,), theme_idx=pal0 + len(done), do_render=True, total=LONG.get(v),
+                res = run_song.run(s['file'], os.path.join(day_dir, v, sid), (v,), theme_idx=pal0 + len(done), do_render=True, total=None if job.get('shared') else LONG.get(v),
                                    a0_shift=0.37 * ((job['cycle'] - 1) % 5), avoid_w0=s.get('last_w0') if job['cycle'] > 1 else None)
                 if not (res['variants'][v].get('ok') and res['variants'][v].get('video')): raise RuntimeError('Timing-Prüfung nicht bestanden')
                 if not s.get('idtried'):
@@ -106,7 +110,7 @@ def run(test=False):
             try: send_video(preview(final), f"{'🧪 TEST · ' if test else ''}{NAMES[v]} · {WD[day.weekday()]} {when:%H:%M}\n{cap}")
             except Exception: log.exception('preview failed')
         blocks.append(f'<b>{NAMES[v]}</b>\n' + ('\n'.join(lines) or '– nichts –') + (f'\n⚠️ Nur {len(done)} von {n} geschafft.' if len(done) < n else ''))
-    if 'bruv' not in jobs: blocks.append('<b>justliftbruv</b>\n⏸ pausiert – noch keine deutschen Songs')
+    if 'bruv' not in jobs: blocks.append('<b>justliftbruv</b>\n⏸ pausiert – noch keine 1-Minuten-Sounds')
     if not test:
         with state() as st:
             for v, done in used.items():
@@ -119,13 +123,14 @@ def run(test=False):
                 if s: s['fails'] = 2 if 'zu kurz' in _ else s.get('fails', 0) + 1
             gone = {d[0] for dn in used.values() for d in dn} | {f[0] for f in failed}
             for v, job in jobs.items():
+                if job.get('shared'): continue
                 st[LIBS[job['lib']][0]][:0] = [sid for sid in job['picks'] if sid not in gone]
             st['pal_i'] = pal0 + max([len(d) for d in used.values()] or [0])
             st['last_run'] = now().isoformat(timespec='minutes')
             st['history'] = (st['history'] + [dict(day=day.isoformat(), songs={v: [d[0] for d in dn] for v, dn in used.items()},
                                                    failed=[f[0] for f in failed])])[-200:]
-            stats = [f"{'🇬🇧' if lib == 'en' else '🇩🇪'} {len(lib_songs(st, lib))} Songs · Runde {st[LIBS[lib][2]]} · noch {len(st[LIBS[lib][0]])} offen"
-                     for lib in ('en', 'de')]
+            stats = [f"{LIBNAME[lib]}: {len(lib_songs(st, lib))} Songs · Runde {st[LIBS[lib][2]]} · noch {len(st[LIBS[lib][0]])} offen"
+                     for lib in (('en', 'de') if st['bruv_long'] else ('en',))]
     msg = f"{'🧪 Testlauf fertig (nichts gepostet)' if test else '📅 Geplant für ' + WD[day.weekday()] + f' {day:%d.%m.}'}:\n\n" + '\n\n'.join(blocks)
     if failed: msg += '\n\n⚠️ Übersprungen: ' + ', '.join(esc(label(songs[sid])) + f' ({esc(e)})' for sid, e in failed)
     if post_err: msg += '\n\n❌ Posten fehlgeschlagen:\n' + '\n'.join(post_err)

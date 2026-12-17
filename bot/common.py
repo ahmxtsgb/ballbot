@@ -15,7 +15,7 @@ NAMES = {'balls': 'justliftballs', 'bruv': 'justliftbruv'}
 AUDIO_EXT = ('.mp3', '.m4a', '.wav', '.ogg', '.oga', '.opus', '.aac', '.flac', '.webm')
 DEFAULTS = dict(songs=[], queue=[], priority=[], cycle=1, paused=False, times=['14:00', '18:30', '22:30'], offset_min=[30, 60],
                 owner_chat=None, history=[], pal_i=0, next_id=1, last_run=None, warned=[],
-                de_queue=[], de_priority=[], de_cycle=1)
+                de_queue=[], de_priority=[], de_cycle=1, bruv_long=False)
 
 for _d in ('songs', 'work', 'out', 'logs'): os.makedirs(os.path.join(DATA, _d), exist_ok=True)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s',
@@ -50,10 +50,10 @@ class state:
         fcntl.flock(self.lk, fcntl.LOCK_UN); self.lk.close()
 
 
-# Two song libraries: 'en' (justliftballs) and 'de' (German songs for justliftbruv).
+# Two song libraries: 'en' (main, both accounts) and 'de' (1-minute sounds for justliftbruv, used only when bruv_long is on).
 LIBS = {'en': ('queue', 'priority', 'cycle'), 'de': ('de_queue', 'de_priority', 'de_cycle')}
 LIB_OF = {'balls': 'en', 'bruv': 'de'}
-LIBNAME = {'en': 'Englisch (justliftballs)', 'de': 'Deutsch (justliftbruv)'}
+LIBNAME = {'en': 'Hauptsammlung', 'de': '1-Minuten-Sammlung (justliftbruv)'}
 def lib_of(s): return (s or {}).get('lib', 'en')
 def lib_songs(st, lib): return [s for s in st['songs'] if lib_of(s) == lib]
 

@@ -5,8 +5,8 @@ from .common import P, ROOT, TG_TOKEN, AUDIO_EXT, LIBS, LIBNAME, lib_songs, log,
 from . import library
 
 HELP = ('🎛 <b>Befehle</b>\n'
-        '🇬🇧 <b>Englische Songs (justliftballs):</b> einfach Songs, eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link schicken.\n'
-        '🇩🇪 <b>Deutsche Songs (justliftbruv):</b> genauso, aber mit /de davor, z. B. „/de https://drive…“ (bei Dateien /de als Bildunterschrift).\n\n'
+        'Schick mir Songs (MP3 & Co.), eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link – die gehen auf beide Accounts.\n'
+        '⏱ <b>1-Minuten-Sounds</b> für justliftbruv: genauso, aber mit /min davor, z. B. „/min https://drive…“.\n\n'
         '/status – Überblick\n/naechste – die nächsten Songs\n/skip – nächsten englischen Song nach hinten · /skip de – nächsten deutschen\n'
         '/zeiten 14:00 18:30 22:30 – Post-Zeiten (justliftbruv postet 30–60 Min. später)\n'
         '/pause – nichts mehr planen · /weiter – wieder einschalten\n'
@@ -24,11 +24,14 @@ def download(file_id, dst):
 
 def status_text():
     st = load(); sid2 = {s['id']: s for s in st['songs']}; out = ['📊 <b>Status</b>']
-    for lib, acc in (('en', 'justliftballs'), ('de', 'justliftbruv')):
+    for lib in ('en', 'de'):
         q, pr, cy = LIBS[lib]; nxt = (st[pr] + st[q])[:3]; n = len(lib_songs(st, lib))
-        out.append(f"\n{'🇬🇧' if lib == 'en' else '🇩🇪'} <b>{acc}</b>: {n} Songs" + (f" · Runde {st[cy]} · noch {len(st[q]) + len(st[pr])} offen\n"
-                   f"Nächste: {', '.join(esc(label(sid2.get(x))) for x in nxt) or '–'}" if n else ' · ⏸ pausiert, bis deutsche Songs da sind'))
-    out.append(f"\n{'⏸ pausiert' if st['paused'] else '▶️ läuft'} · Post-Zeiten: {', '.join(st['times'])}\nLetzter Lauf: {st['last_run'] or '–'}")
+        if lib == 'de' and not n and not st['bruv_long']: continue
+        out.append(f"\n<b>{LIBNAME[lib]}</b>: {n} Songs" + (f" · Runde {st[cy]} · noch {len(st[q]) + len(st[pr])} offen\n"
+                   f"Nächste: {', '.join(esc(label(sid2.get(x))) for x in nxt) or '–'}" if n else ''))
+    out.append('\n⏱ justliftbruv: ' + ('nur 1-Minuten-Videos' + ('' if lib_songs(st, 'de') else ' – ⏸ pausiert, bis 1-Minuten-Sounds da sind (/min + Link)')
+                                       if st['bruv_long'] else 'normal (gleiche Songs wie justliftballs)'))
+    out.append(f"{'⏸ pausiert' if st['paused'] else '▶️ läuft'} · Post-Zeiten: {', '.join(st['times'])}\nLetzter Lauf: {st['last_run'] or '–'}")
     return '\n'.join(out)
 
 
@@ -45,7 +48,7 @@ class Bot:
             return
         if chat != st['owner_chat']: return
         f = m.get('audio') or m.get('document') or m.get('voice')
-        if f: return self.on_file(f, chat, 'de' if text.lower().startswith('/de') else 'en')
+        if f: return self.on_file(f, chat, 'de' if text.lower().startswith(('/min', '/de')) else 'en')
         if text: self.on_text(text, chat)
 
     def on_file(self, f, chat, lib='en'):
@@ -81,7 +84,7 @@ class Bot:
 
     def on_text(self, text, chat):
         url = re.search(r'https?://\S+', text)
-        if url: return threading.Thread(target=self.import_link, args=(url.group(0), chat, 'de' if text.lower().startswith('/de') else 'en'), daemon=True).start()
+        if url: return threading.Thread(target=self.import_link, args=(url.group(0), chat, 'de' if text.lower().startswith(('/min', '/de')) else 'en'), daemon=True).start()
         cmd, *args = text.split(); cmd = cmd.lower().split('@')[0]
         if cmd in ('/start', '/hilfe', '/help'): send(HELP, chat)
         elif cmd == '/status': send(status_text(), chat)
@@ -93,7 +96,14 @@ class Bot:
             if not ok or len(ok) != len(args) or len(ok) > 6: return send('So geht’s: /zeiten 14:00 18:30 22:30 (1 bis 6 Uhrzeiten)', chat)
             with state() as st: st['times'] = sorted(f'{int(a.split(":")[0]):02d}:{a.split(":")[1]}' for a in ok); t = st['times']
             send(f"🕒 Neue Post-Zeiten: {', '.join(t)} – also {len(t)} Songs pro Tag. Gilt ab dem nächsten Lauf.", chat)
-        elif cmd == '/de': send('🇩🇪 Für deutsche Songs: /de und dahinter den Drive-Link, z. B. „/de https://drive.google.com/…“', chat)
+        elif cmd in ('/min', '/de'): send('⏱ Für 1-Minuten-Sounds: /min und dahinter den Drive-Link, z. B. „/min https://drive.google.com/…“', chat)
+        elif cmd == '/minute':
+            on = bool(args) and args[0].lower() in ('an', 'ein', 'on')
+            if not args or args[0].lower() not in ('an', 'ein', 'on', 'aus', 'off'): return send('So geht’s: /minute an oder /minute aus', chat)
+            with state() as st: st['bruv_long'] = on; n = len(lib_songs(st, 'de'))
+            send(('⏱ An: justliftbruv macht ab dem nächsten Lauf nur noch 1-Minuten-Videos (1:01) aus der 1-Minuten-Sammlung.'
+                  + (f' Dort sind {n} Sounds.' if n else ' Die ist noch leer – schick mir /min und einen Drive-Link, sonst pausiert justliftbruv.'))
+                 if on else '↩️ Aus: justliftbruv postet wieder normal die gleichen Songs wie justliftballs.', chat)
         elif cmd == '/naechste':
             st = load(); sid2 = {s['id']: s for s in st['songs']}; parts = []
             for lib, acc in (('en', 'justliftballs'), ('de', 'justliftbruv')):
@@ -101,7 +111,7 @@ class Bot:
                 parts.append(f'🎵 <b>{acc}</b>:\n' + ('\n'.join(f'{i + 1}. {esc(label(sid2.get(x)))}' for i, x in enumerate(nxt)) or '– keine –'))
             send('\n\n'.join(parts), chat)
         elif cmd == '/skip':
-            lib = 'de' if args and args[0].lower() == 'de' else 'en'; q, pr, _ = LIBS[lib]
+            lib = 'de' if args and args[0].lower() in ('de', 'min') else 'en'; q, pr, _ = LIBS[lib]
             with state() as st:
                 src = st[pr] if st[pr] else st[q]
                 if not src: return send('Nichts zum Überspringen.', chat)
