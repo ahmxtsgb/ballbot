@@ -17,9 +17,15 @@ class lock:
         fcntl.flock(self.f, fcntl.LOCK_UN); self.f.close()
 
 
+def fetch():
+    # explicit refspec: the server's clone is shallow + single-branch (main), so a plain `fetch origin stats`
+    # would NOT update origin/stats and Claude's queue entries would never arrive
+    return g('fetch', '-q', 'origin', '+refs/heads/stats:refs/remotes/origin/stats')
+
+
 def sync():
     """local branch = GitHub's branch stats (new queue entries / analyses from Claude arrive here)"""
-    r = g('fetch', '-q', 'origin', 'stats')
+    r = fetch()
     if r.returncode == 0: g('reset', '-q', '--hard', 'origin/stats')
     return r.returncode == 0
 
@@ -34,7 +40,7 @@ def commit_push(msg):
         if r.returncode == 0: return True, ''
         err = r.stderr.strip()
         if 'read only' in err or 'denied' in err.lower() or 'not allowed' in err.lower(): return False, err
-        g('fetch', '-q', 'origin', 'stats')                       # someone (Claude) pushed meanwhile -> put ours on top
+        fetch()                                                    # someone (Claude) pushed meanwhile -> put ours on top
         if g('rebase', '-q', 'origin/stats').returncode != 0: g('rebase', '--abort'); return False, 'rebase-Konflikt'
         time.sleep(3)
     return False, err
