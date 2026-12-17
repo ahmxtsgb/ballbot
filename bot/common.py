@@ -14,7 +14,8 @@ ACCOUNTS = {'balls': os.environ.get('ZERNIO_BALLS_ID', '6b210fc12f7e36fda9ac2595
 NAMES = {'balls': 'justliftballs', 'bruv': 'justliftbruv'}
 AUDIO_EXT = ('.mp3', '.m4a', '.wav', '.ogg', '.oga', '.opus', '.aac', '.flac', '.webm')
 DEFAULTS = dict(songs=[], queue=[], priority=[], cycle=1, paused=False, times=['14:00', '18:30', '22:30'], offset_min=[30, 60],
-                owner_chat=None, history=[], pal_i=0, next_id=1, last_run=None, warned=[])
+                owner_chat=None, history=[], pal_i=0, next_id=1, last_run=None, warned=[],
+                de_queue=[], de_priority=[], de_cycle=1)
 
 for _d in ('songs', 'work', 'out', 'logs'): os.makedirs(os.path.join(DATA, _d), exist_ok=True)
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(levelname)s %(message)s',
@@ -47,6 +48,14 @@ class state:
     def __exit__(self, et, ev, tb):
         if et is None: save(self.d)
         fcntl.flock(self.lk, fcntl.LOCK_UN); self.lk.close()
+
+
+# Two song libraries: 'en' (justliftballs) and 'de' (German songs for justliftbruv).
+LIBS = {'en': ('queue', 'priority', 'cycle'), 'de': ('de_queue', 'de_priority', 'de_cycle')}
+LIB_OF = {'balls': 'en', 'bruv': 'de'}
+LIBNAME = {'en': 'Englisch (justliftballs)', 'de': 'Deutsch (justliftbruv)'}
+def lib_of(s): return (s or {}).get('lib', 'en')
+def lib_songs(st, lib): return [s for s in st['songs'] if lib_of(s) == lib]
 
 
 def song_by_id(st, sid): return next((s for s in st['songs'] if s['id'] == sid), None)

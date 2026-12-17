@@ -1,12 +1,13 @@
 # Telegram bot: songs in, status and controls.   python -m bot.telegram_bot
 import os, sys, re, time, json, shutil, tempfile, threading, subprocess
 import requests
-from .common import P, ROOT, TG_TOKEN, AUDIO_EXT, log, load, state, send, tg, label, esc, now
+from .common import P, ROOT, TG_TOKEN, AUDIO_EXT, LIBS, LIBNAME, lib_songs, log, load, state, send, tg, label, esc, now
 from . import library
 
 HELP = ('🎛 <b>Befehle</b>\n'
-        'Schick mir einfach Songs (MP3 & Co., gern viele auf einmal), eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link zu einer ZIP.\n\n'
-        '/status – Überblick\n/naechste – die nächsten Songs\n/skip – nächsten Song nach hinten schieben\n'
+        '🇬🇧 <b>Englische Songs (justliftballs):</b> einfach Songs, eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link schicken.\n'
+        '🇩🇪 <b>Deutsche Songs (justliftbruv):</b> genauso, aber mit /de davor, z. B. „/de https://drive…“ (bei Dateien /de als Bildunterschrift).\n\n'
+        '/status – Überblick\n/naechste – die nächsten Songs\n/skip – nächsten englischen Song nach hinten · /skip de – nächsten deutschen\n'
         '/zeiten 14:00 18:30 22:30 – Post-Zeiten (justliftbruv postet 30–60 Min. später)\n'
         '/pause – nichts mehr planen · /weiter – wieder einschalten\n'
         '/test – 1 Song als Vorschau rendern (postet nichts)\n/jetzt – den Tageslauf sofort starten (plant für morgen)\n/hilfe – diese Liste')
@@ -22,15 +23,17 @@ def download(file_id, dst):
 
 
 def status_text():
-    st = load(); nxt = (st['priority'] + st['queue'])[:3]
-    sid2 = {s['id']: s for s in st['songs']}
-    return (f"📊 <b>Status</b>\nSongs in der Sammlung: {len(st['songs'])}\nRunde {st['cycle']} · noch {len(st['queue']) + len(st['priority'])} in dieser Runde\n"
-            f"{'⏸ pausiert' if st['paused'] else '▶️ läuft'} · Post-Zeiten: {', '.join(st['times'])}\n"
-            f"Nächste Songs: {', '.join(esc(label(sid2.get(x))) for x in nxt) or '–'}\nLetzter Lauf: {st['last_run'] or '–'}")
+    st = load(); sid2 = {s['id']: s for s in st['songs']}; out = ['📊 <b>Status</b>']
+    for lib, acc in (('en', 'justliftballs'), ('de', 'justliftbruv')):
+        q, pr, cy = LIBS[lib]; nxt = (st[pr] + st[q])[:3]; n = len(lib_songs(st, lib))
+        out.append(f"\n{'🇬🇧' if lib == 'en' else '🇩🇪'} <b>{acc}</b>: {n} Songs" + (f" · Runde {st[cy]} · noch {len(st[q]) + len(st[pr])} offen\n"
+                   f"Nächste: {', '.join(esc(label(sid2.get(x))) for x in nxt) or '–'}" if n else ' · ⏸ pausiert, bis deutsche Songs da sind'))
+    out.append(f"\n{'⏸ pausiert' if st['paused'] else '▶️ läuft'} · Post-Zeiten: {', '.join(st['times'])}\nLetzter Lauf: {st['last_run'] or '–'}")
+    return '\n'.join(out)
 
 
 class Bot:
-    def __init__(self): self.pending = 0; self.last_add = 0.0; self.lock = threading.Lock()
+    def __init__(self): self.plib = 'en'; self.pending = 0; self.last_add = 0.0; self.lock = threading.Lock()
 
     def handle(self, m):
         chat = m['chat']['id']; text = (m.get('text') or m.get('caption') or '').strip()
@@ -42,10 +45,10 @@ class Bot:
             return
         if chat != st['owner_chat']: return
         f = m.get('audio') or m.get('document') or m.get('voice')
-        if f: return self.on_file(f, chat)
+        if f: return self.on_file(f, chat, 'de' if text.lower().startswith('/de') else 'en')
         if text: self.on_text(text, chat)
 
-    def on_file(self, f, chat):
+    def on_file(self, f, chat, lib='en'):
         name = f.get('file_name') or ((f.get('performer') + ' - ' if f.get('performer') else '') + (f.get('title') or 'song') + '.mp3')
         if (f.get('file_size') or 0) > 20 * 1024 * 1024:
             return send('⚠️ Telegram lässt Bots nur Dateien bis 20 MB laden. Lade die Datei in Google Drive hoch und schick mir den Freigabe-Link.', chat)
@@ -53,32 +56,32 @@ class Bot:
         try:
             download(f['file_id'], dst)
             with state() as st:
-                if name.lower().endswith('.zip'): n = library.import_zip(st, dst)
-                elif name.lower().endswith(AUDIO_EXT): n = library.add_file(st, dst, name, priority=True)
+                if name.lower().endswith('.zip'): n = library.import_zip(st, dst, lib=lib)
+                elif name.lower().endswith(AUDIO_EXT): n = library.add_file(st, dst, name, priority=True, lib=lib)
                 else: n = -1
         finally: shutil.rmtree(tmp, ignore_errors=True)
         if n < 0: return send('🤔 Das ist keine Audio-Datei.', chat)
-        with self.lock: self.pending += n; self.last_add = time.time()
+        with self.lock: self.pending += n; self.last_add = time.time(); self.plib = lib
 
     def flush(self):
         with self.lock:
             if self.pending and time.time() - self.last_add > 6:
-                st = load(); send(f"✅ {self.pending} neue(r) Song(s) gespeichert. In der Sammlung: {len(st['songs'])}.", st['owner_chat']); self.pending = 0
+                st = load(); send(f"✅ {self.pending} neue(r) Song(s) gespeichert – {LIBNAME[self.plib]}: {len(lib_songs(st, self.plib))} Songs.", st['owner_chat']); self.pending = 0
 
-    def import_link(self, url, chat):
-        send('⬇️ Lade den Link herunter …', chat)
+    def import_link(self, url, chat, lib='en'):
+        send(f'⬇️ Lade den Link herunter … ({LIBNAME[lib]})', chat)
         try:
             tmp, files = library.download_link(url)
             try:
-                with state() as st: n = library.import_files(st, files); tot = len(st['songs'])
+                with state() as st: n = library.import_files(st, files, lib); tot = len(lib_songs(st, lib))
             finally: shutil.rmtree(tmp, ignore_errors=True)
-            send(f'✅ {n} Song(s) aus dem Link übernommen. In der Sammlung: {tot}.' if n else '🤔 Im Link waren keine (neuen) Audio-Dateien.', chat)
+            send(f'✅ {n} Song(s) aus dem Link übernommen – {LIBNAME[lib]}: {tot} Songs.' if n else '🤔 Im Link waren keine (neuen) Audio-Dateien.', chat)
         except Exception as e:
             log.exception('link'); send(f'⚠️ Download hat nicht geklappt: {esc(e)}\nIst der Link auf „Jeder mit dem Link“ freigegeben?', chat)
 
     def on_text(self, text, chat):
         url = re.search(r'https?://\S+', text)
-        if url: return threading.Thread(target=self.import_link, args=(url.group(0), chat), daemon=True).start()
+        if url: return threading.Thread(target=self.import_link, args=(url.group(0), chat, 'de' if text.lower().startswith('/de') else 'en'), daemon=True).start()
         cmd, *args = text.split(); cmd = cmd.lower().split('@')[0]
         if cmd in ('/start', '/hilfe', '/help'): send(HELP, chat)
         elif cmd == '/status': send(status_text(), chat)
@@ -90,14 +93,19 @@ class Bot:
             if not ok or len(ok) != len(args) or len(ok) > 6: return send('So geht’s: /zeiten 14:00 18:30 22:30 (1 bis 6 Uhrzeiten)', chat)
             with state() as st: st['times'] = sorted(f'{int(a.split(":")[0]):02d}:{a.split(":")[1]}' for a in ok); t = st['times']
             send(f"🕒 Neue Post-Zeiten: {', '.join(t)} – also {len(t)} Songs pro Tag. Gilt ab dem nächsten Lauf.", chat)
+        elif cmd == '/de': send('🇩🇪 Für deutsche Songs: /de und dahinter den Drive-Link, z. B. „/de https://drive.google.com/…“', chat)
         elif cmd == '/naechste':
-            st = load(); sid2 = {s['id']: s for s in st['songs']}; nxt = (st['priority'] + st['queue'])[:8]
-            send('🎵 Als Nächstes:\n' + '\n'.join(f'{i + 1}. {esc(label(sid2.get(x)))}' for i, x in enumerate(nxt)) if nxt else 'Keine Songs in der Warteschlange.', chat)
+            st = load(); sid2 = {s['id']: s for s in st['songs']}; parts = []
+            for lib, acc in (('en', 'justliftballs'), ('de', 'justliftbruv')):
+                q, pr, _ = LIBS[lib]; nxt = (st[pr] + st[q])[:8]
+                parts.append(f'🎵 <b>{acc}</b>:\n' + ('\n'.join(f'{i + 1}. {esc(label(sid2.get(x)))}' for i, x in enumerate(nxt)) or '– keine –'))
+            send('\n\n'.join(parts), chat)
         elif cmd == '/skip':
+            lib = 'de' if args and args[0].lower() == 'de' else 'en'; q, pr, _ = LIBS[lib]
             with state() as st:
-                src = st['priority'] if st['priority'] else st['queue']
+                src = st[pr] if st[pr] else st[q]
                 if not src: return send('Nichts zum Überspringen.', chat)
-                sid = src.pop(0); st['queue'].append(sid); s = next((x for x in st['songs'] if x['id'] == sid), None)
+                sid = src.pop(0); st[q].append(sid); s = next((x for x in st['songs'] if x['id'] == sid), None)
             send(f'⏭ {esc(label(s))} ist jetzt ganz hinten.', chat)
         elif cmd in ('/jetzt', '/test'):
             subprocess.Popen([sys.executable, '-m', 'bot.daily'] + (['--test'] if cmd == '/test' else []), cwd=ROOT,

@@ -1,7 +1,7 @@
-# Nightly job: next songs -> 2 videos each (justliftballs look + black-hole look) -> scheduled on TikTok via Zernio
+# Nightly job: English songs -> justliftballs look, German songs -> black-hole look on justliftbruv -> scheduled on TikTok via Zernio
 # for tomorrow -> previews + summary in Telegram -> reach check.   python -m bot.daily [--test]
 import os, sys, shutil, random, hashlib, subprocess, fcntl, time, datetime as dt
-from .common import P, ROOT, DRY, TZNAME, ACCOUNTS, NAMES, log, now, load, state, song_by_id, label, send, send_video, esc
+from .common import P, ROOT, DRY, TZNAME, ACCOUNTS, NAMES, LIBS, LIB_OF, LIBNAME, lib_songs, log, now, load, state, song_by_id, label, send, send_video, esc
 sys.path.insert(0, os.path.join(ROOT, 'engine'))
 import run_song
 from . import zernio, captions, songid, monitor
@@ -9,17 +9,17 @@ from . import zernio, captions, songid, monitor
 WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
 
 
-def pick(st, k):
-    out, refilled = [], False
+def pick(st, k, lib='en'):
+    q, pr, cy = LIBS[lib]; out, refilled = [], False
     while len(out) < k:
-        if st['priority']: sid = st['priority'].pop(0)
+        if st[pr]: sid = st[pr].pop(0)
         else:
-            if not st['queue']:
-                if refilled or not st['songs']: break
-                st['queue'] = [s['id'] for s in st['songs'] if s.get('fails', 0) < 2]; st['cycle'] += 1; refilled = True
-                send(f"🔁 Alle Songs sind durch – Runde {st['cycle']} startet wieder bei Song 1 (mit neuen Flugbahnen und Farben).")
-                if not st['queue']: break
-            sid = st['queue'].pop(0)
+            if not st[q]:
+                if refilled or not lib_songs(st, lib): break
+                st[q] = [s['id'] for s in lib_songs(st, lib) if s.get('fails', 0) < 2]; st[cy] += 1; refilled = True
+                send(f"🔁 {LIBNAME[lib]}: alle Songs sind durch – Runde {st[cy]} startet wieder bei Song 1 (mit neuen Flugbahnen und Farben).")
+                if not st[q]: break
+            sid = st[q].pop(0)
         s = song_by_id(st, sid)
         if s and s.get('fails', 0) < 2 and sid not in out: out.append(sid)
     return out
@@ -51,40 +51,46 @@ def cleanup():
 
 
 def run(test=False):
+    """justliftballs gets the English library, justliftbruv the German one. Each account renders its own songs."""
     lk = open(P('daily.lock'), 'w')
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: send('⏳ Es läuft gerade schon ein Durchgang.'); return
+    jobs = {}
     with state() as st:
         if st['paused'] and not test: send('⏸ Pausiert – für morgen wird nichts geplant. /weiter schaltet es wieder ein.'); return
-        if not st['songs']: send('⚠️ Ich habe noch keine Songs. Schick mir welche (oder einen Google-Drive-Link zu einer ZIP).'); return
         n = 1 if test else len(st['times'])
-        picks = (st['priority'] + st['queue'] + [s['id'] for s in st['songs']])[:1] if test else pick(st, n + 2)
-        cycle, pal0, times, offs = st['cycle'], st['pal_i'], list(st['times']), st['offset_min']
-        songs = {sid: dict(song_by_id(st, sid)) for sid in picks}
+        for v in ('balls', 'bruv'):
+            lib = LIB_OF[v]; q, pr, cy = LIBS[lib]
+            if not lib_songs(st, lib): continue
+            ids = (st[pr] + st[q] + [s['id'] for s in lib_songs(st, lib)])[:1] if test else pick(st, n + 2, lib)
+            jobs[v] = dict(lib=lib, picks=ids, cycle=st[cy])
+        if not jobs: send('⚠️ Ich habe noch keine Songs. Schick mir welche (oder einen Google-Drive-Link).'); return
+        pal0, times, offs = st['pal_i'], list(st['times']), st['offset_min']
+        songs = {sid: dict(song_by_id(st, sid)) for j in jobs.values() for sid in j['picks']}
     day = (now() + dt.timedelta(days=1)).date()
     tag = day.isoformat() + ('-test' if test else '')
     day_dir = P('work', tag); out_dir = P('out', tag); os.makedirs(out_dir, exist_ok=True)
-    send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n} Song(s) × 2 Videos für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {6 * n} Min.")
-    done, failed = [], []
-    for sid in picks:
-        if len(done) >= n: break
-        s = songs[sid]; t0 = time.time()
-        try:
-            res = run_song.run(s['file'], os.path.join(day_dir, sid), ('balls', 'bruv'), theme_idx=pal0 + len(done), do_render=True,
-                               a0_shift=0.37 * ((cycle - 1) % 5), avoid_w0=s.get('last_w0') if cycle > 1 else None)
-            bad = [v for v in ('balls', 'bruv') if not (res['variants'][v].get('ok') and res['variants'][v].get('video'))]
-            if bad: raise RuntimeError('Timing-Prüfung nicht bestanden (' + ', '.join(bad) + ')')
-            if not s.get('idtried'):
-                s['title'], s['artist'] = songid.identify(s['file'], s.get('orig')); s['idtried'] = True
-            done.append((sid, res)); log.info('song %s ok in %.0fs', sid, time.time() - t0)
-        except Exception as e:
-            log.exception('song %s failed', sid); failed.append((sid, str(e)[:160]))
-    rnd = random.Random(tag); lines, post_err = [], []
-    for i, (sid, res) in enumerate(done):
-        s = songs[sid]; hh, mm = map(int, times[i % len(times)].split(':'))
-        base_t = dt.datetime.combine(day, dt.time(hh, mm)); slot = []
-        for v in ('balls', 'bruv'):
-            when = base_t + (dt.timedelta(minutes=rnd.randint(*offs)) if v == 'bruv' else dt.timedelta(0))
+    send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n * len(jobs)} Video(s) für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {4 * n * len(jobs)} Min."
+         + ('' if 'bruv' in jobs else '\n⏸ justliftbruv: noch keine deutschen Songs – pausiert. Schick mir /de und einen Drive-Link.'))
+    rnd = random.Random(tag); blocks, failed, post_err, used = [], [], [], {}
+    for v, job in jobs.items():
+        done = []
+        for sid in job['picks']:
+            if len(done) >= n: break
+            s = songs[sid]; t0 = time.time()
+            try:
+                res = run_song.run(s['file'], os.path.join(day_dir, v, sid), (v,), theme_idx=pal0 + len(done), do_render=True,
+                                   a0_shift=0.37 * ((job['cycle'] - 1) % 5), avoid_w0=s.get('last_w0') if job['cycle'] > 1 else None)
+                if not (res['variants'][v].get('ok') and res['variants'][v].get('video')): raise RuntimeError('Timing-Prüfung nicht bestanden')
+                if not s.get('idtried'):
+                    s['title'], s['artist'] = songid.identify(s['file'], s.get('orig')); s['idtried'] = True
+                done.append((sid, res)); log.info('%s song %s ok in %.0fs', v, sid, time.time() - t0)
+            except Exception as e:
+                log.exception('song %s failed', sid); failed.append((sid, str(e)[:160]))
+        used[v] = done; lines = []
+        for i, (sid, res) in enumerate(done):
+            s = songs[sid]; hh, mm = map(int, times[i % len(times)].split(':'))
+            when = dt.datetime.combine(day, dt.time(hh, mm)) + (dt.timedelta(minutes=rnd.randint(*offs)) if v == 'bruv' else dt.timedelta(0))
             cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}')
             final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4'); for_tiktok(res['variants'][v]['video'], final, v)
             status = '🧪'
@@ -95,31 +101,34 @@ def run(test=False):
                     status = '✅'
                 except Exception as e:
                     status = '❌'; post_err.append(f'{NAMES[v]} {when:%H:%M}: {esc(str(e)[:160])}'); log.exception('post failed')
-            slot.append(f'{status} {NAMES[v]} {when:%H:%M}')
+            lines.append(f'{status} {when:%H:%M} {esc(label(s))}')
             try: send_video(preview(final), f"{'🧪 TEST · ' if test else ''}{NAMES[v]} · {WD[day.weekday()]} {when:%H:%M}\n{cap}")
             except Exception: log.exception('preview failed')
-        lines.append(f"{i + 1}) <b>{esc(label(s))}</b>\n    " + ' · '.join(slot))
+        blocks.append(f'<b>{NAMES[v]}</b>\n' + ('\n'.join(lines) or '– nichts –') + (f'\n⚠️ Nur {len(done)} von {n} geschafft.' if len(done) < n else ''))
+    if 'bruv' not in jobs: blocks.append('<b>justliftbruv</b>\n⏸ pausiert – noch keine deutschen Songs')
     if not test:
         with state() as st:
-            for sid, res in done:
-                s = song_by_id(st, sid)
-                if s:
-                    s.update(uses=s.get('uses', 0) + 1, last_w0=res['w0'], last_used=day.isoformat(), title=songs[sid].get('title'),
-                             artist=songs[sid].get('artist'), idtried=True)
+            for v, done in used.items():
+                for sid, res in done:
+                    s = song_by_id(st, sid)
+                    if s: s.update(uses=s.get('uses', 0) + 1, last_w0=res['w0'], last_used=day.isoformat(), title=songs[sid].get('title'),
+                                   artist=songs[sid].get('artist'), idtried=True)
             for sid, _ in failed:
                 s = song_by_id(st, sid)
                 if s: s['fails'] = s.get('fails', 0) + 1
-            unused = [sid for sid in picks if sid not in [d[0] for d in done] + [f[0] for f in failed]]
-            st['queue'][:0] = unused
-            st['pal_i'] = pal0 + len(done)
+            gone = {d[0] for dn in used.values() for d in dn} | {f[0] for f in failed}
+            for v, job in jobs.items():
+                st[LIBS[job['lib']][0]][:0] = [sid for sid in job['picks'] if sid not in gone]
+            st['pal_i'] = pal0 + max([len(d) for d in used.values()] or [0])
             st['last_run'] = now().isoformat(timespec='minutes')
-            st['history'] = (st['history'] + [dict(day=day.isoformat(), songs=[d[0] for d in done], failed=[f[0] for f in failed])])[-200:]
-            left = len(st['queue']); tot = len(st['songs']); cyc = st['cycle']
-    msg = f"{'🧪 Testlauf fertig (nichts gepostet)' if test else '📅 Geplant für ' + WD[day.weekday()] + f' {day:%d.%m.}'}:\n\n" + '\n'.join(lines or ['– nichts –'])
+            st['history'] = (st['history'] + [dict(day=day.isoformat(), songs={v: [d[0] for d in dn] for v, dn in used.items()},
+                                                   failed=[f[0] for f in failed])])[-200:]
+            stats = [f"{'🇬🇧' if lib == 'en' else '🇩🇪'} {len(lib_songs(st, lib))} Songs · Runde {st[LIBS[lib][2]]} · noch {len(st[LIBS[lib][0]])} offen"
+                     for lib in ('en', 'de')]
+    msg = f"{'🧪 Testlauf fertig (nichts gepostet)' if test else '📅 Geplant für ' + WD[day.weekday()] + f' {day:%d.%m.}'}:\n\n" + '\n\n'.join(blocks)
     if failed: msg += '\n\n⚠️ Übersprungen: ' + ', '.join(esc(label(songs[sid])) + f' ({esc(e)})' for sid, e in failed)
     if post_err: msg += '\n\n❌ Posten fehlgeschlagen:\n' + '\n'.join(post_err)
-    if not test: msg += f'\n\n🎵 Sammlung: {tot} Songs · Runde {cyc} · noch {left} in dieser Runde'
-    if not test and len(done) < n: msg += f'\n⚠️ Nur {len(done)} von {n} Songs geschafft.'
+    if not test: msg += '\n\n🎵 ' + '\n🎵 '.join(stats)
     send(msg)
     if not test:
         try: monitor.check()
