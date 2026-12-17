@@ -15,8 +15,9 @@ Der Server prüft alle 15 Min. (`control-agent.timer`) und führt NUR diese Akti
 | `set_times` | `bot`, `times` (1–6 × "HH:MM") | Post-Zeiten ab dem nächsten Lauf |
 | `pause` / `resume` | `bot` | Bot an/aus (ballbot = wie /pause, sonst Zeitplan aus/an) |
 | `test_post` | `bot` (triangletho, cubethat, ballbot2) | 1 Testvideo jetzt rendern und in ~5 Min. posten |
+| `fill_bruv` | `date` (heute/morgen, YYYY-MM-DD) | Ball-Bot: fehlende justliftbruv-Videos dieses Tages nachplanen |
 | `restart_telegram` | – | Telegram-Bot neu starten |
-| `git_pull` | – | neuen Code sofort holen (wartet, falls gerade gerendert wird) |
+| `git_pull` | – | neuen Code sofort holen (wartet, falls gerade gerendert wird); Aufträge danach laufen beim nächsten Durchgang mit dem neuen Code |
 | `status` | – | Server-Zustand → `control/status.json` (Timer, letzte Ergebnisse, Logs, Speicher) |
 
 `bot`: `ballbot` (justliftballs + justliftbruv), `triangletho`, `cubethat`, `ballbot2` (letballout + justproductslift).

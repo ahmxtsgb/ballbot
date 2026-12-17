@@ -114,6 +114,15 @@ def do(job):
         env, cmd = TEST[b]; unit = 'claude-test-' + re.sub(r'[^a-zA-Z0-9-]', '-', str(job.get('id')))[:40]
         run(['systemd-run', '--unit', unit, '--collect', f'--property=EnvironmentFile={os.path.join(ETC, env)}'] + cmd)
         return f'{b}: Testvideo wird gerendert und ~5 Min. danach gepostet (läuft als {unit})'
+    if a == 'fill_bruv':                                                 # ball bot: plan the missing justliftbruv videos of a day
+        d = str(args.get('date', ''))
+        try: day = dt.date.fromisoformat(d)
+        except ValueError: raise ValueError('date: YYYY-MM-DD')
+        if not dt.date.today() <= day <= dt.date.today() + dt.timedelta(days=1): raise ValueError('date: nur heute oder morgen')
+        unit = 'claude-fill-' + re.sub(r'[^a-zA-Z0-9-]', '-', str(job.get('id')))[:40]
+        run(['systemd-run', '--unit', unit, '--collect', f"--property=EnvironmentFile={os.path.join(ETC, 'ballbot.env')}",
+             '--property=WorkingDirectory=/opt/ballbot', '/opt/ballbot/venv/bin/python', '-m', 'bot.bruvfill', day.isoformat()])
+        return f'justliftbruv für {day:%d.%m.}: fehlende Videos werden gerendert und eingeplant (~15–20 Min., Übersicht kommt in Telegram)'
     if a == 'restart_telegram':
         run(['systemctl', 'restart', 'ballbot-bot.service']); return 'Telegram-Bot neu gestartet'
     if a == 'git_pull':
@@ -122,7 +131,7 @@ def do(job):
         out = run(['git', '-C', '/opt/ballbot', 'pull', '--ff-only']); run(['systemctl', 'restart', 'ballbot-bot.service'])
         return 'Code aktualisiert: ' + out.splitlines()[-1] if out else 'Code aktualisiert'
     if a == 'status': return status()
-    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, restart_telegram, git_pull, status)")
+    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, fill_bruv, restart_telegram, git_pull, status)")
 
 
 def notify(text):
@@ -157,6 +166,7 @@ def main():
                 except Exception as e: res = dict(ok=False, result=f'Fehler: {str(e)[:300]}')
             done[jid] = dt.datetime.now().isoformat(timespec='minutes')
             results.append(dict(id=jid, action=job.get('action'), args=job.get('args'), at=done[jid], **res))
+            if job.get('action') == 'git_pull' and res['ok']: break       # new code -> remaining jobs run at the next tick with it
         if results:
             lp = os.path.join(SR.REPO, 'control', 'log.json'); os.makedirs(os.path.dirname(lp), exist_ok=True)
             try: log = json.load(open(lp))
