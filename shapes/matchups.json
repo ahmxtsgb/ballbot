@@ -1,0 +1,494 @@
+[
+{
+"a": "McDONALD'S",
+"ea": "🍟",
+"b": "BURGER KING",
+"eb": "👑"
+},
+{
+"a": "COCA-COLA",
+"ea": "🥤",
+"b": "PEPSI",
+"eb": "🧊"
+},
+{
+"a": "iPHONE",
+"ea": "📱",
+"b": "ANDROID",
+"eb": "🤖"
+},
+{
+"a": "MESSI",
+"ea": "🐐",
+"b": "RONALDO",
+"eb": "⚽"
+},
+{
+"a": "PLAYSTATION",
+"ea": "🎮",
+"b": "XBOX",
+"eb": "🕹"
+},
+{
+"a": "NIKE",
+"ea": "👟",
+"b": "ADIDAS",
+"eb": "👟"
+},
+{
+"a": "REAL MADRID",
+"ea": "⚪",
+"b": "BARCELONA",
+"eb": "🔵"
+},
+{
+"a": "MARVEL",
+"ea": "🦸",
+"b": "DC",
+"eb": "🦇"
+},
+{
+"a": "CATS",
+"ea": "🐱",
+"b": "DOGS",
+"eb": "🐶"
+},
+{
+"a": "TESLA",
+"ea": "⚡",
+"b": "BMW",
+"eb": "🚘"
+},
+{
+"a": "NETFLIX",
+"ea": "🍿",
+"b": "DISNEY+",
+"eb": "🏰"
+},
+{
+"a": "TIKTOK",
+"ea": "🎵",
+"b": "INSTAGRAM",
+"eb": "📸"
+},
+{
+"a": "MINECRAFT",
+"ea": "⛏",
+"b": "FORTNITE",
+"eb": "🪂"
+},
+{
+"a": "BATMAN",
+"ea": "🦇",
+"b": "SUPERMAN",
+"eb": "🦸"
+},
+{
+"a": "GOKU",
+"ea": "🐉",
+"b": "NARUTO",
+"eb": "🍥"
+},
+{
+"a": "PIZZA",
+"ea": "🍕",
+"b": "BURGER",
+"eb": "🍔"
+},
+{
+"a": "ELON MUSK",
+"ea": "🚀",
+"b": "ZUCKERBERG",
+"eb": "🥽"
+},
+{
+"a": "DRAKE",
+"ea": "🦉",
+"b": "KENDRICK",
+"eb": "👑"
+},
+{
+"a": "SPOTIFY",
+"ea": "🎧",
+"b": "APPLE MUSIC",
+"eb": "🎶"
+},
+{
+"a": "REPUBLICANS",
+"ea": "🐘",
+"b": "DEMOCRATS",
+"eb": "🫏"
+},
+{
+"a": "LAKERS",
+"ea": "🏀",
+"b": "CELTICS",
+"eb": "☘"
+},
+{
+"a": "BAYERN",
+"ea": "🔴",
+"b": "DORTMUND",
+"eb": "🟡"
+},
+{
+"a": "MAN CITY",
+"ea": "🩵",
+"b": "MAN UNITED",
+"eb": "😈"
+},
+{
+"a": "LIVERPOOL",
+"ea": "🔴",
+"b": "CHELSEA",
+"eb": "🔵"
+},
+{
+"a": "SAMSUNG",
+"ea": "📱",
+"b": "APPLE",
+"eb": "🍏"
+},
+{
+"a": "STARBUCKS",
+"ea": "☕",
+"b": "DUNKIN'",
+"eb": "🍩"
+},
+{
+"a": "KFC",
+"ea": "🍗",
+"b": "POPEYES",
+"eb": "🍗"
+},
+{
+"a": "MrBEAST",
+"ea": "💸",
+"b": "PEWDIEPIE",
+"eb": "👊"
+},
+{
+"a": "SUMMER",
+"ea": "☀",
+"b": "WINTER",
+"eb": "❄"
+},
+{
+"a": "SHARKS",
+"ea": "🦈",
+"b": "CROCODILES",
+"eb": "🐊"
+},
+{
+"a": "LION",
+"ea": "🦁",
+"b": "TIGER",
+"eb": "🐯"
+},
+{
+"a": "NINJAS",
+"ea": "🥷",
+"b": "PIRATES",
+"eb": "🏴‍☠️"
+},
+{
+"a": "MORNING PEOPLE",
+"ea": "🌅",
+"b": "NIGHT OWLS",
+"eb": "🦉"
+},
+{
+"a": "COFFEE",
+"ea": "☕",
+"b": "TEA",
+"eb": "🍵"
+},
+{
+"a": "BOYS",
+"ea": "👦",
+"b": "GIRLS",
+"eb": "👧"
+},
+{
+"a": "USA",
+"ea": "🗽",
+"b": "CHINA",
+"eb": "🐉"
+},
+{
+"a": "F1",
+"ea": "🏎",
+"b": "MOTOGP",
+"eb": "🏍"
+},
+{
+"a": "ANIME",
+"ea": "🍥",
+"b": "CARTOONS",
+"eb": "📺"
+},
+{
+"a": "TEAM EDWARD",
+"ea": "🧛",
+"b": "TEAM JACOB",
+"eb": "🐺"
+},
+{
+"a": "ROBLOX",
+"ea": "🧱",
+"b": "MINECRAFT",
+"eb": "⛏"
+},
+{
+"a": "PEPSI",
+"ea": "🥤",
+"b": "SPRITE",
+"eb": "🍋"
+},
+{
+"a": "ICE CREAM",
+"ea": "🍦",
+"b": "CHOCOLATE",
+"eb": "🍫"
+},
+{
+"a": "AMAZON",
+"ea": "📦",
+"b": "EBAY",
+"eb": "🏷"
+},
+{
+"a": "GOOGLE",
+"ea": "🔍",
+"b": "CHATGPT",
+"eb": "🤖"
+},
+{
+"a": "YOUTUBE",
+"ea": "▶",
+"b": "TWITCH",
+"eb": "💜"
+},
+{
+"a": "SNAPCHAT",
+"ea": "👻",
+"b": "WHATSAPP",
+"eb": "💬"
+},
+{
+"a": "NINTENDO",
+"ea": "🍄",
+"b": "PLAYSTATION",
+"eb": "🎮"
+},
+{
+"a": "MARIO",
+"ea": "🍄",
+"b": "SONIC",
+"eb": "💨"
+},
+{
+"a": "SPIDER-MAN",
+"ea": "🕷",
+"b": "IRON MAN",
+"eb": "🤖"
+},
+{
+"a": "HARRY POTTER",
+"ea": "⚡",
+"b": "LORD OF THE RINGS",
+"eb": "💍"
+},
+{
+"a": "STAR WARS",
+"ea": "⚔",
+"b": "STAR TREK",
+"eb": "🖖"
+},
+{
+"a": "PIKACHU",
+"ea": "⚡",
+"b": "CHARIZARD",
+"eb": "🔥"
+},
+{
+"a": "SHREK",
+"ea": "🧅",
+"b": "MINIONS",
+"eb": "🍌"
+},
+{
+"a": "SPONGEBOB",
+"ea": "🧽",
+"b": "PATRICK",
+"eb": "⭐"
+},
+{
+"a": "TOM",
+"ea": "🐱",
+"b": "JERRY",
+"eb": "🐭"
+},
+{
+"a": "ZOMBIES",
+"ea": "🧟",
+"b": "VAMPIRES",
+"eb": "🧛"
+},
+{
+"a": "ALIENS",
+"ea": "👽",
+"b": "ROBOTS",
+"eb": "🤖"
+},
+{
+"a": "DRAGONS",
+"ea": "🐉",
+"b": "DINOSAURS",
+"eb": "🦖"
+},
+{
+"a": "EAGLE",
+"ea": "🦅",
+"b": "SHARK",
+"eb": "🦈"
+},
+{
+"a": "GORILLA",
+"ea": "🦍",
+"b": "BEAR",
+"eb": "🐻"
+},
+{
+"a": "FERRARI",
+"ea": "🏎",
+"b": "LAMBORGHINI",
+"eb": "🐂"
+},
+{
+"a": "BUGATTI",
+"ea": "🚘",
+"b": "KOENIGSEGG",
+"eb": "👻"
+},
+{
+"a": "ROLEX",
+"ea": "⌚",
+"b": "PATEK PHILIPPE",
+"eb": "⌚"
+},
+{
+"a": "GUCCI",
+"ea": "👜",
+"b": "LOUIS VUITTON",
+"eb": "💼"
+},
+{
+"a": "NEW YORK",
+"ea": "🗽",
+"b": "LOS ANGELES",
+"eb": "🌴"
+},
+{
+"a": "PARIS",
+"ea": "🥐",
+"b": "LONDON",
+"eb": "💂"
+},
+{
+"a": "JAPAN",
+"ea": "🗾",
+"b": "KOREA",
+"eb": "🎤"
+},
+{
+"a": "GERMANY",
+"ea": "🥨",
+"b": "FRANCE",
+"eb": "🥖"
+},
+{
+"a": "BRAZIL",
+"ea": "⚽",
+"b": "ARGENTINA",
+"eb": "🏆"
+},
+{
+"a": "NBA",
+"ea": "🏀",
+"b": "NFL",
+"eb": "🏈"
+},
+{
+"a": "MBAPPE",
+"ea": "🐢",
+"b": "HAALAND",
+"eb": "🤖"
+},
+{
+"a": "NEYMAR",
+"ea": "🎭",
+"b": "SALAH",
+"eb": "👑"
+},
+{
+"a": "BITCOIN",
+"ea": "🪙",
+"b": "GOLD",
+"eb": "🥇"
+},
+{
+"a": "CRYPTO",
+"ea": "💎",
+"b": "STOCKS",
+"eb": "📈"
+},
+{
+"a": "SUSHI",
+"ea": "🍣",
+"b": "TACOS",
+"eb": "🌮"
+},
+{
+"a": "FRIES",
+"ea": "🍟",
+"b": "NUGGETS",
+"eb": "🍗"
+},
+{
+"a": "RED BULL",
+"ea": "🐂",
+"b": "MONSTER",
+"eb": "👹"
+},
+{
+"a": "HOT",
+"ea": "🔥",
+"b": "COLD",
+"eb": "🧊"
+},
+{
+"a": "CITY",
+"ea": "🏙",
+"b": "COUNTRYSIDE",
+"eb": "🌾"
+},
+{
+"a": "BEACH",
+"ea": "🏖",
+"b": "MOUNTAINS",
+"eb": "🏔"
+},
+{
+"a": "GYM",
+"ea": "🏋",
+"b": "COUCH",
+"eb": "🛋"
+},
+{
+"a": "iOS",
+"ea": "🍏",
+"b": "WINDOWS",
+"eb": "🪟"
+}
+]

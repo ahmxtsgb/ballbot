@@ -1,0 +1,38 @@
+[
+ {
+  "key": "ronaldo",
+  "name": "Cristiano Ronaldo",
+  "per_year": 300000000.0,
+  "line": "earns $9.51 every second",
+  "source": "Forbes Highest-Paid Athletes 2026 ($300M, May 2025-May 2026, before taxes)"
+ },
+ {
+  "key": "canelo",
+  "name": "Canelo Alvarez",
+  "per_year": 170000000.0,
+  "line": "earns $5.39 every second",
+  "source": "Forbes Highest-Paid Athletes 2026 ($170M)"
+ },
+ {
+  "key": "messi",
+  "name": "Lionel Messi",
+  "per_year": 140000000.0,
+  "line": "earns $4.44 every second",
+  "source": "Forbes Highest-Paid Athletes 2026 ($140M)"
+ },
+ {
+  "key": "lebron",
+  "name": "LeBron James",
+  "per_year": 137800000.0,
+  "line": "earns $4.37 every second",
+  "source": "Forbes Highest-Paid Athletes 2026 ($137.8M)"
+ },
+ {
+  "key": "musk",
+  "name": "Elon Musk",
+  "per_year": 187000000000.0,
+  "line": "got $5,930 richer every second in 2025",
+  "source": "Bloomberg via Benzinga: +$187B net worth in 2025",
+  "end": "his 2025 average gain while you watched"
+ }
+]

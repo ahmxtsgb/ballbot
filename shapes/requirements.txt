@@ -1,0 +1,6 @@
+numpy
+librosa
+pymunk
+cairocffi
+pillow
+requests
