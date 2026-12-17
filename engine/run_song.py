@@ -4,15 +4,17 @@ import sys, os, json, subprocess, re, shutil, argparse
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from analyze import analyze
-from director import Song, choose_window, build
+from director import Song, choose_window, choose_window_long, build
 PY = sys.executable; R30 = os.path.join(HERE, 'render30.py')
 VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'), 'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space')}
 THEMES = ['purple', 'iceblue', 'gold', 'synth', 'glass', 'fire']
 
 
-def cut(src, out, w0, dur):
+def cut(src, out, w0, dur, music=None):
+    """music: seconds of song, then silence up to dur (1-minute videos end with a silent second)."""
     af = 'afade=t=in:st=0:d=0.06' if w0 > 0.01 else 'anull'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{w0:.3f}', '-t', f'{dur:.3f}', '-i', src, '-af', af,
+    if music: af += f',afade=t=out:st={music - 0.5:.3f}:d=0.5,apad=whole_dur={dur:.3f}'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{w0:.3f}', '-t', f'{(music or dur):.3f}', '-i', src, '-af', af,
                     '-ar', '44100', '-ac', '2', out], check=True)
 
 
@@ -79,18 +81,22 @@ def render(wd, out, skin=None):
                     '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], cwd=wd, check=True)
 
 
-def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixed=None, a0_shift=0.0, avoid_w0=None):
+def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixed=None, a0_shift=0.0, avoid_w0=None, total=None):
+    """total=61: 1-minute video (60 s music + silent end), exact length."""
     os.makedirs(wd, exist_ok=True)
     A = analyze(song, cache=os.path.join(wd, 'full_feat.npz')); S = Song(A)
-    w0, ET, drops, hook = choose_window(S, fixed=fixed, avoid=avoid_w0)
-    tl, w0 = build(S, w0, ET, drops, hook)
+    if total:
+        w0, ET, drops, hook = choose_window_long(S, avoid=avoid_w0, music=total - 1.0)
+        music = min(total - 1.0, S.dur - w0)
+    else: w0, ET, drops, hook = choose_window(S, fixed=fixed, avoid=avoid_w0); music = None
+    tl, w0 = build(S, w0, ET, drops, hook, total=total)
     base = json.load(open(os.path.join(HERE, 'base_cfg.json')))
-    res = dict(song=os.path.basename(song), w0=round(w0, 3), length=tl['T_END'], tempo=round(S.tempo, 1),
+    res = dict(song=os.path.basename(song), music=music, w0=round(w0, 3), length=tl['T_END'], tempo=round(S.tempo, 1),
                drops=[p[1] for p in tl['PHASES'] if p[0] == 'out'], variants={})
     for vn in variants:
         V = VARIANTS[vn]; vd = os.path.join(wd, vn); os.makedirs(vd, exist_ok=True)
         if vn == variants[0]:
-            cut(song, os.path.join(vd, 'song.wav'), w0, tl['T_END'] + 0.6); window_analysis(A, vd, w0, w0 + tl['T_END'])
+            cut(song, os.path.join(vd, 'song.wav'), w0, tl['T_END'] + 0.6, music); window_analysis(A, vd, w0, w0 + tl['T_END'])
         else:
             for f in ('song.wav', 'analysis.json', 'feat.npz', 'eq.npz'):
                 src = os.path.join(wd, variants[0], f)
@@ -104,6 +110,10 @@ def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixe
         info = dict(ok=ok, log=log, streaks=[(round(a, 2), b, round(c, 2)) for a, b, c in (st or [])])
         if do_render and st:
             out = os.path.abspath(os.path.join(wd, f'{vn}.mp4')); render(vd, out, V.get('skin')); info['video'] = out
+            if total:                                                    # exact length, e.g. 61.000 s
+                tmp = out[:-4] + '_full.mp4'; os.replace(out, tmp)
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-t', f'{total:.3f}', '-c', 'copy', '-movflags', '+faststart', out], check=True)
+                os.remove(tmp)
         res['variants'][vn] = info
     json.dump(res, open(os.path.join(wd, 'result.json'), 'w'), indent=1)
     return res

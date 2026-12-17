@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.join(ROOT, 'engine'))
 import run_song
 from . import zernio, captions, songid, monitor
 
+LONG = {'bruv': 61.0}          # justliftbruv: 1-minute videos (60 s music + 1 s silence), songs under ~59 s are skipped
 WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
 
 
@@ -70,7 +71,7 @@ def run(test=False):
     day = (now() + dt.timedelta(days=1)).date()
     tag = day.isoformat() + ('-test' if test else '')
     day_dir = P('work', tag); out_dir = P('out', tag); os.makedirs(out_dir, exist_ok=True)
-    send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n * len(jobs)} Video(s) für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {4 * n * len(jobs)} Min."
+    send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n * len(jobs)} Video(s) für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {4 * n * len(jobs) + (4 * n if 'bruv' in jobs else 0)} Min."
          + ('' if 'bruv' in jobs else '\n⏸ justliftbruv: noch keine deutschen Songs – pausiert. Schick mir /de und einen Drive-Link.'))
     rnd = random.Random(tag); blocks, failed, post_err, used = [], [], [], {}
     for v, job in jobs.items():
@@ -79,7 +80,7 @@ def run(test=False):
             if len(done) >= n: break
             s = songs[sid]; t0 = time.time()
             try:
-                res = run_song.run(s['file'], os.path.join(day_dir, v, sid), (v,), theme_idx=pal0 + len(done), do_render=True,
+                res = run_song.run(s['file'], os.path.join(day_dir, v, sid), (v,), theme_idx=pal0 + len(done), do_render=True, total=LONG.get(v),
                                    a0_shift=0.37 * ((job['cycle'] - 1) % 5), avoid_w0=s.get('last_w0') if job['cycle'] > 1 else None)
                 if not (res['variants'][v].get('ok') and res['variants'][v].get('video')): raise RuntimeError('Timing-Prüfung nicht bestanden')
                 if not s.get('idtried'):
@@ -115,7 +116,7 @@ def run(test=False):
                                    artist=songs[sid].get('artist'), idtried=True)
             for sid, _ in failed:
                 s = song_by_id(st, sid)
-                if s: s['fails'] = s.get('fails', 0) + 1
+                if s: s['fails'] = 2 if 'zu kurz' in _ else s.get('fails', 0) + 1
             gone = {d[0] for dn in used.values() for d in dn} | {f[0] for f in failed}
             for v, job in jobs.items():
                 st[LIBS[job['lib']][0]][:0] = [sid for sid in job['picks'] if sid not in gone]

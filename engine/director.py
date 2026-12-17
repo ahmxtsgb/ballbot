@@ -62,17 +62,43 @@ def pick_drops(S, w0, ET, allow_hook):
     return drops, hook
 
 
-def window_score(S, w0, ET, drops):
-    L = ET + 1.3 - w0; P90 = float(np.percentile(S.db, 90))
+def window_score(S, w0, ET, drops, target=27.0):
+    L = ET + 1.3 - w0 if target < 40 else target; P90 = float(np.percentile(S.db, 90))
     g = lambda d: float(np.clip(1.0 + (S.lvl(d, d + 1.5) - P90) / 8.0, 0.15, 1.0))   # quiet "drops" count little
     q = sorted((max(0.0, S.sc(d) + 1.2) * g(d) for d in drops), reverse=True)[:4]
     v = sum(q) + S.sc(drops[0]) * g(drops[0]) + 0.8 * S.onset(ET) + 0.4 * min(len(drops), 5)
-    return v - 0.15 * abs(L - 27.0) + 0.45 * (S.lvl(w0, ET) - S.lvl(0, S.dur))
+    return v - 0.15 * abs(L - target) + 0.45 * (S.lvl(w0, ET) - S.lvl(0, S.dur))
 
 
 def best_end(S, lo, hi):
     c = S.beats_in(lo, hi)
     return max(c, key=lambda x: S.onset(x) + 0.2 * S.is_acc(x)) if c else None
+
+
+def choose_window_long(S, avoid=None, music=60.0):
+    """1-minute videos: ~60 s of music, final escape 1.2-3 s before the music ends."""
+    if S.dur < music - 1.0: raise ValueError(f'Song zu kurz für 1-Minuten-Video ({S.dur:.0f} s)')
+    best = None
+    starts = {0.0}
+    for d1 in [x for x in S.bt if x >= 1.1 and S.sc(x) > -0.2]:
+        if d1 < 2.6: starts.add(0.0)
+        else:
+            lb = S.beats_in(d1 - 2.4, d1 - 1.4)
+            starts.add(max(0.0, (min(lb, key=lambda b: abs(d1 - b - 1.9)) if lb else d1 - 1.9) - 0.06))
+    for w0 in sorted(starts):
+        mend = min(w0 + music, S.dur)
+        if mend - w0 < music - 1.0: continue
+        for ET in S.beats_in(mend - 3.0, mend - 1.2):
+            r = pick_drops(S, w0, ET, allow_hook=(w0 < 0.01))
+            if r is None: continue
+            v = window_score(S, w0, ET, r[0], target=music) + 0.6 * S.onset(ET) - (2.5 if avoid is not None and abs(w0 - avoid) < 8.0 else 0.0)
+            if best is None or v > best[0]: best = (v, w0, ET, r[0], r[1])
+    if best is None:
+        w0 = 0.0; mend = min(music, S.dur); ET = mend - 1.6
+        r = pick_drops(S, w0, ET, allow_hook=True)
+        if r is None: raise ValueError('kein passender Ausschnitt')
+        return w0, ET, r[0], r[1]
+    return best[1], best[2], best[3], best[4]
 
 
 def choose_window(S, fixed=None, avoid=None):
@@ -133,8 +159,8 @@ def accents(S, a, b):
     return sorted(out)
 
 
-def build(S, w0, ET, drops, hook):
-    T_END = min(S.dur - 0.03, ET + 1.3); R = lambda x: round(float(x) - w0, 3)
+def build(S, w0, ET, drops, hook, total=None):
+    T_END = (w0 + total) if total else min(S.dur - 0.03, ET + 1.3); R = lambda x: round(float(x) - w0, 3)
     ph, holds, accs = [], [], []
     for i, d in enumerate(drops):
         nxt = drops[i + 1] if i + 1 < len(drops) else None; last = nxt is None
