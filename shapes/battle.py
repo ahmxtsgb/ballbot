@@ -148,9 +148,9 @@ def mix(dur, sim, out, song=None):
     te = sim['end'] + 0.3
     for f, g in (('money-register.flac', 1.0), ('money-coins-pour.flac', 0.9), ('boom-drop-strong.flac', 0.9),
                  ('celebration-confetti.flac', 0.8), ('celebration-applause-big.flac', 0.6)): put(f, te, g)
-    y = y / max(1.0, np.abs(y).max() / 0.9)
+    y = y / max(1.0, np.abs(y).max() / 0.9) * 0.62            # sound effects a bit quieter
     if song:                                                  # every song at the same, low loudness
-        b = song_bed(song, n); b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.03; y = y + np.clip(b, -0.4, 0.4)
+        b = song_bed(song, n); b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.024; y = y + np.clip(b, -0.4, 0.4)
     y = y / max(1.0, np.abs(y).max() / 0.97)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', out], input=y.astype(np.float32).tobytes(), check=True)
 
