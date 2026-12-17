@@ -80,9 +80,9 @@ def schedule(url, caption, when, key):
 
 
 def for_tiktok(src, dst):
-    """Same export as the ball bot: 30 fps with motion blend, under 7.5 Mbit/s (TikTok's API lane)."""
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', "tmix=frames=2:weights='1 1',fps=30,format=yuv420p",
-                    '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-maxrate', '7500k', '-bufsize', '7500k', '-profile:v', 'high',
+    """30 fps WITHOUT frame blending (keeps moving text sharp), tuned for flat graphics, under 7.5 Mbit/s (TikTok's API lane)."""
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', "fps=30,format=yuv420p",
+                    '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '18', '-maxrate', '7500k', '-bufsize', '7500k', '-profile:v', 'high',
                     '-level', '4.2', '-r', '30', '-g', '60', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
 
 

@@ -11,7 +11,7 @@ W, H, FPS, SR = 1080, 1920, 60, 44100
 SFX = os.path.join(HERE, 'sfx', 'fm')
 EMOJI_FONT = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf'
 LEFT, RIGHT = 70, W - 70
-TOP_Y, HUD = 0, 560                       # HUD band at the top of the screen
+TOP_Y, HUD = 0, 700                       # HUD band at the top of the screen
 # value tiers: $2 * 2^k  ->  item (rough real price)
 ITEMS = [('🍎', 'apple'), ('🚌', 'bus ticket'), ('🍔', 'burger'), ('🍕', 'pizza'), ('🎬', 'movie night'), ('🎮', 'video game'),
          ('👟', 'sneakers'), ('🎧', 'headphones'), ('📱', 'phone'), ('💻', 'laptop'), ('🛵', 'scooter'), ('🏍', 'motorbike'),
@@ -149,7 +149,8 @@ def mix(dur, sim, out, song=None):
     for f, g in (('money-register.flac', 1.0), ('money-coins-pour.flac', 0.9), ('boom-drop-strong.flac', 0.9),
                  ('celebration-confetti.flac', 0.8), ('celebration-applause-big.flac', 0.6)): put(f, te, g)
     y = y / max(1.0, np.abs(y).max() / 0.9)
-    if song: y = y + song_bed(song, n) * 0.2                    # song quietly underneath
+    if song:                                                  # every song at the same, low loudness
+        b = song_bed(song, n); b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.03; y = y + np.clip(b, -0.4, 0.4)
     y = y / max(1.0, np.abs(y).max() / 0.97)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', out], input=y.astype(np.float32).tobytes(), check=True)
 
@@ -167,9 +168,13 @@ def emoji_surfaces(size=128, lst=None):
     return out
 
 
-def text_c(ctx, s, x, y, size, rgba, fam='Anton'):
+def text_c(ctx, s, x, y, size, rgba, fam='Anton', outline=0):
     ctx.select_font_face(fam, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if fam != 'Anton' else cairo.FONT_WEIGHT_NORMAL); ctx.set_font_size(size)
-    e = ctx.text_extents(s); ctx.move_to(x - e[4] / 2, y); ctx.set_source_rgba(*rgba); ctx.show_text(s); return e[4]
+    e = ctx.text_extents(s); ctx.move_to(x - e[4] / 2, y)
+    if outline:
+        ctx.text_path(s); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_width(outline); ctx.set_source_rgba(0.04, 0.04, 0.05, rgba[3] * 0.95)
+        ctx.stroke_preserve(); ctx.set_source_rgba(*rgba); ctx.fill(); return e[4]
+    ctx.set_source_rgba(*rgba); ctx.show_text(s); return e[4]
 
 
 def rrect(ctx, x, y, w, h, r):
@@ -197,9 +202,9 @@ def render(sim, dur, audio, out, mu):
     CONF_C = [(0.95, 0.33, 0.49), (0.36, 0.9, 0.74), (1, 0.85, 0.3), (1, 1, 1), (0.5, 0.6, 1)]
     for fi in range(int(dur * FPS)):
         t = fi / FPS; st = frames[min(len(frames) - 1, int(t * 60))]
-        ys = [b[1] for b in st]; lead = max(ys); target = max(min(ys) - 650, lead - 1150) - HUD + 120
+        ys = [b[1] for b in st]; lead = max(ys); target = max(sum(ys) / 2 - 1120, lead - 1430)
         cam = target if cam is None else cam + (target - cam) * 0.12
-        cam = max(cam, -HUD + 60)
+        cam = max(cam, -HUD + 40)
         shake = sum(e[5] * 10 * math.exp(-(t - e[1]) * 14) for e in hev if 0 <= t - e[1] < 0.3)
         ctx.set_source_rgb(*BG); ctx.paint()
         ctx.save(); ctx.translate(shake * math.sin(t * 93), -cam + shake * math.cos(t * 71))
@@ -233,7 +238,7 @@ def render(sim, dur, audio, out, mu):
                 if ag < 0.6:
                     f = ag / 0.6; col = P[tk[0]]['col']
                     ctx.new_path(); ctx.arc(c[0], c[1], 34 + 90 * f ** 0.6, 0, 2 * math.pi); ctx.set_line_width(10 * (1 - f) + 1); ctx.set_source_rgba(*col, 0.9 * (1 - f)); ctx.stroke()
-                    text_c(ctx, 'x2', c[0], c[1] - 40 - 120 * f, 56, (1, 0.86, 0.3, 1 - f))
+                    text_c(ctx, 'x2', c[0], c[1] - 40 - 120 * f, 60, (1, 0.86, 0.3, 1 - f), outline=8)
                 continue
             bob = 4 * math.sin(t * 5 + ci)
             g = cairo.RadialGradient(c[0], c[1] + bob, 4, c[0], c[1] + bob, 42); g.add_color_stop_rgb(0, 1, 0.9, 0.45); g.add_color_stop_rgb(1, 0.95, 0.68, 0.12)
@@ -263,30 +268,30 @@ def render(sim, dur, audio, out, mu):
             ctx.set_line_width(7); ctx.set_source_rgb(*col); ctx.stroke()
             es = EM[min(k, len(ITEMS) - 1)]; sc = (r * pop * 1.45) / 128
             ctx.save(); ctx.translate(x, y); ctx.rotate(a * 0.25); ctx.scale(sc, sc); ctx.set_source_surface(es, -64, -64); ctx.paint(); ctx.restore()
-            text_c(ctx, P[i]['name'], x, y - r * pop - 20, 40, (*col, 1.0))
+            text_c(ctx, P[i]['name'], x, y - r * pop - 22, 50, (*col, 1.0), outline=10)
         ctx.restore()
         # ---- HUD
         g = cairo.LinearGradient(0, 0, 0, HUD + 80); g.add_color_stop_rgba(0, *BG, 1); g.add_color_stop_rgba(0.85, *BG, 1); g.add_color_stop_rgba(1, *BG, 0)
         ctx.rectangle(0, 0, W, HUD + 80); ctx.set_source(g); ctx.fill()
-        text_c(ctx, 'WHO IS WINNING?', W / 2, 150, 96, (1, 1, 1, 1))
+        text_c(ctx, 'WHO IS WINNING?', W / 2, 300, 96, (1, 1, 1, 1), outline=12)
         ks = [b[3] for b in st]
         for i in range(2):
             x0 = 60 + i * 500; col = P[i]['col']; k = ks[i]; leading = ks[i] > ks[1 - i]
             last = [e[1] for e in cev if e[2] == i and e[1] <= t]; pop = 1 + (0.18 * math.exp(-(t - last[-1]) * 8) if last else 0)
-            rrect(ctx, x0, 195, 460, 300, 40); ctx.set_source_rgba(*col, 0.32 if leading else 0.16); ctx.fill_preserve()
+            rrect(ctx, x0, 345, 460, 300, 40); ctx.set_source_rgba(*col, 0.32 if leading else 0.16); ctx.fill_preserve()
             ctx.set_line_width(7 if leading else 3); ctx.set_source_rgba(*col, 1 if leading else 0.55); ctx.stroke()
-            sc = 92 / 128; ctx.save(); ctx.translate(x0 + 80, 275); ctx.scale(sc, sc); ctx.set_source_surface(EMB[i], -64, -64); ctx.paint(); ctx.restore()
+            sc = 92 / 128; ctx.save(); ctx.translate(x0 + 80, 425); ctx.scale(sc, sc); ctx.set_source_surface(EMB[i], -64, -64); ctx.paint(); ctx.restore()
             nm = P[i]['name']; ctx.select_font_face('Anton'); fs = 64
             ctx.set_font_size(fs)
             while ctx.text_extents(nm)[4] > 320 and fs > 30: fs -= 2; ctx.set_font_size(fs)
-            ctx.move_to(x0 + 138, 298); ctx.set_source_rgb(*col); ctx.show_text(nm)
+            ctx.move_to(x0 + 138, 448); ctx.set_source_rgb(*col); ctx.show_text(nm)
             es = EM[min(k, len(ITEMS) - 1)]; sc = 96 * pop / 128
-            ctx.save(); ctx.translate(x0 + 80, 410); ctx.scale(sc, sc); ctx.set_source_surface(es, -64, -64); ctx.paint(); ctx.restore()
-            ctx.set_font_size(86 * pop); ctx.move_to(x0 + 138, 442); ctx.set_source_rgb(1, 1, 1); ctx.show_text(money(val(k)))
+            ctx.save(); ctx.translate(x0 + 80, 560); ctx.scale(sc, sc); ctx.set_source_surface(es, -64, -64); ctx.paint(); ctx.restore()
+            ctx.set_font_size(86 * pop); ctx.move_to(x0 + 138, 592); ctx.set_source_rgb(1, 1, 1); ctx.show_text(money(val(k)))
             if leading:
-                rrect(ctx, x0 + 300, 176, 140, 44, 22); ctx.set_source_rgb(*col); ctx.fill()
-                ctx.set_font_size(30); e_ = ctx.text_extents('LEADING'); ctx.move_to(x0 + 370 - e_[4] / 2, 209); ctx.set_source_rgb(0.08, 0.08, 0.1); ctx.show_text('LEADING')
-        text_c(ctx, 'VS', W / 2, 360, 56, (1, 1, 1, 0.9))
+                rrect(ctx, x0 + 300, 326, 140, 44, 22); ctx.set_source_rgb(*col); ctx.fill()
+                ctx.set_font_size(30); e_ = ctx.text_extents('LEADING'); ctx.move_to(x0 + 370 - e_[4] / 2, 359); ctx.set_source_rgb(0.08, 0.08, 0.1); ctx.show_text('LEADING')
+        text_c(ctx, 'VS', W / 2, 510, 56, (1, 1, 1, 0.9))
         # ---- result
         te = sim['end'] + 0.3
         if t >= te:
@@ -300,8 +305,8 @@ def render(sim, dur, audio, out, mu):
             ctx.save(); ctx.translate(W / 2, 1150); ctx.scale(sc, sc); ctx.set_source_surface(es, -64, -64); ctx.paint(); ctx.restore()
             ctx.select_font_face('Anton'); fsz = int(150 * pop); ctx.set_font_size(fsz)
             while ctx.text_extents(f"{P[w]['name']} WINS!")[4] > W - 80: fsz -= 4; ctx.set_font_size(fsz)
-            text_c(ctx, f"{P[w]['name']} WINS!", W / 2, 920, fsz, (*col, 1))
-            text_c(ctx, money(val(k)) + ' · ' + ITEMS[min(k, len(ITEMS) - 1)][1], W / 2, 1420, 70, (1, 1, 1, 1))
+            text_c(ctx, f"{P[w]['name']} WINS!", W / 2, 920, fsz, (*col, 1), outline=14)
+            text_c(ctx, money(val(k)) + ' · ' + ITEMS[min(k, len(ITEMS) - 1)][1], W / 2, 1400, 70, (1, 1, 1, 1), outline=10)
         surf.flush(); ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close(); ff.wait()
 
