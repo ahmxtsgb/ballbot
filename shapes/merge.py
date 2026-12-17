@@ -8,7 +8,7 @@ import numpy as np, pymunk, cairocffi as cairo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS, SR = 1080, 1920, 60, 44100
-CX, CY, RING = W / 2, 1080, 455          # container
+CX, CY, RING = W / 2, 1095, 430          # container
 SFX = os.path.join(HERE, 'sfx')
 
 THEMES = {
@@ -299,14 +299,14 @@ def render(th, sim, dur, audio, out, seed, earn=None, env=None):
                 a_ = min(1, (t - ft) / 0.4); text_c(ctx, earn.get('end', 'earned while you watched this'), W / 2, CY + RING + 120, 46, (1, 1, 1, 0.9 * a_))
             surf.flush(); ff.stdin.write(bytes(surf.get_data())); continue
         # HUD: hook title + current biggest value; floating "x²" over each merge
-        text_c(ctx, th['title'], W / 2, 235, 58, (1, 1, 1, 0.93))
+        text_c(ctx, th['title'], W / 2, 300, 58, (1, 1, 1, 0.93))
         done = [e for e in merges if e[1] <= t]; top = max([e[2] for e in done] or [0])
         lt = max([e[1] for e in done if e[2] == top] or [-9]); pop = 1 + 0.35 * math.exp(-(t - lt) * 7)
         col = (1, 1, 1) if top == 0 else hexc(th['cols'][top]) if top < LEVELS - 1 else (1, 0.86, 0.35)
-        text_c(ctx, money(VALUES[top]), W / 2, 395, int(118 * pop), (*col, 1.0), fam='Anton', bold=False)
+        text_c(ctx, money(VALUES[top]), W / 2, 445, int(110 * pop), (*col, 1.0), fam='Anton', bold=False)
         if th.get('cmp'):                           # what that money buys
             ag = t - lt if top else t; a_ = min(1, ag / 0.25); cp = th['cmp'][top]
-            text_c(ctx, cp, W / 2, 470 + 18 * (1 - a_), 44 if top < LEVELS - 1 else 48, (1, 1, 1, 0.85 * a_))
+            text_c(ctx, cp, W / 2, 520 + 18 * (1 - a_), 44 if top < LEVELS - 1 else 48, (1, 1, 1, 0.85 * a_))
         for e in merges:
             ag = t - e[1]
             if any(e2[2] > e[2] and (0 <= e2[1] - e[1] < 0.5 or (e2[2] >= 4 and abs(e2[1] - e[1]) < 0.9)) for e2 in merges): continue   # only the biggest label

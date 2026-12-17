@@ -204,7 +204,7 @@ def render(sim, dur, audio, out, mu):
         t = fi / FPS; st = frames[min(len(frames) - 1, int(t * 60))]
         ys = [b[1] for b in st]; lead = max(ys); target = max(sum(ys) / 2 - 1120, lead - 1430)
         cam = target if cam is None else cam + (target - cam) * 0.12
-        cam = max(cam, -HUD + 40)
+        cam = max(cam, -260)
         shake = sum(e[5] * 10 * math.exp(-(t - e[1]) * 14) for e in hev if 0 <= t - e[1] < 0.3)
         ctx.set_source_rgb(*BG); ctx.paint()
         ctx.save(); ctx.translate(shake * math.sin(t * 93), -cam + shake * math.cos(t * 71))
@@ -271,14 +271,14 @@ def render(sim, dur, audio, out, mu):
             text_c(ctx, P[i]['name'], x, y - r * pop - 22, 50, (*col, 1.0), outline=10)
         ctx.restore()
         # ---- HUD
-        g = cairo.LinearGradient(0, 0, 0, HUD + 80); g.add_color_stop_rgba(0, *BG, 1); g.add_color_stop_rgba(0.85, *BG, 1); g.add_color_stop_rgba(1, *BG, 0)
-        ctx.rectangle(0, 0, W, HUD + 80); ctx.set_source(g); ctx.fill()
+        # (no solid band any more: the arena fills the whole frame, only the text floats in TikTok's safe area)
         text_c(ctx, 'WHO IS WINNING?', W / 2, 300, 96, (1, 1, 1, 1), outline=12)
         ks = [b[3] for b in st]
         for i in range(2):
             x0 = 60 + i * 500; col = P[i]['col']; k = ks[i]; leading = ks[i] > ks[1 - i]
             last = [e[1] for e in cev if e[2] == i and e[1] <= t]; pop = 1 + (0.18 * math.exp(-(t - last[-1]) * 8) if last else 0)
-            rrect(ctx, x0, 345, 460, 300, 40); ctx.set_source_rgba(*col, 0.32 if leading else 0.16); ctx.fill_preserve()
+            rrect(ctx, x0, 345, 460, 300, 40); ctx.set_source_rgba(0.07, 0.07, 0.08, 0.82); ctx.fill_preserve()
+            ctx.set_source_rgba(*col, 0.32 if leading else 0.16); ctx.fill_preserve()
             ctx.set_line_width(7 if leading else 3); ctx.set_source_rgba(*col, 1 if leading else 0.55); ctx.stroke()
             sc = 92 / 128; ctx.save(); ctx.translate(x0 + 80, 425); ctx.scale(sc, sc); ctx.set_source_surface(EMB[i], -64, -64); ctx.paint(); ctx.restore()
             nm = P[i]['name']; ctx.select_font_face('Anton'); fs = 64
@@ -296,9 +296,9 @@ def render(sim, dur, audio, out, mu):
         te = sim['end'] + 0.3
         if t >= te:
             ag = t - te; w = sim['winner']; col = P[w]['col']
-            ctx.set_source_rgba(0, 0, 0, min(0.55, ag * 1.5)); ctx.rectangle(0, HUD, W, H - HUD); ctx.fill()
+            ctx.set_source_rgba(0, 0, 0, min(0.55, ag * 1.5)); ctx.rectangle(0, 0, W, H); ctx.fill()
             for (x0, y0, vx, vy, ph, ci) in conf:
-                x = x0 + vx * ag + 30 * math.sin(ag * 4 + ph); y = HUD + y0 + vy * ag
+                x = x0 + vx * ag + 30 * math.sin(ag * 4 + ph); y = 300 + y0 + vy * ag
                 ctx.save(); ctx.translate(x, y); ctx.rotate(ph + ag * 6); ctx.rectangle(-9, -5, 18, 10); ctx.set_source_rgb(*CONF_C[ci]); ctx.fill(); ctx.restore()
             pop = 1 + 0.3 * math.exp(-ag * 6); k = ks[w]
             es = EM[min(k, len(ITEMS) - 1)]; sc = 300 * pop / 128
