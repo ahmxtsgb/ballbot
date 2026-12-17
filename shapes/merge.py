@@ -120,7 +120,40 @@ SOUNDS = {0: [(FM + 'money-coin-drop.flac', 0.30, 3)],
               (FM + 'celebration-confetti.flac', 0.8, 0), (FM + 'celebration-applause-small.flac', 0.55, 0), (FM + 'shimmer-long-sparkle.flac', 0.6, 0)]}
 
 
-def mix(dur, events, out):
+def song_layer(song, n, events=(), final_t=None):
+    """Song 'from the next room' (low-pass) that opens up clear on big merges, on the strongest bass drops and from the
+    final circle on. Also returns the bass envelope per video frame (ring pulse) and the clear-mask per frame."""
+    from battle import song_bed
+    from scipy.signal import butter, sosfiltfilt
+    bed = song_bed(song, n)
+    muff = sosfiltfilt(butter(4, 650, 'low', fs=SR, output='sos'), bed, axis=0).astype(np.float32)
+    bass = sosfiltfilt(butter(4, 130, 'low', fs=SR, output='sos'), bed.mean(1)).astype(np.float32)
+    hop = SR // FPS; nf = len(bass) // hop
+    env = np.sqrt((bass[:nf * hop].reshape(nf, hop) ** 2).mean(1))
+    env = np.clip((env - np.percentile(env, 30)) / (np.percentile(env, 97) - np.percentile(env, 30) + 1e-9), 0, 1)
+    sm = np.zeros_like(env)                                   # fast attack, slow release
+    for i in range(len(env)): sm[i] = max(env[i], (sm[i - 1] if i else 0) * 0.86)
+    # where the song plays clear
+    m = np.zeros(nf, np.float32); fr = lambda t: int(t * FPS)
+    def open_(t0, hold):
+        a, b = fr(t0), fr(t0 + hold)
+        for i in range(max(0, a - 3), min(nf, b + 24)):
+            m[i] = max(m[i], 1.0 if a <= i <= b else (i - a + 3) / 3 if i < a else max(0.0, 1 - (i - b) / 24))
+    for e in events:
+        if e[0] == 'merge' and e[2] >= 3: open_(e[1], 1.6 + 0.3 * (e[2] - 3))
+    rise = np.diff(sm, prepend=0); cand = sorted(range(nf), key=lambda i: -rise[i]); picked = []
+    for i in cand:                                           # the 3 hardest bass hits, far apart, before the finale
+        if len(picked) >= 3 or rise[i] < 0.25: break
+        t = i / FPS
+        if t > 2 and (final_t is None or t < final_t - 3) and all(abs(t - q) > 5 for q in picked): picked.append(t)
+    for t in picked: open_(t, 1.2)
+    if final_t is not None: m[fr(final_t):] = 1.0
+    mm = np.repeat(m, hop)[:n]; mm = np.concatenate([mm, np.full(n - len(mm), mm[-1] if len(mm) else 0)])[:, None]
+    clear = bed / (np.abs(bed).max() + 1e-9); muff = muff / (np.abs(muff).max() + 1e-9)
+    return muff * (1 - mm) * 0.3 + clear * mm * 0.42, sm, m
+
+
+def mix(dur, events, out, song=None, final_t=None):
     n = int(dur * SR); y = np.zeros((n, 2), np.float32); cache = {}; cnt = {}
     def put(x, t, g):
         i = int(t * SR); j = min(n, i + len(x))
@@ -132,8 +165,12 @@ def mix(dur, events, out):
             vary = [0, 1, -1][c % 3] if lv < 5 else 0
             key = (f, st + vary); cache.setdefault(key, pitch(load_wav(os.path.join(SFX, f)), st + vary)); put(cache[key], ev[1], g)
         if lv >= 1: put(splash(0.25 + 0.05 * lv, seed=lv * 10 + c, bright=1.2 - 0.08 * lv), ev[1], 0.12 + 0.04 * lv)
-    peak = np.abs(y).max(); y = y / max(1.0, peak / 0.95)
+    peak = np.abs(y).max(); y = y / max(1.0, peak / 0.9); env = None
+    if song:
+        bed, env, cm = song_layer(song, n, events, final_t); y = y + bed; env = (env, cm)
+        y = y / max(1.0, np.abs(y).max() / 0.97)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', out], input=y.astype(np.float32).tobytes(), check=True)
+    return env
 
 
 # ------------------------------------------------------------------ drawing
@@ -145,7 +182,7 @@ def rpath(ctx, n, r, x, y, ang):
     ctx.close_path(); ctx._rr = rr
 
 
-def draw_shape(ctx, th, lv, x, y, ang, scale=1.0, alpha=1.0, label=''):
+def draw_shape(ctx, th, lv, x, y, ang, scale=1.0, alpha=1.0, label='', em=None):
     n = th['sides'][lv]; r = rad(lv) * scale; col = hexc(th['cols'][lv])
     if lv == LEVELS - 1:                          # final: glowing white circle
         g = cairo.RadialGradient(x, y, r * 0.4, x, y, r * 1.9); g.add_color_stop_rgba(0, 1, 1, 1, 0.35 * alpha); g.add_color_stop_rgba(1, 1, 1, 1, 0)
@@ -159,6 +196,10 @@ def draw_shape(ctx, th, lv, x, y, ang, scale=1.0, alpha=1.0, label=''):
     # soft highlight
     ctx.save(); ctx.translate(x - r * 0.28, y - r * 0.38); ctx.scale(1.0, 0.55); ctx.new_path(); ctx.arc(0, 0, r * 0.26, 0, 2 * math.pi); ctx.restore()
     ctx.set_source_rgba(1, 1, 1, 0.22 * alpha); ctx.fill()
+    if em is not None:                                      # item emoji inside the shape
+        sz = r * (1.15 if n else 1.25); sc = sz / 128
+        ctx.save(); ctx.translate(x, y); ctx.scale(sc, sc); ctx.set_source_surface(em, -64, -64); ctx.paint_with_alpha(alpha); ctx.restore()
+        return
     lab = money(VALUES[lv]) if label == '' else label
     if not lab: return
     ctx.select_font_face('Anton', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL)
@@ -175,7 +216,7 @@ def text_c(ctx, s, x, y, size, rgba, fam='Inter Display', bold=True):
     e = ctx.text_extents(s); ctx.move_to(x - e[4] / 2, y); ctx.set_source_rgba(*rgba); ctx.show_text(s)
 
 
-def render(th, sim, dur, audio, out, seed, earn=None):
+def render(th, sim, dur, audio, out, seed, earn=None, env=None):
     frames, events = sim['frames'], sim['events']
     merges = [e for e in events if e[0] == 'merge']; rng = np.random.default_rng(seed)
     parts = []                                    # splash droplets
@@ -203,12 +244,17 @@ def render(th, sim, dur, audio, out, seed, earn=None):
             ag = t - e[1]
             if 0 <= ag < 0.35 and e[2] >= 3:
                 amp = (e[2] - 2) * 7 * math.exp(-ag * 10); sx += amp * math.sin(ag * 90); sy += amp * math.cos(ag * 77)
+        bz = float(env[0][min(len(env[0]) - 1, fi)]) if env is not None else 0.0
+        op = float(env[1][min(len(env[1]) - 1, fi)]) if env is not None else 0.0      # song is 'open' -> bigger pulse
+        bz *= 1 + 0.6 * op
+        sx += 3.5 * bz * math.sin(t * 61); sy += 3.5 * bz * math.cos(t * 53)
         ctx.set_source_surface(base, 0, 0); ctx.paint()
         ctx.save(); ctx.translate(sx, sy)
         # ring pulses on merges
         pulse = sum(math.exp(-(t - e[1]) * 8) * (0.4 + 0.15 * e[2]) for e in merges if 0 <= t - e[1] < 0.6)
-        ctx.new_path(); ctx.arc(CX, CY, RING + 12, 0, 2 * math.pi); ctx.set_line_width(10 + 6 * pulse); ctx.set_source_rgba(1, 1, 1, 0.92); ctx.stroke()
-        ctx.new_path(); ctx.arc(CX, CY, RING + 12, 0, 2 * math.pi); ctx.set_line_width(26 + 20 * pulse); ctx.set_source_rgba(1, 1, 1, 0.06 + 0.1 * pulse); ctx.stroke()
+        rr = RING + 12 + 24 * bz
+        ctx.new_path(); ctx.arc(CX, CY, rr, 0, 2 * math.pi); ctx.set_line_width(10 + 6 * pulse + 14 * bz); ctx.set_source_rgba(1, 1, 1, 0.92); ctx.stroke()
+        ctx.new_path(); ctx.arc(CX, CY, rr, 0, 2 * math.pi); ctx.set_line_width(26 + 20 * pulse + 70 * bz); ctx.set_source_rgba(1, 1, 1, 0.06 + 0.1 * pulse + 0.22 * bz); ctx.stroke()
         # shockwave rings
         for e in merges:
             ag = t - e[1]
@@ -217,19 +263,27 @@ def render(th, sim, dur, audio, out, seed, earn=None):
                 ctx.new_path(); ctx.arc(e[3], e[4], rad(e[2]) * (0.9 + 1.6 * f ** 0.6), 0, 2 * math.pi)
                 ctx.set_line_width(14 * (1 - f) + 1); ctx.set_source_rgba(*col, 0.8 * (1 - f)); ctx.stroke()
         # shapes (new ones pop in)
+        tags = []
         for (oid, lv, x, y, a, born) in st:
             ag = t - born; sc = 1.0
             if 0 <= ag < 0.22 and lv > 0: sc = 0.7 + 0.3 * (1 - math.exp(-ag * 14)) + 0.18 * math.sin(min(1, ag / 0.22) * math.pi)
             elif 0 <= ag < 0.15 and lv == 0: sc = 0.5 + 0.5 * ag / 0.15
             lab = ''
             if earn: lab = money_c(earn['per_sec'] * sim['final_t']) if lv == LEVELS - 1 else None
-            draw_shape(ctx, th, lv, x, y, a, sc, label=lab)
+            draw_shape(ctx, th, lv, x, y, a, sc, label=lab, em=th['EM'][lv] if th.get('EM') else None)
+            if th.get('EM'): tags.append((lv, x, y, sc))
         # droplets
         if len(parts):
             m = (t >= parts[:, 0]) & (t < parts[:, 0] + 0.7)
             for (t0, x0, y0, vx, vy, r0, lv) in parts[m]:
                 ag = t - t0; x = x0 + vx * ag; y = y0 + vy * ag + 1400 * ag * ag; life = 1 - ag / 0.7
                 ctx.new_path(); ctx.arc(x, y, r0 * (0.4 + 0.6 * life), 0, 2 * math.pi); ctx.set_source_rgba(*hexc(th['cols'][int(lv)]), 0.95 * life); ctx.fill()
+        for (lv, x, y, sc) in tags:                           # value above every shape
+            r = rad(lv) * sc; lab = money(VALUES[lv]); fs = 34 + 9 * lv if lv < LEVELS - 1 else 64
+            ctx.select_font_face('Anton'); ctx.set_font_size(fs); e = ctx.text_extents(lab)
+            tx, ty = x - e[4] / 2, y - r - 14
+            ctx.move_to(tx + 3, ty + 3); ctx.set_source_rgba(0, 0, 0, 0.45); ctx.show_text(lab)
+            ctx.move_to(tx, ty); ctx.set_source_rgba(1, 1, 1, 1); ctx.show_text(lab)
         ctx.restore()
         # flash on the final merge
         if sim['final_t'] is not None:
@@ -250,8 +304,8 @@ def render(th, sim, dur, audio, out, seed, earn=None):
         lt = max([e[1] for e in done if e[2] == top] or [-9]); pop = 1 + 0.35 * math.exp(-(t - lt) * 7)
         col = (1, 1, 1) if top == 0 else hexc(th['cols'][top]) if top < LEVELS - 1 else (1, 0.86, 0.35)
         text_c(ctx, money(VALUES[top]), W / 2, 395, int(118 * pop), (*col, 1.0), fam='Anton', bold=False)
-        if th.get('cmp') and top >= 1:              # what that money buys
-            ag = t - lt; a_ = min(1, ag / 0.25); cp = th['cmp'][top]
+        if th.get('cmp'):                           # what that money buys
+            ag = t - lt if top else t; a_ = min(1, ag / 0.25); cp = th['cmp'][top]
             text_c(ctx, cp, W / 2, 470 + 18 * (1 - a_), 44 if top < LEVELS - 1 else 48, (1, 1, 1, 0.85 * a_))
         for e in merges:
             ag = t - e[1]
@@ -286,8 +340,11 @@ def pick_window(song, dur):
     return float(bw)
 
 
-def make(out, theme='cube', seed=0, target=27.0, tries=60, earn=None, cmp=None):
-    th = dict(THEMES[theme], cmp=cmp); best = None
+def make(out, theme='cube', seed=0, target=27.0, tries=60, earn=None, cmp=None, song=None):
+    th = dict(THEMES[theme]); best = None
+    if cmp:
+        from battle import emoji_surfaces
+        th['EM'] = emoji_surfaces(lst=[c[0] for c in cmp]); th['cmp'] = [c[1] for c in cmp]
     for k in range(tries):
         sim = simulate(th, target + 4.0, seed * 1000 + k)
         if not sim['ok'] or sim['final_t'] is None: continue
@@ -296,15 +353,15 @@ def make(out, theme='cube', seed=0, target=27.0, tries=60, earn=None, cmp=None):
         if abs(sim['final_t'] - target) < 1.0: break
     if best is None: raise RuntimeError('keine gute Simulation gefunden')
     sim = best[1]; L = sim['final_t'] + 2.8
-    tmp = out[:-4] + '_a.wav'; mix(L, sim['events'], tmp)
-    render(th, sim, L, tmp, out, best[2], earn); os.remove(tmp)
+    tmp = out[:-4] + '_a.wav'; env = mix(L, sim['events'], tmp, song, sim['final_t'])
+    render(th, sim, L, tmp, out, best[2], earn, env); os.remove(tmp)
     return dict(final_t=round(sim['final_t'], 2), length=round(L, 2), spawned=sim['spawned'], seed=best[2])
 
 
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('--theme', default='cube')
     ap.add_argument('--seed', type=int, default=0); ap.add_argument('--final', type=float, default=27.0)
-    ap.add_argument('--earn', help='key from facts.json: live-earnings version')
+    ap.add_argument('--earn', help='key from facts.json: live-earnings version'); ap.add_argument('--song')
     a = ap.parse_args(); earn = None
     if a.earn:
         f = next(x for x in json.load(open(os.path.join(HERE, 'facts.json'))) if x['key'] == a.earn)
@@ -312,5 +369,5 @@ if __name__ == '__main__':
     cmp = None
     if not earn:                                       # random but true comparisons, one per level
         pool = json.load(open(os.path.join(HERE, 'compare.json'))); r = random.Random(a.seed)
-        cmp = [None] + [r.choice(pool[str(k)]) for k in range(1, LEVELS)]
-    print(make(a.out, a.theme, a.seed, a.final, earn=earn, cmp=cmp))
+        cmp = [r.choice(pool[str(k)]) for k in range(LEVELS)]
+    print(make(a.out, a.theme, a.seed, a.final, earn=earn, cmp=cmp, song=a.song))

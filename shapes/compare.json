@@ -1,28 +1,90 @@
 {
+ "0": [
+  [
+   "🍎",
+   "≈ an apple"
+  ],
+  [
+   "🍌",
+   "≈ a banana"
+  ],
+  [
+   "🍬",
+   "≈ a candy bar"
+  ]
+ ],
  "1": [
-  "≈ a cup of coffee",
-  "≈ a bus ticket",
-  "≈ a can of Red Bull"
+  [
+   "☕",
+   "≈ a cup of coffee"
+  ],
+  [
+   "🚌",
+   "≈ a bus ticket"
+  ],
+  [
+   "🥤",
+   "≈ a can of soda"
+  ]
  ],
  "2": [
-  "≈ a large pizza",
-  "≈ a movie ticket + popcorn",
-  "≈ a month of Netflix"
+  [
+   "🍕",
+   "≈ a large pizza"
+  ],
+  [
+   "🍿",
+   "≈ a movie ticket + popcorn"
+  ],
+  [
+   "🍔",
+   "≈ a burger menu"
+  ]
  ],
  "3": [
-  "≈ AirPods Pro",
-  "≈ a PS5 game bundle",
-  "≈ a pair of Jordans"
+  [
+   "🎧",
+   "≈ AirPods Pro"
+  ],
+  [
+   "👟",
+   "≈ a pair of Jordans"
+  ],
+  [
+   "📱",
+   "≈ a budget phone"
+  ]
  ],
  "4": [
-  "≈ a brand-new Tesla",
-  "≈ a year of college in the US",
-  "≈ a new BMW"
+  [
+   "🚗",
+   "≈ a brand-new Tesla"
+  ],
+  [
+   "🎓",
+   "≈ a year of college in the US"
+  ],
+  [
+   "🏍",
+   "≈ a superbike"
+  ]
  ],
  "5": [
-  "= 14 years of Ronaldo's salary",
-  "= 25 years of Canelo's earnings",
-  "= 30 years of Messi's earnings",
-  "= 31 years of LeBron's earnings"
+  [
+   "💰",
+   "= 14 years of Ronaldo's salary"
+  ],
+  [
+   "💰",
+   "= 25 years of Canelo's earnings"
+  ],
+  [
+   "💰",
+   "= 30 years of Messi's earnings"
+  ],
+  [
+   "💰",
+   "= 31 years of LeBron's earnings"
+  ]
  ]
 }

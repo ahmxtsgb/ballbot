@@ -12,8 +12,11 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 DATA = os.environ.get('BATTLE_DATA', '/srv/battlebot'); os.makedirs(os.path.join(DATA, 'out'), exist_ok=True)
-KEY = os.environ.get('BATTLE_ZERNIO_KEY', ''); ACC = os.environ.get('BATTLE_ACCOUNT_ID', '')
-TIMES = os.environ.get('BATTLE_TIMES', '13:00 17:30 21:30').split()
+CUBE = '--cube' in sys.argv                     # cubethat: "$2 -> $4 billion" merge videos
+KEY = os.environ.get('BATTLE_ZERNIO_KEY', '')
+ACC = os.environ.get('CUBE_ACCOUNT_ID' if CUBE else 'BATTLE_ACCOUNT_ID', '')
+TIMES = os.environ.get('CUBE_TIMES' if CUBE else 'BATTLE_TIMES', '12:00 16:30 20:30' if CUBE else '13:00 17:30 21:30').split()
+NAME, ICON, PFX = ('cubethat', '🟪', 'cube_') if CUBE else ('triangletho', '🔺', '')
 SONGS = os.environ.get('BATTLE_SONGS', '/srv/ballbot/songs')
 TZN = 'Europe/Berlin'; TZ = ZoneInfo(TZN); BASE = 'https://zernio.com/api/v1'; DRY = os.environ.get('BATTLE_DRY') == '1'
 TG = os.environ.get('TELEGRAM_TOKEN', '')
@@ -92,6 +95,13 @@ def preview(src):
 def tag(name): return '#' + ''.join(c for c in name.lower() if c.isalnum())
 
 
+def caption_cube(cmp, rnd):
+    hook = rnd.choice(['can $2 become $4 billion? 💸', 'watch $2 turn into $4,294,967,296 💸', 'from an apple to $4 billion 🍎➡️💰',
+                       'every merge = squared 💸 wait for the end', 'how fast can $2 become a billion? 💰'])
+    tags = ['#money', '#satisfying', rnd.choice(['#oddlysatisfying', '#asmr']), rnd.choice(['#fyp', '#foryou', '#viral']), '#billionaire', '#merge']
+    return hook + '\n' + ' '.join(tags)
+
+
 def caption(mu, rnd):
     a, b = mu['a'].title().replace("Mcdonald'S", "McDonald's"), mu['b'].title().replace("Mcdonald'S", "McDonald's")
     hook = rnd.choice([f'{a} vs {b} – who wins? 👀', f'{a} or {b}? comment your pick 👇', f'who is winning: {a} or {b}? 🏆',
@@ -102,12 +112,12 @@ def caption(mu, rnd):
 
 # ---------------- state
 def load():
-    try: return json.load(open(os.path.join(DATA, 'state.json')))
+    try: return json.load(open(os.path.join(DATA, PFX + 'state.json')))
     except FileNotFoundError: return dict(order=[], pos=0, round=0, history=[])
 
 
 def save(st):
-    tmp = os.path.join(DATA, 'state.tmp'); json.dump(st, open(tmp, 'w'), indent=1, ensure_ascii=False); os.replace(tmp, os.path.join(DATA, 'state.json'))
+    tmp = os.path.join(DATA, 'state.tmp'); json.dump(st, open(tmp, 'w'), indent=1, ensure_ascii=False); os.replace(tmp, os.path.join(DATA, PFX + 'state.json'))
 
 
 def next_matches(st, n, M):
@@ -120,43 +130,49 @@ def next_matches(st, n, M):
 
 
 def run(mode='nightly'):
-    import battle
-    lk = open(os.path.join(DATA, 'lock'), 'w')
+    import battle, merge
+    lk = open(os.path.join(DATA, PFX + 'lock'), 'w')
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: print('läuft schon'); return
-    M = json.load(open(os.path.join(HERE, 'matchups.json'))); st = load()
+    M = json.load(open(os.path.join(HERE, 'matchups.json'))); st = load(); POOL = json.load(open(os.path.join(HERE, 'compare.json')))
     n = 1 if mode in ('test', 'now') else len(TIMES)
-    idx = next_matches(st, n, M) if mode != 'test' else [random.randrange(len(M))]
+    if CUBE: idx = [st.setdefault('count', 0) + i for i in range(n)]; st['count'] += n if mode != 'test' else 0
+    else: idx = next_matches(st, n, M) if mode != 'test' else [random.randrange(len(M))]
     songs = sorted(glob.glob(os.path.join(SONGS, '*.mp3')))
     day = dt.datetime.now(TZ).date(); tagd = day.isoformat() + ('-' + mode if mode != 'nightly' else '')
-    od = os.path.join(DATA, 'out', tagd); os.makedirs(od, exist_ok=True); lines = []
-    tg(f'🔺 triangletho: ich mache jetzt {n} Battle-Video(s) …')
+    od = os.path.join(DATA, 'out', PFX + tagd); os.makedirs(od, exist_ok=True); lines = []
+    tg(f'{ICON} {NAME}: ich mache jetzt {n} Video(s) …')
     for i, mi in enumerate(idx):
         seed = int(hashlib.sha1(f'{tagd}-{i}-{st["round"]}'.encode()).hexdigest()[:8], 16) % 100000
-        rnd = random.Random(seed); mu = M[mi]
+        rnd = random.Random(seed + (77 if CUBE else 0)); mu = M[mi % len(M)]
         if rnd.random() < 0.5: mu = dict(a=mu['b'], ea=mu['eb'], b=mu['a'], eb=mu['ea'])
         song = rnd.choice(songs) if songs else None
-        raw = os.path.join(od, f'{i + 1}_raw.mp4'); fin = os.path.join(od, f'{i + 1}_triangletho.mp4')
+        raw = os.path.join(od, f'{i + 1}_raw.mp4'); fin = os.path.join(od, f'{i + 1}_{NAME}.mp4')
         try:
-            t0 = time.time(); res = battle.make(raw, seed, mu=mu, song=song); for_tiktok(raw, fin); os.remove(raw)
-            cap = caption(mu, rnd)
+            t0 = time.time()
+            if CUBE:
+                cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
+                res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
+            else:
+                res = battle.make(raw, seed, mu=mu, song=song); cap = caption(mu, rnd); title = f"{mu['a']} vs {mu['b']} → {res['winner']} gewinnt"
+            for_tiktok(raw, fin); os.remove(raw)
             if mode == 'now': when = (dt.datetime.now(TZ) + dt.timedelta(minutes=5)).replace(tzinfo=None, second=0, microsecond=0)
             else:
                 hh, mm = map(int, TIMES[i % len(TIMES)].split(':')); when = dt.datetime.combine(day, dt.time(hh, mm))
             status = '🧪'
             if mode != 'test':
                 schedule(upload(fin), cap, when, hashlib.sha1(f'{tagd}|{i}|{mi}'.encode()).hexdigest()); status = '✅'
-            lines.append(f"{status} {when:%H:%M}  {mu['a']} vs {mu['b']}  → {res['winner']} gewinnt")
+            lines.append(f"{status} {when:%H:%M}  {title}")
             log.info('%s in %.0fs: %s', fin, time.time() - t0, res)
-            tg(f"🔺 triangletho · {when:%H:%M}\n{cap}", preview(fin))
+            tg(f"{ICON} {NAME} · {when:%H:%M}\n{cap}", preview(fin))
         except Exception as e:
-            log.exception('video %d', i); lines.append(f"❌ {mu['a']} vs {mu['b']}: {str(e)[:150]}")
+            log.exception('video %d', i); lines.append(f"❌ Video {i + 1}: {str(e)[:150]}")
     if mode != 'test':
         st['history'] = (st.get('history', []) + [dict(day=tagd, matches=idx)])[-300:]; save(st)
-    left = len(st['order']) - st['pos'] if st['order'] else len(M)
-    tg('🔺 triangletho ' + ('Test fertig' if mode == 'test' else f'für {day:%d.%m.} geplant') + ':\n' + '\n'.join(lines)
-       + f'\n\nNoch {left} neue Battles in dieser Runde (danach mischt er neu, mit neuen Rennen).')
-    for d in glob.glob(os.path.join(DATA, 'out', '*')):                # keep 7 days
+    left = (len(st['order']) - st['pos'] if st.get('order') else len(M)) if not CUBE else None
+    tg(f'{ICON} {NAME} ' + ('Test fertig' if mode == 'test' else f'für {day:%d.%m.} geplant') + ':\n' + '\n'.join(lines)
+       + (f'\n\nNoch {left} neue Battles in dieser Runde (danach mischt er neu, mit neuen Rennen).' if left is not None else ''))
+    for d in glob.glob(os.path.join(DATA, 'out', PFX + '*' if PFX else '[0-9]*')):   # keep 7 days
         if os.path.getmtime(d) < time.time() - 7 * 86400: subprocess.run(['rm', '-rf', d])
     print('\n'.join(lines))
 

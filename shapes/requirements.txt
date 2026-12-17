@@ -4,3 +4,4 @@ pymunk
 cairocffi
 pillow
 requests
+scipy
