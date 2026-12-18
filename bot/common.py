@@ -1,4 +1,5 @@
 # Shared settings, state file and Telegram helpers.
+import subprocess
 import os, json, fcntl, logging, time, html, datetime as dt
 from zoneinfo import ZoneInfo
 import requests
@@ -89,9 +90,30 @@ def send(text, chat=None):
     if chat: return tg('sendMessage', chat_id=chat, text=text, parse_mode='HTML', disable_web_page_preview='true')
 
 
+def tg_video_meta(path):
+    """width/height/duration + a small 9:16 thumbnail for sendVideo, so Telegram never has to guess the format
+    (without them the Telegram app sometimes shows a video stretched - happened 18.12. with Another Love)"""
+    try:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration',
+                            '-of', 'json', path], capture_output=True, text=True, timeout=60)
+        j = json.loads(r.stdout); s = j['streams'][0]
+        meta = dict(width=str(s['width']), height=str(s['height']), duration=str(max(1, int(round(float(j['format']['duration']))))))
+    except Exception: return {}, None
+    thumb = path[:-4] + '_thumb.jpg'
+    try: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1', '-i', path, '-frames:v', '1', '-vf', 'scale=-2:320,setsar=1', '-q:v', '5', thumb],
+                        check=True, timeout=60)
+    except Exception: thumb = None
+    return meta, thumb
+
+
 def send_video(path, caption='', chat=None):
     chat = chat or owner()
     if not chat: return
     if DRY or not TG_TOKEN: return tg('sendVideo', chat_id=chat, caption=caption, video=path)
+    meta, thumb = tg_video_meta(path)
     with open(path, 'rb') as f:
-        return tg('sendVideo', files={'video': f}, chat_id=chat, caption=caption[:1000], supports_streaming='true')
+        files = {'video': f}
+        if thumb: files['thumb'] = open(thumb, 'rb'); meta['thumbnail'] = 'attach://thumb'
+        try: return tg('sendVideo', files=files, chat_id=chat, caption=caption[:1000], supports_streaming='true', **meta)
+        finally:
+            if thumb: files['thumb'].close(); os.remove(thumb)

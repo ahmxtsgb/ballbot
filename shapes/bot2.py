@@ -36,14 +36,35 @@ def owner():
     except Exception: return None
 
 
+def tg_video_meta(path):
+    """width/height/duration + a small 9:16 thumbnail for sendVideo, so Telegram never has to guess the format
+    (without them the Telegram app sometimes shows a video stretched - happened 18.12. with Another Love)"""
+    try:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height:format=duration',
+                            '-of', 'json', path], capture_output=True, text=True, timeout=60)
+        j = json.loads(r.stdout); s = j['streams'][0]
+        meta = dict(width=str(s['width']), height=str(s['height']), duration=str(max(1, int(round(float(j['format']['duration']))))))
+    except Exception: return {}, None
+    thumb = path[:-4] + '_thumb.jpg'
+    try: subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1', '-i', path, '-frames:v', '1', '-vf', 'scale=-2:320,setsar=1', '-q:v', '5', thumb],
+                        check=True, timeout=60)
+    except Exception: thumb = None
+    return meta, thumb
+
+
 def tg(text, video=None):
     chat = owner()
     if DRY or not TG or not chat: log.info('TG %s', text[:200]); return
     try:
         if video:
+            meta, thumb = tg_video_meta(video)
             with open(video, 'rb') as f:
-                requests.post(f'https://api.telegram.org/bot{TG}/sendVideo', data=dict(chat_id=chat, caption=text[:1000], supports_streaming='true'),
-                              files={'video': f}, timeout=300)
+                files = {'video': f}
+                if thumb: files['thumb'] = open(thumb, 'rb'); meta['thumbnail'] = 'attach://thumb'
+                try: requests.post(f'https://api.telegram.org/bot{TG}/sendVideo', data=dict(chat_id=chat, caption=text[:1000], supports_streaming='true', **meta),
+                                   files=files, timeout=300)
+                finally:
+                    if thumb: files['thumb'].close(); os.remove(thumb)
         else: requests.post(f'https://api.telegram.org/bot{TG}/sendMessage', data=dict(chat_id=chat, text=text), timeout=60)
     except Exception as e: log.warning('telegram: %s', e)
 
@@ -84,14 +105,14 @@ def schedule(url, caption, when, key):
 
 def for_tiktok(src, dst):
     """30 fps WITHOUT frame blending (keeps moving text sharp), tuned for flat graphics, under 7.5 Mbit/s (TikTok's API lane)."""
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', "fps=30,format=yuv420p",
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', "fps=30,format=yuv420p,setsar=1",
                     '-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-crf', '18', '-maxrate', '7500k', '-bufsize', '7500k', '-profile:v', 'high',
                     '-level', '4.2', '-r', '30', '-g', '60', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart', dst], check=True)
 
 
 def preview(src):
     dst = src[:-4] + '_p.mp4'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=540:-2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=540:-2,setsar=1', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30',
                     '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst], check=True); return dst
 
 
