@@ -108,5 +108,13 @@
   "at": "2026-12-18T16:45",
   "ok": true,
   "result": "cubethat: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)"
+ },
+ {
+  "id": "2026-12-18-status-2",
+  "action": "status",
+  "args": {},
+  "at": "2026-12-18T19:45",
+  "ok": true,
+  "result": "Server-Status in control/status.json"
  }
 ]
