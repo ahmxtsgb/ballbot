@@ -14,5 +14,39 @@
   },
   "reason": "fehlendes justliftbruv-Video (All I Want for Christmas) für Fr 18.12. nachplanen",
   "approved": "Nutzer am 17.12. 23:46: 'kannst das jetzt nicht mehr du für mich machen?'"
+ },
+ {
+  "id": "2026-12-18-pull-2",
+  "action": "git_pull",
+  "args": {},
+  "reason": "Duell-Format für cubethat + neue Aktionen posts/clear_scheduled/catchup auf den Server holen",
+  "approved": "Nutzer am 18.12. 14:18: 'genau diese videos soll er in verschiedensten varianten auf cubethat posten lösch auch alles was bei cubethat geplant ist plan dort alles ein dort ist auch bis jetzt nichts hochgekommen hol das nach'"
+ },
+ {
+  "id": "2026-12-18-cube-posts-1",
+  "action": "posts",
+  "args": {
+   "bot": "cubethat"
+  },
+  "reason": "prüfen, warum auf cubethat nichts hochkommt (Fehlertexte von Zernio/TikTok), VOR dem Löschen",
+  "approved": "Nutzer am 18.12. 14:18: 'genau diese videos soll er in verschiedensten varianten auf cubethat posten lösch auch alles was bei cubethat geplant ist plan dort alles ein dort ist auch bis jetzt nichts hochgekommen hol das nach'"
+ },
+ {
+  "id": "2026-12-18-cube-clear-1",
+  "action": "clear_scheduled",
+  "args": {
+   "bot": "cubethat"
+  },
+  "reason": "alle noch geplanten alten Merge-Videos auf cubethat löschen",
+  "approved": "Nutzer am 18.12. 14:18: 'genau diese videos soll er in verschiedensten varianten auf cubethat posten lösch auch alles was bei cubethat geplant ist plan dort alles ein dort ist auch bis jetzt nichts hochgekommen hol das nach'"
+ },
+ {
+  "id": "2026-12-18-cube-catchup-1",
+  "action": "catchup",
+  "args": {
+   "bot": "cubethat"
+  },
+  "reason": "1 Duell-Video sofort (Nachholen) + 16:30 und 20:30 heute neu einplanen",
+  "approved": "Nutzer am 18.12. 14:18: 'genau diese videos soll er in verschiedensten varianten auf cubethat posten lösch auch alles was bei cubethat geplant ist plan dort alles ein dort ist auch bis jetzt nichts hochgekommen hol das nach'"
  }
 ]
