@@ -152,7 +152,7 @@ def run(mode='nightly'):
             t0 = time.time()
             if CUBE:
                 cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
-                res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
+                res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song, variety=True); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
             else:
                 res = battle.make(raw, seed, mu=mu, song=song); cap = caption(mu, rnd); title = f"{mu['a']} vs {mu['b']} → {res['winner']} gewinnt"
             for_tiktok(raw, fin); os.remove(raw)

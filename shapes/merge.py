@@ -19,6 +19,24 @@ THEMES = {
                 cols=['#5CE6BD', '#4FD8E0', '#4FB0FF', '#7B8CFF', '#B07BFF', '#FFFFFF'],
                 title='can $2 become $4 billion?'),
 }
+# cubethat variety: every video gets its own shape set + colour world + hook (chosen from the seed)
+SHAPE_SETS = [[4, 5, 6, 7, 8, 0], [3, 4, 5, 6, 8, 0], [6, 7, 8, 9, 10, 0], [3, 5, 7, 9, 11, 0], [4, 6, 8, 10, 12, 0], [3, 4, 6, 8, 12, 0]]
+PALETTES = {'pink': ('#F2547C', '#F0569E', '#D25CE0', '#9C6BFF', '#5F8CFF'), 'sunset': ('#FF8A5B', '#FF6B6B', '#F2547C', '#C850C0', '#7B5CFF'),
+            'ocean': ('#3DDC97', '#2EC4B6', '#3A86FF', '#5E60CE', '#9D4EDD'), 'candy': ('#FFB3C6', '#FF8FAB', '#FB6F92', '#C77DFF', '#7B2CBF'),
+            'lime': ('#B8F35A', '#7ED957', '#2EC4B6', '#3A86FF', '#8338EC'), 'gold': ('#FFD166', '#FFB703', '#FB8500', '#E85D04', '#D00000')}
+BGS = {'pink': (0.105, 0.105, 0.115), 'sunset': (0.12, 0.08, 0.10), 'ocean': (0.05, 0.09, 0.13), 'candy': (0.12, 0.09, 0.12),
+       'lime': (0.07, 0.10, 0.09), 'gold': (0.11, 0.09, 0.06)}
+TITLES = ['can $2 become $4 billion?', 'from $2 to $4,294,967,296', 'every merge = squared', 'watch $2 turn into billions',
+          'how far can $2 go?', 'squaring $2 until a billion']
+
+
+def varied(theme, seed):
+    import random as _r
+    r = _r.Random(seed * 7919 + 13); th = dict(THEMES[theme]); pal = r.choice(list(PALETTES))
+    th.update(sides=r.choice(SHAPE_SETS), cols=list(PALETTES[pal]) + ['#FFFFFF'], bg=BGS[pal], title=r.choice(TITLES), pal=pal)
+    return th
+
+
 R0 = 52.0; GROW = 1.42                    # radius of level 0, growth per level
 LEVELS = 6
 VALUES = [2 ** (2 ** k) for k in range(LEVELS)]          # $2 -> $4 -> $16 -> $256 -> $65,536 -> $4,294,967,296 (each merge = squared)
@@ -340,8 +358,8 @@ def pick_window(song, dur):
     return float(bw)
 
 
-def make(out, theme='cube', seed=0, target=27.0, tries=60, earn=None, cmp=None, song=None):
-    th = dict(THEMES[theme]); best = None
+def make(out, theme='cube', seed=0, target=27.0, tries=60, earn=None, cmp=None, song=None, variety=False):
+    th = varied(theme, seed) if variety else dict(THEMES[theme]); best = None
     if cmp:
         from battle import emoji_surfaces
         th['EM'] = emoji_surfaces(lst=[c[0] for c in cmp]); th['cmp'] = [c[1] for c in cmp]
@@ -355,7 +373,7 @@ def make(out, theme='cube', seed=0, target=27.0, tries=60, earn=None, cmp=None, 
     sim = best[1]; L = sim['final_t'] + 2.8
     tmp = out[:-4] + '_a.wav'; env = mix(L, sim['events'], tmp, song, sim['final_t'])
     render(th, sim, L, tmp, out, best[2], earn, env); os.remove(tmp)
-    return dict(final_t=round(sim['final_t'], 2), length=round(L, 2), spawned=sim['spawned'], seed=best[2])
+    return dict(final_t=round(sim['final_t'], 2), length=round(L, 2), spawned=sim['spawned'], seed=best[2], sides=th['sides'], pal=th.get('pal'), title=th['title'])
 
 
 if __name__ == '__main__':
