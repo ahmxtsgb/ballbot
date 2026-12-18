@@ -96,5 +96,12 @@
   },
   "reason": "16:30 (sofort, 30-40-s-Version) + 20:30 neu einplanen",
   "approved": "Nutzer am 18.12. 16:11: 'die videos auf cubethat sollen nur so zwischen 30-40 sekunden sein nicht so lang' (dazu 16:01: 'lösch alle plan alle so ... alle uhrzeiten richtige versionen eingehalten werden los kümmer dich')"
+ },
+ {
+  "id": "2026-12-18-status-2",
+  "action": "status",
+  "args": {},
+  "reason": "Ball-Bot-Log vom 19-Uhr-Lauf: warum ist Another Love (Sa 22:30) verzerrt (nur lesen)",
+  "approved": "Nutzer am 18.12. 19:28: 'das video von justliftballs für den samstag um 22:30 ... ist gestretched ... beheb das und sag mir woran das lag fix das sodass das niewider passiert'"
  }
 ]
