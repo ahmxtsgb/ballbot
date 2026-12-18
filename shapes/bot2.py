@@ -15,7 +15,7 @@ import requests
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 DATA = os.environ.get('BATTLE_DATA', '/srv/battlebot'); os.makedirs(os.path.join(DATA, 'out'), exist_ok=True)
 CUBE = '--cube' in sys.argv                     # cubethat account
-FORMAT = os.environ.get('CUBE_FORMAT', 'duel') if CUBE else 'battle'
+FORMAT = os.environ.get('CUBE_FORMAT', 'duel') if CUBE else os.environ.get('BATTLE_FORMAT', 'countries')   # triangletho: country battles since 19.12.
 KEY = os.environ.get('BATTLE_ZERNIO_KEY', '')
 ACC = os.environ.get('CUBE_ACCOUNT_ID' if CUBE else 'BATTLE_ACCOUNT_ID', '')
 TIMES = os.environ.get('CUBE_TIMES' if CUBE else 'BATTLE_TIMES', '12:00 16:30 20:30' if CUBE else '13:00 17:30 21:30').split()
@@ -197,6 +197,19 @@ def caption(mu, rnd):
     return hook + '\n' + ' '.join(t for t in tags if len(t) > 2)
 
 
+def flag_emoji(code): return ''.join(chr(0x1F1E6 + ord(ch) - 97) for ch in code) if len(code) == 2 else ''
+
+
+def caption_country(mu, rnd):
+    nice = lambda s: s if s in ('USA', 'UAE') else s.title()
+    a, b = nice(mu['a']), nice(mu['b']); A = f"{flag_emoji(mu['ca'])} {a}".strip(); Bn = f"{b} {flag_emoji(mu['cb'])}".strip()
+    hook = rnd.choice([f'{A} vs {Bn} – who wins? 👀', f'{a} or {b}? comment your country 👇', f'country battle: {A} vs {Bn} 🏆',
+                       f'{A} vs {Bn} … guess the winner before the end', f'team {a} or team {b}? 👇'])
+    tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#countries', '#whowins', rnd.choice(['#satisfying', '#oddlysatisfying']),
+            rnd.choice(['#fyp', '#foryou', '#viral'])]
+    return hook + '\n' + ' '.join(t for t in tags if len(t) > 2)
+
+
 # ---------------- state
 def load():
     try: return json.load(open(os.path.join(DATA, PFX + 'state.json')))
@@ -208,6 +221,7 @@ def save(st):
 
 
 def next_matches(st, n, M):
+    if st.get('mlen') != len(M): st['order'], st['pos'], st['mlen'] = [], 0, len(M)      # list changed (countries) -> new shuffle
     out = []
     while len(out) < n:
         if st['pos'] >= len(st['order']):
@@ -217,11 +231,11 @@ def next_matches(st, n, M):
 
 
 def run(mode='nightly'):
-    import battle, merge, duel
+    import battle, merge, duel, country
     lk = open(os.path.join(DATA, PFX + 'lock'), 'w')
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: print('läuft schon'); return
-    M = json.load(open(os.path.join(HERE, 'matchups.json'))); st = load(); POOL = json.load(open(os.path.join(HERE, 'compare.json')))
+    M = country.DATA['matchups'] if (not CUBE and FORMAT == 'countries') else json.load(open(os.path.join(HERE, 'matchups.json'))); st = load(); POOL = json.load(open(os.path.join(HERE, 'compare.json')))
     now = dt.datetime.now(TZ); day = now.date()
     if mode in ('test', 'now'): slots = ['now']
     elif mode == 'catchup':                       # 1 video right away + every slot of today that is still far enough away
@@ -238,7 +252,7 @@ def run(mode='nightly'):
     for i, mi in enumerate(idx):
         seed = int(hashlib.sha1(f'{tagd}-{i}-{st["round"]}'.encode()).hexdigest()[:8], 16) % 100000
         rnd = random.Random(seed + (77 if CUBE else 0)); mu = M[mi % len(M)]
-        if rnd.random() < 0.5: mu = dict(a=mu['b'], ea=mu['eb'], b=mu['a'], eb=mu['ea'])
+        if rnd.random() < 0.5: mu = {k: mu[{'a': 'b', 'b': 'a', 'ea': 'eb', 'eb': 'ea', 'ca': 'cb', 'cb': 'ca'}[k]] for k in mu}   # random side
         song = rnd.choice(songs) if songs else None
         raw = os.path.join(od, f'{i + 1}_raw.mp4'); fin = os.path.join(od, f'{i + 1}_{NAME}.mp4')
         try:
@@ -250,7 +264,9 @@ def run(mode='nightly'):
                 cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
                 res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song, variety=True); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
             else:
-                res = battle.make(raw, seed, mu=mu, song=song); cap = caption(mu, rnd); title = f"{mu['a']} vs {mu['b']} → {res['winner']} gewinnt"
+                if FORMAT == 'countries': res = country.make(raw, seed, mu=mu, song=song); cap = caption_country(mu, rnd)
+                else: res = battle.make(raw, seed, mu=mu, song=song); cap = caption(mu, rnd)
+                title = f"{mu['a']} vs {mu['b']} → {res['winner']} gewinnt"
             for_tiktok(raw, fin); os.remove(raw)
             if slots[i] == 'now': when = (dt.datetime.now(TZ) + dt.timedelta(minutes=5)).replace(tzinfo=None, second=0, microsecond=0)
             else:

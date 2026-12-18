@@ -1,0 +1,1465 @@
+{
+ "countries": {
+  "de": {
+   "name": "GERMANY",
+   "acc": [
+    [
+     1.0,
+     0.808,
+     0.0
+    ],
+    [
+     0.867,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "fr": {
+   "name": "FRANCE",
+   "acc": [
+    [
+     0.808,
+     0.071,
+     0.153
+    ],
+    [
+     0.004,
+     0.153,
+     0.329
+    ]
+   ]
+  },
+  "gb-eng": {
+   "name": "ENGLAND",
+   "acc": [
+    [
+     0.808,
+     0.067,
+     0.141
+    ]
+   ]
+  },
+  "es": {
+   "name": "SPAIN",
+   "acc": [
+    [
+     0.945,
+     0.749,
+     0.012
+    ],
+    [
+     0.718,
+     0.459,
+     0.133
+    ],
+    [
+     0.667,
+     0.082,
+     0.106
+    ]
+   ]
+  },
+  "it": {
+   "name": "ITALY",
+   "acc": [
+    [
+     0.808,
+     0.173,
+     0.22
+    ],
+    [
+     0.004,
+     0.573,
+     0.275
+    ]
+   ]
+  },
+  "pt": {
+   "name": "PORTUGAL",
+   "acc": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.714,
+     0.737,
+     0.239
+    ],
+    [
+     0.0,
+     0.4,
+     0.0
+    ]
+   ]
+  },
+  "nl": {
+   "name": "NETHERLANDS",
+   "acc": [
+    [
+     0.682,
+     0.114,
+     0.161
+    ],
+    [
+     0.129,
+     0.275,
+     0.545
+    ]
+   ]
+  },
+  "be": {
+   "name": "BELGIUM",
+   "acc": [
+    [
+     1.0,
+     0.851,
+     0.047
+    ],
+    [
+     0.953,
+     0.094,
+     0.188
+    ]
+   ]
+  },
+  "ch": {
+   "name": "SWITZERLAND",
+   "acc": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "at": {
+   "name": "AUSTRIA",
+   "acc": [
+    [
+     0.784,
+     0.063,
+     0.18
+    ]
+   ]
+  },
+  "pl": {
+   "name": "POLAND",
+   "acc": [
+    [
+     0.863,
+     0.078,
+     0.235
+    ]
+   ]
+  },
+  "se": {
+   "name": "SWEDEN",
+   "acc": [
+    [
+     0.996,
+     0.796,
+     0.0
+    ],
+    [
+     0.0,
+     0.322,
+     0.576
+    ]
+   ]
+  },
+  "no": {
+   "name": "NORWAY",
+   "acc": [
+    [
+     0.729,
+     0.047,
+     0.184
+    ],
+    [
+     0.102,
+     0.122,
+     0.341
+    ]
+   ]
+  },
+  "dk": {
+   "name": "DENMARK",
+   "acc": [
+    [
+     0.784,
+     0.063,
+     0.18
+    ]
+   ]
+  },
+  "fi": {
+   "name": "FINLAND",
+   "acc": [
+    [
+     0.0,
+     0.184,
+     0.424
+    ]
+   ]
+  },
+  "ie": {
+   "name": "IRELAND",
+   "acc": [
+    [
+     1.0,
+     0.533,
+     0.243
+    ],
+    [
+     0.075,
+     0.604,
+     0.376
+    ]
+   ]
+  },
+  "gr": {
+   "name": "GREECE",
+   "acc": [
+    [
+     0.024,
+     0.349,
+     0.678
+    ],
+    [
+     0.051,
+     0.369,
+     0.686
+    ]
+   ]
+  },
+  "tr": {
+   "name": "TURKEY",
+   "acc": [
+    [
+     0.89,
+     0.039,
+     0.09
+    ]
+   ]
+  },
+  "hr": {
+   "name": "CROATIA",
+   "acc": [
+    [
+     1.0,
+     0.004,
+     0.004
+    ],
+    [
+     0.145,
+     0.106,
+     0.573
+    ]
+   ]
+  },
+  "cz": {
+   "name": "CZECHIA",
+   "acc": [
+    [
+     0.843,
+     0.078,
+     0.102
+    ],
+    [
+     0.102,
+     0.298,
+     0.514
+    ]
+   ]
+  },
+  "us": {
+   "name": "USA",
+   "acc": [
+    [
+     0.663,
+     0.325,
+     0.376
+    ],
+    [
+     0.082,
+     0.169,
+     0.353
+    ]
+   ]
+  },
+  "ca": {
+   "name": "CANADA",
+   "acc": [
+    [
+     0.835,
+     0.169,
+     0.118
+    ]
+   ]
+  },
+  "mx": {
+   "name": "MEXICO",
+   "acc": [
+    [
+     0.808,
+     0.071,
+     0.153
+    ],
+    [
+     0.004,
+     0.408,
+     0.278
+    ]
+   ]
+  },
+  "br": {
+   "name": "BRAZIL",
+   "acc": [
+    [
+     0.976,
+     0.902,
+     0.035
+    ],
+    [
+     0.133,
+     0.62,
+     0.271
+    ],
+    [
+     0.188,
+     0.357,
+     0.584
+    ]
+   ]
+  },
+  "ar": {
+   "name": "ARGENTINA",
+   "acc": [
+    [
+     0.455,
+     0.675,
+     0.875
+    ]
+   ]
+  },
+  "co": {
+   "name": "COLOMBIA",
+   "acc": [
+    [
+     1.0,
+     0.804,
+     0.0
+    ],
+    [
+     0.78,
+     0.063,
+     0.18
+    ],
+    [
+     0.004,
+     0.188,
+     0.529
+    ]
+   ]
+  },
+  "cl": {
+   "name": "CHILE",
+   "acc": [
+    [
+     0.835,
+     0.169,
+     0.118
+    ],
+    [
+     0.09,
+     0.275,
+     0.663
+    ]
+   ]
+  },
+  "uy": {
+   "name": "URUGUAY",
+   "acc": [
+    [
+     0.0,
+     0.22,
+     0.659
+    ]
+   ]
+  },
+  "jp": {
+   "name": "JAPAN",
+   "acc": [
+    [
+     0.737,
+     0.0,
+     0.176
+    ]
+   ]
+  },
+  "kr": {
+   "name": "SOUTH KOREA",
+   "acc": [
+    [
+     0.4,
+     0.102,
+     0.129
+    ],
+    [
+     0.373,
+     0.49,
+     0.671
+    ]
+   ]
+  },
+  "cn": {
+   "name": "CHINA",
+   "acc": [
+    [
+     0.933,
+     0.11,
+     0.145
+    ]
+   ]
+  },
+  "in": {
+   "name": "INDIA",
+   "acc": [
+    [
+     1.0,
+     0.6,
+     0.2
+    ],
+    [
+     0.071,
+     0.533,
+     0.027
+    ]
+   ]
+  },
+  "au": {
+   "name": "AUSTRALIA",
+   "acc": [
+    [
+     0.565,
+     0.039,
+     0.247
+    ],
+    [
+     0.004,
+     0.129,
+     0.412
+    ]
+   ]
+  },
+  "nz": {
+   "name": "NEW ZEALAND",
+   "acc": [
+    [
+     0.573,
+     0.067,
+     0.231
+    ],
+    [
+     0.004,
+     0.129,
+     0.412
+    ]
+   ]
+  },
+  "eg": {
+   "name": "EGYPT",
+   "acc": [
+    [
+     0.804,
+     0.055,
+     0.141
+    ]
+   ]
+  },
+  "ma": {
+   "name": "MOROCCO",
+   "acc": [
+    [
+     0.757,
+     0.153,
+     0.176
+    ]
+   ]
+  },
+  "ng": {
+   "name": "NIGERIA",
+   "acc": [
+    [
+     0.0,
+     0.529,
+     0.325
+    ]
+   ]
+  },
+  "gh": {
+   "name": "GHANA",
+   "acc": [
+    [
+     0.949,
+     0.8,
+     0.09
+    ],
+    [
+     0.808,
+     0.067,
+     0.149
+    ],
+    [
+     0.0,
+     0.42,
+     0.247
+    ]
+   ]
+  },
+  "za": {
+   "name": "SOUTH AFRICA",
+   "acc": [
+    [
+     0.839,
+     0.224,
+     0.188
+    ],
+    [
+     0.0,
+     0.471,
+     0.278
+    ],
+    [
+     0.0,
+     0.078,
+     0.404
+    ]
+   ]
+  },
+  "sn": {
+   "name": "SENEGAL",
+   "acc": [
+    [
+     0.89,
+     0.106,
+     0.137
+    ],
+    [
+     0.941,
+     0.914,
+     0.259
+    ],
+    [
+     0.0,
+     0.522,
+     0.247
+    ]
+   ]
+  },
+  "sa": {
+   "name": "SAUDI ARABIA",
+   "acc": [
+    [
+     0.086,
+     0.365,
+     0.192
+    ]
+   ]
+  },
+  "ae": {
+   "name": "UAE",
+   "acc": [
+    [
+     0.784,
+     0.063,
+     0.18
+    ],
+    [
+     0.004,
+     0.518,
+     0.243
+    ]
+   ]
+  },
+  "qa": {
+   "name": "QATAR",
+   "acc": [
+    [
+     0.553,
+     0.106,
+     0.239
+    ]
+   ]
+  },
+  "id": {
+   "name": "INDONESIA",
+   "acc": [
+    [
+     0.906,
+     0.0,
+     0.067
+    ]
+   ]
+  },
+  "th": {
+   "name": "THAILAND",
+   "acc": [
+    [
+     0.647,
+     0.098,
+     0.192
+    ],
+    [
+     0.212,
+     0.176,
+     0.298
+    ]
+   ]
+  },
+  "vn": {
+   "name": "VIETNAM",
+   "acc": [
+    [
+     1.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.855,
+     0.145,
+     0.114
+    ]
+   ]
+  },
+  "ph": {
+   "name": "PHILIPPINES",
+   "acc": [
+    [
+     0.776,
+     0.071,
+     0.169
+    ],
+    [
+     0.0,
+     0.22,
+     0.659
+    ],
+    [
+     0.91,
+     0.773,
+     0.286
+    ]
+   ]
+  },
+  "jm": {
+   "name": "JAMAICA",
+   "acc": [
+    [
+     1.0,
+     0.722,
+     0.11
+    ],
+    [
+     1.0,
+     0.729,
+     0.11
+    ],
+    [
+     0.024,
+     0.475,
+     0.282
+    ]
+   ]
+  },
+  "is": {
+   "name": "ICELAND",
+   "acc": [
+    [
+     0.843,
+     0.157,
+     0.157
+    ],
+    [
+     0.0,
+     0.22,
+     0.592
+    ]
+   ]
+  },
+  "gb-wls": {
+   "name": "WALES",
+   "acc": [
+    [
+     0.0,
+     0.671,
+     0.224
+    ],
+    [
+     0.643,
+     0.141,
+     0.204
+    ]
+   ]
+  },
+  "pe": {
+   "name": "PERU",
+   "acc": [
+    [
+     0.851,
+     0.063,
+     0.137
+    ]
+   ]
+  },
+  "ec": {
+   "name": "ECUADOR",
+   "acc": [
+    [
+     1.0,
+     0.91,
+     0.004
+    ],
+    [
+     0.859,
+     0.0,
+     0.059
+    ],
+    [
+     0.075,
+     0.071,
+     0.522
+    ]
+   ]
+  },
+  "gb-sct": {
+   "name": "SCOTLAND",
+   "acc": [
+    [
+     0.0,
+     0.396,
+     0.741
+    ]
+   ]
+  }
+ },
+ "matchups": [
+  {
+   "a": "ECUADOR",
+   "ca": "ec",
+   "b": "NIGERIA",
+   "cb": "ng"
+  },
+  {
+   "a": "GERMANY",
+   "ca": "de",
+   "b": "NETHERLANDS",
+   "cb": "nl"
+  },
+  {
+   "a": "GREECE",
+   "ca": "gr",
+   "b": "ITALY",
+   "cb": "it"
+  },
+  {
+   "a": "SPAIN",
+   "ca": "es",
+   "b": "ITALY",
+   "cb": "it"
+  },
+  {
+   "a": "POLAND",
+   "ca": "pl",
+   "b": "GERMANY",
+   "cb": "de"
+  },
+  {
+   "a": "SOUTH AFRICA",
+   "ca": "za",
+   "b": "NIGERIA",
+   "cb": "ng"
+  },
+  {
+   "a": "NETHERLANDS",
+   "ca": "nl",
+   "b": "BELGIUM",
+   "cb": "be"
+  },
+  {
+   "a": "BRAZIL",
+   "ca": "br",
+   "b": "FRANCE",
+   "cb": "fr"
+  },
+  {
+   "a": "BRAZIL",
+   "ca": "br",
+   "b": "PORTUGAL",
+   "cb": "pt"
+  },
+  {
+   "a": "CHILE",
+   "ca": "cl",
+   "b": "ARGENTINA",
+   "cb": "ar"
+  },
+  {
+   "a": "CANADA",
+   "ca": "ca",
+   "b": "SAUDI ARABIA",
+   "cb": "sa"
+  },
+  {
+   "a": "WALES",
+   "ca": "gb-wls",
+   "b": "ENGLAND",
+   "cb": "gb-eng"
+  },
+  {
+   "a": "CHINA",
+   "ca": "cn",
+   "b": "QATAR",
+   "cb": "qa"
+  },
+  {
+   "a": "CZECHIA",
+   "ca": "cz",
+   "b": "POLAND",
+   "cb": "pl"
+  },
+  {
+   "a": "AUSTRALIA",
+   "ca": "au",
+   "b": "NEW ZEALAND",
+   "cb": "nz"
+  },
+  {
+   "a": "ICELAND",
+   "ca": "is",
+   "b": "SENEGAL",
+   "cb": "sn"
+  },
+  {
+   "a": "DENMARK",
+   "ca": "dk",
+   "b": "SWEDEN",
+   "cb": "se"
+  },
+  {
+   "a": "DENMARK",
+   "ca": "dk",
+   "b": "URUGUAY",
+   "cb": "uy"
+  },
+  {
+   "a": "AUSTRALIA",
+   "ca": "au",
+   "b": "SAUDI ARABIA",
+   "cb": "sa"
+  },
+  {
+   "a": "GREECE",
+   "ca": "gr",
+   "b": "VIETNAM",
+   "cb": "vn"
+  },
+  {
+   "a": "SPAIN",
+   "ca": "es",
+   "b": "PORTUGAL",
+   "cb": "pt"
+  },
+  {
+   "a": "SWITZERLAND",
+   "ca": "ch",
+   "b": "PERU",
+   "cb": "pe"
+  },
+  {
+   "a": "THAILAND",
+   "ca": "th",
+   "b": "VIETNAM",
+   "cb": "vn"
+  },
+  {
+   "a": "GREECE",
+   "ca": "gr",
+   "b": "MEXICO",
+   "cb": "mx"
+  },
+  {
+   "a": "USA",
+   "ca": "us",
+   "b": "ENGLAND",
+   "cb": "gb-eng"
+  },
+  {
+   "a": "SWITZERLAND",
+   "ca": "ch",
+   "b": "COLOMBIA",
+   "cb": "co"
+  },
+  {
+   "a": "ECUADOR",
+   "ca": "ec",
+   "b": "COLOMBIA",
+   "cb": "co"
+  },
+  {
+   "a": "NIGERIA",
+   "ca": "ng",
+   "b": "GHANA",
+   "cb": "gh"
+  },
+  {
+   "a": "PERU",
+   "ca": "pe",
+   "b": "PORTUGAL",
+   "cb": "pt"
+  },
+  {
+   "a": "GREECE",
+   "ca": "gr",
+   "b": "NETHERLANDS",
+   "cb": "nl"
+  },
+  {
+   "a": "GHANA",
+   "ca": "gh",
+   "b": "MEXICO",
+   "cb": "mx"
+  },
+  {
+   "a": "SENEGAL",
+   "ca": "sn",
+   "b": "MOROCCO",
+   "cb": "ma"
+  },
+  {
+   "a": "INDIA",
+   "ca": "in",
+   "b": "AUSTRALIA",
+   "cb": "au"
+  },
+  {
+   "a": "COLOMBIA",
+   "ca": "co",
+   "b": "SOUTH AFRICA",
+   "cb": "za"
+  },
+  {
+   "a": "COLOMBIA",
+   "ca": "co",
+   "b": "NIGERIA",
+   "cb": "ng"
+  },
+  {
+   "a": "BELGIUM",
+   "ca": "be",
+   "b": "MEXICO",
+   "cb": "mx"
+  },
+  {
+   "a": "INDONESIA",
+   "ca": "id",
+   "b": "PHILIPPINES",
+   "cb": "ph"
+  },
+  {
+   "a": "BRAZIL",
+   "ca": "br",
+   "b": "ARGENTINA",
+   "cb": "ar"
+  },
+  {
+   "a": "GREECE",
+   "ca": "gr",
+   "b": "QATAR",
+   "cb": "qa"
+  },
+  {
+   "a": "PERU",
+   "ca": "pe",
+   "b": "CHILE",
+   "cb": "cl"
+  },
+  {
+   "a": "URUGUAY",
+   "ca": "uy",
+   "b": "SOUTH AFRICA",
+   "cb": "za"
+  },
+  {
+   "a": "ARGENTINA",
+   "ca": "ar",
+   "b": "QATAR",
+   "cb": "qa"
+  },
+  {
+   "a": "CZECHIA",
+   "ca": "cz",
+   "b": "EGYPT",
+   "cb": "eg"
+  },
+  {
+   "a": "CHILE",
+   "ca": "cl",
+   "b": "EGYPT",
+   "cb": "eg"
+  },
+  {
+   "a": "WALES",
+   "ca": "gb-wls",
+   "b": "NEW ZEALAND",
+   "cb": "nz"
+  },
+  {
+   "a": "SWEDEN",
+   "ca": "se",
+   "b": "NORWAY",
+   "cb": "no"
+  },
+  {
+   "a": "CANADA",
+   "ca": "ca",
+   "b": "EGYPT",
+   "cb": "eg"
+  },
+  {
+   "a": "GHANA",
+   "ca": "gh",
+   "b": "INDONESIA",
+   "cb": "id"
+  },
+  {
+   "a": "CHILE",
+   "ca": "cl",
+   "b": "ICELAND",
+   "cb": "is"
+  },
+  {
+   "a": "JAMAICA",
+   "ca": "jm",
+   "b": "USA",
+   "cb": "us"
+  },
+  {
+   "a": "SWITZERLAND",
+   "ca": "ch",
+   "b": "CZECHIA",
+   "cb": "cz"
+  },
+  {
+   "a": "JAMAICA",
+   "ca": "jm",
+   "b": "NIGERIA",
+   "cb": "ng"
+  },
+  {
+   "a": "ITALY",
+   "ca": "it",
+   "b": "VIETNAM",
+   "cb": "vn"
+  },
+  {
+   "a": "SCOTLAND",
+   "ca": "gb-sct",
+   "b": "THAILAND",
+   "cb": "th"
+  },
+  {
+   "a": "EGYPT",
+   "ca": "eg",
+   "b": "SAUDI ARABIA",
+   "cb": "sa"
+  },
+  {
+   "a": "PORTUGAL",
+   "ca": "pt",
+   "b": "FRANCE",
+   "cb": "fr"
+  },
+  {
+   "a": "CZECHIA",
+   "ca": "cz",
+   "b": "CROATIA",
+   "cb": "hr"
+  },
+  {
+   "a": "DENMARK",
+   "ca": "dk",
+   "b": "PORTUGAL",
+   "cb": "pt"
+  },
+  {
+   "a": "FRANCE",
+   "ca": "fr",
+   "b": "SPAIN",
+   "cb": "es"
+  },
+  {
+   "a": "IRELAND",
+   "ca": "ie",
+   "b": "SWEDEN",
+   "cb": "se"
+  },
+  {
+   "a": "COLOMBIA",
+   "ca": "co",
+   "b": "USA",
+   "cb": "us"
+  },
+  {
+   "a": "GERMANY",
+   "ca": "de",
+   "b": "FRANCE",
+   "cb": "fr"
+  },
+  {
+   "a": "GERMANY",
+   "ca": "de",
+   "b": "ENGLAND",
+   "cb": "gb-eng"
+  },
+  {
+   "a": "IRELAND",
+   "ca": "ie",
+   "b": "ENGLAND",
+   "cb": "gb-eng"
+  },
+  {
+   "a": "ENGLAND",
+   "ca": "gb-eng",
+   "b": "SOUTH KOREA",
+   "cb": "kr"
+  },
+  {
+   "a": "PHILIPPINES",
+   "ca": "ph",
+   "b": "SAUDI ARABIA",
+   "cb": "sa"
+  },
+  {
+   "a": "ENGLAND",
+   "ca": "gb-eng",
+   "b": "INDONESIA",
+   "cb": "id"
+  },
+  {
+   "a": "CANADA",
+   "ca": "ca",
+   "b": "MEXICO",
+   "cb": "mx"
+  },
+  {
+   "a": "FINLAND",
+   "ca": "fi",
+   "b": "ICELAND",
+   "cb": "is"
+  },
+  {
+   "a": "NETHERLANDS",
+   "ca": "nl",
+   "b": "TURKEY",
+   "cb": "tr"
+  },
+  {
+   "a": "INDIA",
+   "ca": "in",
+   "b": "JAPAN",
+   "cb": "jp"
+  },
+  {
+   "a": "SWITZERLAND",
+   "ca": "ch",
+   "b": "NETHERLANDS",
+   "cb": "nl"
+  },
+  {
+   "a": "DENMARK",
+   "ca": "dk",
+   "b": "IRELAND",
+   "cb": "ie"
+  },
+  {
+   "a": "JAPAN",
+   "ca": "jp",
+   "b": "USA",
+   "cb": "us"
+  },
+  {
+   "a": "WALES",
+   "ca": "gb-wls",
+   "b": "CROATIA",
+   "cb": "hr"
+  },
+  {
+   "a": "AUSTRIA",
+   "ca": "at",
+   "b": "ENGLAND",
+   "cb": "gb-eng"
+  },
+  {
+   "a": "COLOMBIA",
+   "ca": "co",
+   "b": "POLAND",
+   "cb": "pl"
+  },
+  {
+   "a": "GERMANY",
+   "ca": "de",
+   "b": "NORWAY",
+   "cb": "no"
+  },
+  {
+   "a": "ARGENTINA",
+   "ca": "ar",
+   "b": "SWITZERLAND",
+   "cb": "ch"
+  },
+  {
+   "a": "TURKEY",
+   "ca": "tr",
+   "b": "GERMANY",
+   "cb": "de"
+  },
+  {
+   "a": "ITALY",
+   "ca": "it",
+   "b": "FRANCE",
+   "cb": "fr"
+  },
+  {
+   "a": "EGYPT",
+   "ca": "eg",
+   "b": "JAMAICA",
+   "cb": "jm"
+  },
+  {
+   "a": "SOUTH KOREA",
+   "ca": "kr",
+   "b": "MEXICO",
+   "cb": "mx"
+  },
+  {
+   "a": "MEXICO",
+   "ca": "mx",
+   "b": "COLOMBIA",
+   "cb": "co"
+  },
+  {
+   "a": "ICELAND",
+   "ca": "is",
+   "b": "NORWAY",
+   "cb": "no"
+  },
+  {
+   "a": "SWITZERLAND",
+   "ca": "ch",
+   "b": "AUSTRIA",
+   "cb": "at"
+  },
+  {
+   "a": "FRANCE",
+   "ca": "fr",
+   "b": "ENGLAND",
+   "cb": "gb-eng"
+  },
+  {
+   "a": "ARGENTINA",
+   "ca": "ar",
+   "b": "GERMANY",
+   "cb": "de"
+  },
+  {
+   "a": "FINLAND",
+   "ca": "fi",
+   "b": "JAPAN",
+   "cb": "jp"
+  },
+  {
+   "a": "ECUADOR",
+   "ca": "ec",
+   "b": "GHANA",
+   "cb": "gh"
+  },
+  {
+   "a": "FRANCE",
+   "ca": "fr",
+   "b": "VIETNAM",
+   "cb": "vn"
+  },
+  {
+   "a": "FINLAND",
+   "ca": "fi",
+   "b": "CROATIA",
+   "cb": "hr"
+  },
+  {
+   "a": "ITALY",
+   "ca": "it",
+   "b": "THAILAND",
+   "cb": "th"
+  },
+  {
+   "a": "CROATIA",
+   "ca": "hr",
+   "b": "ITALY",
+   "cb": "it"
+  },
+  {
+   "a": "CANADA",
+   "ca": "ca",
+   "b": "TURKEY",
+   "cb": "tr"
+  },
+  {
+   "a": "FINLAND",
+   "ca": "fi",
+   "b": "SWEDEN",
+   "cb": "se"
+  },
+  {
+   "a": "UAE",
+   "ca": "ae",
+   "b": "TURKEY",
+   "cb": "tr"
+  },
+  {
+   "a": "SCOTLAND",
+   "ca": "gb-sct",
+   "b": "ENGLAND",
+   "cb": "gb-eng"
+  },
+  {
+   "a": "FRANCE",
+   "ca": "fr",
+   "b": "GREECE",
+   "cb": "gr"
+  },
+  {
+   "a": "SPAIN",
+   "ca": "es",
+   "b": "USA",
+   "cb": "us"
+  },
+  {
+   "a": "EGYPT",
+   "ca": "eg",
+   "b": "VIETNAM",
+   "cb": "vn"
+  },
+  {
+   "a": "BRAZIL",
+   "ca": "br",
+   "b": "GERMANY",
+   "cb": "de"
+  },
+  {
+   "a": "IRELAND",
+   "ca": "ie",
+   "b": "NETHERLANDS",
+   "cb": "nl"
+  },
+  {
+   "a": "EGYPT",
+   "ca": "eg",
+   "b": "PHILIPPINES",
+   "cb": "ph"
+  },
+  {
+   "a": "GERMANY",
+   "ca": "de",
+   "b": "AUSTRIA",
+   "cb": "at"
+  },
+  {
+   "a": "SPAIN",
+   "ca": "es",
+   "b": "THAILAND",
+   "cb": "th"
+  },
+  {
+   "a": "ARGENTINA",
+   "ca": "ar",
+   "b": "ICELAND",
+   "cb": "is"
+  },
+  {
+   "a": "BELGIUM",
+   "ca": "be",
+   "b": "JAPAN",
+   "cb": "jp"
+  },
+  {
+   "a": "AUSTRALIA",
+   "ca": "au",
+   "b": "SPAIN",
+   "cb": "es"
+  },
+  {
+   "a": "EGYPT",
+   "ca": "eg",
+   "b": "MOROCCO",
+   "cb": "ma"
+  },
+  {
+   "a": "UAE",
+   "ca": "ae",
+   "b": "CHILE",
+   "cb": "cl"
+  },
+  {
+   "a": "WALES",
+   "ca": "gb-wls",
+   "b": "SENEGAL",
+   "cb": "sn"
+  },
+  {
+   "a": "BELGIUM",
+   "ca": "be",
+   "b": "GERMANY",
+   "cb": "de"
+  },
+  {
+   "a": "USA",
+   "ca": "us",
+   "b": "MEXICO",
+   "cb": "mx"
+  },
+  {
+   "a": "SOUTH KOREA",
+   "ca": "kr",
+   "b": "AUSTRALIA",
+   "cb": "au"
+  },
+  {
+   "a": "PORTUGAL",
+   "ca": "pt",
+   "b": "URUGUAY",
+   "cb": "uy"
+  },
+  {
+   "a": "USA",
+   "ca": "us",
+   "b": "CANADA",
+   "cb": "ca"
+  },
+  {
+   "a": "GHANA",
+   "ca": "gh",
+   "b": "CROATIA",
+   "cb": "hr"
+  },
+  {
+   "a": "ARGENTINA",
+   "ca": "ar",
+   "b": "URUGUAY",
+   "cb": "uy"
+  }
+ ]
+}
