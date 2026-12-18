@@ -80,14 +80,5 @@
   "args": {},
   "reason": "Duell-Videos in Song-Länge auf den Server holen",
   "approved": "Nutzer am 18.12. 16:01: 'bei cubethat acc soll aber die videos schon so lang sein wie der song ... lösch alle plan alle so aber nur wenn du nichts nebenbei störst es soll alles nach plan danach laufen alle uhrzeiten richtige versionen eingehalten werden los kümmer dich'"
- },
- {
-  "id": "2026-12-18-cube-catchup-2",
-  "action": "catchup",
-  "args": {
-   "bot": "cubethat"
-  },
-  "reason": "16:30 (sofort, neue Version) + 20:30 neu einplanen",
-  "approved": "Nutzer am 18.12. 16:01: 'bei cubethat acc soll aber die videos schon so lang sein wie der song ... lösch alle plan alle so aber nur wenn du nichts nebenbei störst es soll alles nach plan danach laufen alle uhrzeiten richtige versionen eingehalten werden los kümmer dich'"
  }
 ]
