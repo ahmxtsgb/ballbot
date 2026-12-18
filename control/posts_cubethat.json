@@ -1,5 +1,5 @@
 {
- "at": "2026-12-18T14:45",
+ "at": "2026-12-18T15:15",
  "errors": [],
  "posts": [
   {
@@ -150,7 +150,7 @@
    "origin": "zernio"
   },
   {
-   "_id": "6b24b16dc4c683ad513010d8",
+   "_id": "6b253a3de35188e2a8ac98f7",
    "userId": {
     "_id": "6b24296e60e08f0ac491fc51",
     "name": "tt",
@@ -159,7 +159,80 @@
    },
    "workspaceId": "6b24296e60e08f0ac491fc53",
    "title": "",
-   "content": "from an apple to $4 billion 🍎➡️💰\n#money #satisfying #oddlysatisfying #fyp #billionaire #merge",
+   "content": "×3 vs +100 … guess the winner 🏆\n#whowins #satisfying #simulation #foryou #exponential",
+   "scheduledFor": "2026-12-18T13:55:00.000Z",
+   "timezone": "Europe/Berlin",
+   "status": "published",
+   "tags": [],
+   "hashtags": [],
+   "mentions": [],
+   "visibility": "public",
+   "crosspostingEnabled": true,
+   "metadata": {
+    "usageCounted": true
+   },
+   "publishingClaimedAt": "2026-12-18T13:55:21.442Z",
+   "recycling": {
+    "enabled": false,
+    "gapFreq": "month",
+    "recycleCount": 0,
+    "contentVariations": [],
+    "contentVariationIndex": 0
+   },
+   "lastEnqueuedAt": "2026-12-18T13:55:36.067Z",
+   "createdAt": "2026-12-18T13:50:55.053Z",
+   "updatedAt": "2026-12-18T14:00:35.388Z",
+   "platforms": [
+    {
+     "_id": "6b253a3fe35188e2a8ac98f9",
+     "platform": "tiktok",
+     "accountId": {
+      "_id": "6b242da16dfbf755fea7536b",
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "isActive": true,
+      "profileId": "6b24296e60e08f0ac491fc56"
+     },
+     "profileId": "6b24296e60e08f0ac491fc56",
+     "customMedia": [],
+     "scheduledFor": "2026-12-18T13:55:00.000Z",
+     "platformSpecificData": {
+      "tiktokSettings": {
+       "allow_duet": true,
+       "allow_stitch": true,
+       "allow_comment": true,
+       "privacy_level": "PUBLIC_TO_EVERYONE",
+       "express_consent_given": true,
+       "content_preview_confirmed": true
+      },
+      "tiktokUploadTimeoutAt": "2026-12-18T13:55:49.207Z",
+      "tiktokBusinessPublishId": "v_pub_url~v2.7720638886463981607",
+      "tiktokBusinessReconciledAt": "2026-12-18T14:00:26.465Z",
+      "tiktokBusinessReconciledReason": "already-resolved"
+     },
+     "status": "published",
+     "publishedAt": "2026-12-18T13:56:11.008Z",
+     "platformPostId": "7720642466998717729",
+     "platformPostUrl": "https://www.tiktok.com/@cubethat0/video/7720642466998717729",
+     "publishAttempts": 1,
+     "contentHash": "2f97439edd34347389bb2837b09c50fc"
+    }
+   ],
+   "origin": "zernio"
+  },
+  {
+   "_id": "6b253bbf5969fb1af156c758",
+   "userId": {
+    "_id": "6b24296e60e08f0ac491fc51",
+    "name": "tt",
+    "email": "weiowtt@gmail.com",
+    "image": "https://lh3.googleusercontent.com/a/ACg8ocKY-eOJXx6SK5ZR0QYZxuQcdafGTPRNh40GCKXLKtkx7wP6og=s96-c"
+   },
+   "workspaceId": "6b24296e60e08f0ac491fc53",
+   "title": "",
+   "content": "×3 vs +250 … guess the winner 🏆\n#whowins #satisfying #oddlysatisfying #viral #exponential",
    "scheduledFor": "2026-12-18T15:30:00.000Z",
    "timezone": "Europe/Berlin",
    "status": "scheduled",
@@ -178,11 +251,11 @@
     "contentVariations": [],
     "contentVariationIndex": 0
    },
-   "createdAt": "2026-12-18T04:07:10.618Z",
-   "updatedAt": "2026-12-18T04:07:10.622Z",
+   "createdAt": "2026-12-18T13:57:21.141Z",
+   "updatedAt": "2026-12-18T13:57:21.146Z",
    "platforms": [
     {
-     "_id": "6b24b16ec4c683ad513010dc",
+     "_id": "6b253bc15969fb1af156c76d",
      "platform": "tiktok",
      "accountId": {
       "_id": "6b242da16dfbf755fea7536b",
@@ -208,13 +281,13 @@
      },
      "status": "pending",
      "publishAttempts": 0,
-     "contentHash": "9185d25901e48f318594cda4ac4f6196"
+     "contentHash": "fa4a8a996cf192a828b45a1b11a2bfb6"
     }
    ],
    "origin": "zernio"
   },
   {
-   "_id": "6b24b22b43205036813d3e8c",
+   "_id": "6b253d2aca4fb8c041e5593e",
    "userId": {
     "_id": "6b24296e60e08f0ac491fc51",
     "name": "tt",
@@ -223,7 +296,7 @@
    },
    "workspaceId": "6b24296e60e08f0ac491fc53",
    "title": "",
-   "content": "from an apple to $4 billion 🍎➡️💰\n#money #satisfying #asmr #viral #billionaire #merge",
+   "content": "would you bet on the ball or the swarm? 👇\n#whowins #satisfying #oddlysatisfying #viral #math",
    "scheduledFor": "2026-12-18T19:30:00.000Z",
    "timezone": "Europe/Berlin",
    "status": "scheduled",
@@ -242,11 +315,11 @@
     "contentVariations": [],
     "contentVariationIndex": 0
    },
-   "createdAt": "2026-12-18T04:10:20.520Z",
-   "updatedAt": "2026-12-18T04:10:20.524Z",
+   "createdAt": "2026-12-18T14:03:25.385Z",
+   "updatedAt": "2026-12-18T14:03:25.388Z",
    "platforms": [
     {
-     "_id": "6b24b22c43205036813d3e94",
+     "_id": "6b253d2dca4fb8c041e55944",
      "platform": "tiktok",
      "accountId": {
       "_id": "6b242da16dfbf755fea7536b",
@@ -272,7 +345,7 @@
      },
      "status": "pending",
      "publishAttempts": 0,
-     "contentHash": "7ab7def9efae0a815e100006e7a0ad6f"
+     "contentHash": "9a11c6c75112bb7b9c71483a45f46ec9"
     }
    ],
    "origin": "zernio"

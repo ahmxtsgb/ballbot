@@ -54,5 +54,23 @@
   "at": "2026-12-18T14:45",
   "ok": true,
   "result": "cubethat: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)"
+ },
+ {
+  "id": "2026-12-18-cube-posts-2",
+  "action": "posts",
+  "args": {
+   "bot": "cubethat"
+  },
+  "at": "2026-12-18T15:15",
+  "ok": true,
+  "result": "cubethat: 5 Posts bei Zernio (published 3, scheduled 2) → control/posts_cubethat.json"
+ },
+ {
+  "id": "2026-12-18-status-1",
+  "action": "status",
+  "args": {},
+  "at": "2026-12-18T15:15",
+  "ok": true,
+  "result": "Server-Status in control/status.json"
  }
 ]
