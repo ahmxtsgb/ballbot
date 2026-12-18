@@ -24,5 +24,35 @@
   "at": "2026-12-18T14:30",
   "ok": true,
   "result": "Code aktualisiert:  create mode 100644 shapes/duel.py"
+ },
+ {
+  "id": "2026-12-18-cube-posts-1",
+  "action": "posts",
+  "args": {
+   "bot": "cubethat"
+  },
+  "at": "2026-12-18T14:45",
+  "ok": true,
+  "result": "cubethat: 4 Posts bei Zernio (published 2, scheduled 2) → control/posts_cubethat.json"
+ },
+ {
+  "id": "2026-12-18-cube-clear-1",
+  "action": "clear_scheduled",
+  "args": {
+   "bot": "cubethat"
+  },
+  "at": "2026-12-18T14:45",
+  "ok": true,
+  "result": "cubethat: 2 geplante Posts gelöscht"
+ },
+ {
+  "id": "2026-12-18-cube-catchup-1",
+  "action": "catchup",
+  "args": {
+   "bot": "cubethat"
+  },
+  "at": "2026-12-18T14:45",
+  "ok": true,
+  "result": "cubethat: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)"
  }
 ]

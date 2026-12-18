@@ -1,0 +1,281 @@
+{
+ "at": "2026-12-18T14:45",
+ "errors": [],
+ "posts": [
+  {
+   "_id": "6b24441a3ed07cab414c116c",
+   "userId": {
+    "_id": "6b24296e60e08f0ac491fc51",
+    "name": "tt",
+    "email": "weiowtt@gmail.com",
+    "image": "https://lh3.googleusercontent.com/a/ACg8ocKY-eOJXx6SK5ZR0QYZxuQcdafGTPRNh40GCKXLKtkx7wP6og=s96-c"
+   },
+   "workspaceId": "6b24296e60e08f0ac491fc53",
+   "title": "",
+   "content": "from an apple to $4 billion 🍎➡️💰\n#money #satisfying #asmr #viral #billionaire #merge",
+   "scheduledFor": "2026-12-17T20:25:00.000Z",
+   "timezone": "Europe/Berlin",
+   "status": "published",
+   "tags": [],
+   "hashtags": [],
+   "mentions": [],
+   "visibility": "public",
+   "crosspostingEnabled": true,
+   "metadata": {
+    "usageCounted": true
+   },
+   "publishingClaimedAt": "2026-12-17T20:25:21.289Z",
+   "recycling": {
+    "enabled": false,
+    "gapFreq": "month",
+    "recycleCount": 0,
+    "contentVariations": [],
+    "contentVariationIndex": 0
+   },
+   "lastEnqueuedAt": "2026-12-17T20:25:35.664Z",
+   "createdAt": "2026-12-17T20:20:43.256Z",
+   "updatedAt": "2026-12-17T20:30:43.207Z",
+   "platforms": [
+    {
+     "_id": "6b24441b3ed07cab414c1172",
+     "platform": "tiktok",
+     "accountId": {
+      "_id": "6b242da16dfbf755fea7536b",
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "isActive": true,
+      "profileId": "6b24296e60e08f0ac491fc56"
+     },
+     "profileId": "6b24296e60e08f0ac491fc56",
+     "customMedia": [],
+     "scheduledFor": "2026-12-17T20:25:00.000Z",
+     "platformSpecificData": {
+      "tiktokSettings": {
+       "allow_duet": true,
+       "allow_stitch": true,
+       "allow_comment": true,
+       "privacy_level": "PUBLIC_TO_EVERYONE",
+       "express_consent_given": true,
+       "content_preview_confirmed": true
+      },
+      "tiktokUploadTimeoutAt": "2026-12-17T20:25:38.587Z",
+      "tiktokBusinessPublishId": "v_pub_url~v2.7720371652852336673",
+      "tiktokBusinessReconciledAt": "2026-12-17T20:30:26.305Z",
+      "tiktokBusinessReconciledReason": "already-resolved"
+     },
+     "status": "published",
+     "publishedAt": "2026-12-17T20:26:05.209Z",
+     "platformPostId": "7720371890937777441",
+     "platformPostUrl": "https://www.tiktok.com/@cubethat0/video/7720371890937777441",
+     "removedFromPlatformAt": "2026-12-17T20:26:37.123Z",
+     "publishAttempts": 1,
+     "contentHash": "ac371eadf419655b032e16f7d0d82548"
+    }
+   ],
+   "origin": "zernio"
+  },
+  {
+   "_id": "6b244713f69ac689fc91b8ba",
+   "userId": {
+    "_id": "6b24296e60e08f0ac491fc51",
+    "name": "tt",
+    "email": "weiowtt@gmail.com",
+    "image": "https://lh3.googleusercontent.com/a/ACg8ocKY-eOJXx6SK5ZR0QYZxuQcdafGTPRNh40GCKXLKtkx7wP6og=s96-c"
+   },
+   "workspaceId": "6b24296e60e08f0ac491fc53",
+   "title": "",
+   "content": "from an apple to $4 billion 🍎➡️💰\n#money #satisfying #asmr #viral #billionaire #merge",
+   "scheduledFor": "2026-12-17T20:38:00.000Z",
+   "timezone": "Europe/Berlin",
+   "status": "published",
+   "tags": [],
+   "hashtags": [],
+   "mentions": [],
+   "visibility": "public",
+   "crosspostingEnabled": true,
+   "metadata": {
+    "usageCounted": true
+   },
+   "publishingClaimedAt": "2026-12-17T20:38:21.412Z",
+   "recycling": {
+    "enabled": false,
+    "gapFreq": "month",
+    "recycleCount": 0,
+    "contentVariations": [],
+    "contentVariationIndex": 0
+   },
+   "lastEnqueuedAt": "2026-12-17T20:38:35.565Z",
+   "createdAt": "2026-12-17T20:33:25.499Z",
+   "updatedAt": "2026-12-17T20:40:47.275Z",
+   "platforms": [
+    {
+     "_id": "6b244715f69ac689fc91b8cb",
+     "platform": "tiktok",
+     "accountId": {
+      "_id": "6b242da16dfbf755fea7536b",
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "isActive": true,
+      "profileId": "6b24296e60e08f0ac491fc56"
+     },
+     "profileId": "6b24296e60e08f0ac491fc56",
+     "customMedia": [],
+     "scheduledFor": "2026-12-17T20:38:00.000Z",
+     "platformSpecificData": {
+      "tiktokSettings": {
+       "allow_duet": true,
+       "allow_stitch": true,
+       "allow_comment": true,
+       "privacy_level": "PUBLIC_TO_EVERYONE",
+       "express_consent_given": true,
+       "content_preview_confirmed": true
+      },
+      "tiktokUploadTimeoutAt": "2026-12-17T20:38:38.358Z",
+      "tiktokBusinessPublishId": "v_pub_url~v2.7720374876200355879",
+      "tiktokBusinessReconciledAt": "2026-12-17T20:40:26.324Z",
+      "tiktokBusinessReconciledReason": "already-resolved"
+     },
+     "status": "published",
+     "publishedAt": "2026-12-17T20:38:58.413Z",
+     "platformPostId": "7720375206178475303",
+     "platformPostUrl": "https://www.tiktok.com/@cubethat0/video/7720375206178475303",
+     "publishAttempts": 1,
+     "contentHash": "b4cca723fdc433a96fddc72d3a38b6e4"
+    }
+   ],
+   "origin": "zernio"
+  },
+  {
+   "_id": "6b24b16dc4c683ad513010d8",
+   "userId": {
+    "_id": "6b24296e60e08f0ac491fc51",
+    "name": "tt",
+    "email": "weiowtt@gmail.com",
+    "image": "https://lh3.googleusercontent.com/a/ACg8ocKY-eOJXx6SK5ZR0QYZxuQcdafGTPRNh40GCKXLKtkx7wP6og=s96-c"
+   },
+   "workspaceId": "6b24296e60e08f0ac491fc53",
+   "title": "",
+   "content": "from an apple to $4 billion 🍎➡️💰\n#money #satisfying #oddlysatisfying #fyp #billionaire #merge",
+   "scheduledFor": "2026-12-18T15:30:00.000Z",
+   "timezone": "Europe/Berlin",
+   "status": "scheduled",
+   "tags": [],
+   "hashtags": [],
+   "mentions": [],
+   "visibility": "public",
+   "crosspostingEnabled": true,
+   "metadata": {
+    "usageCounted": true
+   },
+   "recycling": {
+    "enabled": false,
+    "gapFreq": "month",
+    "recycleCount": 0,
+    "contentVariations": [],
+    "contentVariationIndex": 0
+   },
+   "createdAt": "2026-12-18T04:07:10.618Z",
+   "updatedAt": "2026-12-18T04:07:10.622Z",
+   "platforms": [
+    {
+     "_id": "6b24b16ec4c683ad513010dc",
+     "platform": "tiktok",
+     "accountId": {
+      "_id": "6b242da16dfbf755fea7536b",
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "isActive": true,
+      "profileId": "6b24296e60e08f0ac491fc56"
+     },
+     "profileId": "6b24296e60e08f0ac491fc56",
+     "customMedia": [],
+     "scheduledFor": "2026-12-18T15:30:00.000Z",
+     "platformSpecificData": {
+      "tiktokSettings": {
+       "allow_duet": true,
+       "allow_stitch": true,
+       "allow_comment": true,
+       "privacy_level": "PUBLIC_TO_EVERYONE",
+       "express_consent_given": true,
+       "content_preview_confirmed": true
+      }
+     },
+     "status": "pending",
+     "publishAttempts": 0,
+     "contentHash": "9185d25901e48f318594cda4ac4f6196"
+    }
+   ],
+   "origin": "zernio"
+  },
+  {
+   "_id": "6b24b22b43205036813d3e8c",
+   "userId": {
+    "_id": "6b24296e60e08f0ac491fc51",
+    "name": "tt",
+    "email": "weiowtt@gmail.com",
+    "image": "https://lh3.googleusercontent.com/a/ACg8ocKY-eOJXx6SK5ZR0QYZxuQcdafGTPRNh40GCKXLKtkx7wP6og=s96-c"
+   },
+   "workspaceId": "6b24296e60e08f0ac491fc53",
+   "title": "",
+   "content": "from an apple to $4 billion 🍎➡️💰\n#money #satisfying #asmr #viral #billionaire #merge",
+   "scheduledFor": "2026-12-18T19:30:00.000Z",
+   "timezone": "Europe/Berlin",
+   "status": "scheduled",
+   "tags": [],
+   "hashtags": [],
+   "mentions": [],
+   "visibility": "public",
+   "crosspostingEnabled": true,
+   "metadata": {
+    "usageCounted": true
+   },
+   "recycling": {
+    "enabled": false,
+    "gapFreq": "month",
+    "recycleCount": 0,
+    "contentVariations": [],
+    "contentVariationIndex": 0
+   },
+   "createdAt": "2026-12-18T04:10:20.520Z",
+   "updatedAt": "2026-12-18T04:10:20.524Z",
+   "platforms": [
+    {
+     "_id": "6b24b22c43205036813d3e94",
+     "platform": "tiktok",
+     "accountId": {
+      "_id": "6b242da16dfbf755fea7536b",
+      "platform": "tiktok",
+      "username": "cubethat0",
+      "displayName": "cubethat",
+      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "isActive": true,
+      "profileId": "6b24296e60e08f0ac491fc56"
+     },
+     "profileId": "6b24296e60e08f0ac491fc56",
+     "customMedia": [],
+     "scheduledFor": "2026-12-18T19:30:00.000Z",
+     "platformSpecificData": {
+      "tiktokSettings": {
+       "allow_duet": true,
+       "allow_stitch": true,
+       "allow_comment": true,
+       "privacy_level": "PUBLIC_TO_EVERYONE",
+       "express_consent_given": true,
+       "content_preview_confirmed": true
+      }
+     },
+     "status": "pending",
+     "publishAttempts": 0,
+     "contentHash": "7ab7def9efae0a815e100006e7a0ad6f"
+    }
+   ],
+   "origin": "zernio"
+  }
+ ]
+}
