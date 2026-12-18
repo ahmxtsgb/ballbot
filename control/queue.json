@@ -103,5 +103,12 @@
   "args": {},
   "reason": "Ball-Bot-Log vom 19-Uhr-Lauf: warum ist Another Love (Sa 22:30) verzerrt (nur lesen)",
   "approved": "Nutzer am 18.12. 19:28: 'das video von justliftballs für den samstag um 22:30 ... ist gestretched ... beheb das und sag mir woran das lag fix das sodass das niewider passiert'"
+ },
+ {
+  "id": "2026-12-18-pull-5",
+  "action": "git_pull",
+  "args": {},
+  "reason": "Fix: Telegram-Vorschau mit Bildmaßen (verzerrte Anzeige) auf den Server holen",
+  "approved": "Nutzer am 18.12. 19:28: '... beheb das und sag mir woran das lag fix das sodass das niewider passiert verstanden'"
  }
 ]
