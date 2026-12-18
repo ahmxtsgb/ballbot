@@ -64,5 +64,14 @@
   "args": {},
   "reason": "Bot-Log: wie lief das Nachholen, warum fehlte heute 12:00 (nur lesen)",
   "approved": "Nutzer am 18.12. 14:27: 'ja schau selbst nach gib mir dann bescheid ob alles passt' (zu: cubethat auf Duell umstellen, 14:18)"
+ },
+ {
+  "id": "2026-12-18-cube-clear-2",
+  "action": "clear_scheduled",
+  "args": {
+   "bot": "cubethat"
+  },
+  "reason": "geplante cubethat-Videos (16:30, 20:30, alte 1-Minuten-Version) löschen, bevor 16:30 rausgeht",
+  "approved": "Nutzer am 18.12. 16:01: 'bei cubethat acc soll aber die videos schon so lang sein wie der song ... lösch alle plan alle so aber nur wenn du nichts nebenbei störst es soll alles nach plan danach laufen'"
  }
 ]
