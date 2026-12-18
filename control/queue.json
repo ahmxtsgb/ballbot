@@ -110,5 +110,21 @@
   "args": {},
   "reason": "Fix: Telegram-Vorschau mit Bildmaßen (verzerrte Anzeige) auf den Server holen",
   "approved": "Nutzer am 18.12. 19:28: '... beheb das und sag mir woran das lag fix das sodass das niewider passiert verstanden'"
+ },
+ {
+  "id": "2026-12-19-tri-clear-1",
+  "action": "clear_scheduled",
+  "args": {
+   "bot": "triangletho"
+  },
+  "reason": "noch geplante Geld-Battles auf triangletho löschen",
+  "approved": "Nutzer am 19.12. 00:16: 'ja ab jetzt so' (auf: triangletho auf Länder-Battles umstellen, geplante Geld-Videos löschen, neu einplanen)"
+ },
+ {
+  "id": "2026-12-19-pull-1",
+  "action": "git_pull",
+  "args": {},
+  "reason": "Länder-Battles auf den Server holen",
+  "approved": "Nutzer am 19.12. 00:16: 'ja ab jetzt so' (auf: triangletho auf Länder-Battles umstellen, geplante Geld-Videos löschen, neu einplanen)"
  }
 ]
