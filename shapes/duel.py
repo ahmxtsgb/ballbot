@@ -113,12 +113,15 @@ def plan(seed, target=58.6):
     """rules + hit points so the race is close, the lead changes late and the video lasts just over a minute"""
     r = random.Random(seed * 7919 + 3); best = None; exp_wins = r.random() < 0.72   # ~1 in 4 videos the swarm wins
     m0 = r.choice([3, 3, 4, 4, 5])                                                  # x3 / x4 / x5 fixed per video for variety
+    dt_nom = 0.56 + 0.14 * min(1.0, max(0.0, (target - 60) / 150))                 # long songs: calmer bounces
+    H = max(20.0, (target - 3.0) / dt_nom)                                          # hits of the single ball in total
+    extra = max(0, min(2, int((target - 60) / 50)))                                 # long songs: more levels, only for x3
     for attempt in range(80):
         if best is not None and attempt >= 40: break
-        m = m0 if attempt < 40 else r.choice([3, 4, 5]); L = {3: r.choice([8, 8, 9]), 4: r.choice([7, 8]), 5: r.choice([6, 7])}[m]
-        a = r.choice([50, 100, 100, 150, 200, 250])
-        h0, p = r.uniform(3, 5.5), r.uniform(0.7, 1.35)
-        h1 = h0 + (r.uniform(90, 110) / L - h0) * (p + 1)              # ~100 hits in total for the single ball
+        m = m0 if attempt < 40 else r.choice([3, 4, 5]); L = {3: r.choice([8, 8, 9]) + extra, 4: r.choice([7, 8]), 5: r.choice([6, 7])}[m]
+        a = min(r.choice([50, 100, 100, 150, 200, 250]), max(50, int(1500 / (L - 1)) // 50 * 50))   # swarm <= ~1500 balls
+        p = r.uniform(0.7, 1.35); h0 = min(8.0, max(1.5, H / L * 0.35 * r.uniform(0.8, 1.2)))
+        h1 = h0 + (H * r.uniform(0.9, 1.1) / L - h0) * (p + 1)
         HP = []
         for k in range(L):                                    # hits the single ball needs per level: ~4 ... ~18
             v = nice((h0 + (h1 - h0) * (k / (L - 1)) ** p) * m ** k)
@@ -134,12 +137,12 @@ def plan(seed, target=58.6):
         else:
             Tr = bisect(lambda T: mk(0.5, T).rfinish - target, 0.02, 30.0); dtL = bisect(gap_l, 0.1, 3.0)
         rc = mk(dtL, Tr)
-        if (rc.lfinish < rc.rfinish) != exp_wins or not (0.38 <= dtL <= 0.9 and 0.1 <= Tr <= 2.5): continue
+        if (rc.lfinish < rc.rfinish) != exp_wins or not (0.38 <= dtL <= 0.9 and 0.03 <= Tr <= 2.5): continue
         win_t = min(rc.lfinish, rc.rfinish); lo = rc.remaining(1 if exp_wins else 0, win_t)
         if not 0.04 <= lo <= 0.6: continue
         ts = np.arange(1.0, win_t, 0.25); lead = [rc.remaining(0, t) < rc.remaining(1, t) for t in ts]
         ch = [ts[i] for i in range(1, len(lead)) if lead[i] != lead[i - 1]]
-        sc = -4 * abs(dtL - 0.58) - 3 * abs(lo - 0.2)
+        sc = -4 * abs(dtL - dt_nom) - 3 * abs(lo - 0.2)
         if exp_wins:
             if not ch or 1 - sum(lead) / len(lead) < 0.2: continue
             sc += 3 - 6 * abs(ch[-1] / win_t - 0.8)               # overtaking late = more suspense
@@ -222,9 +225,11 @@ def mix(P, dur, out, song=None):
                  ('fm/shimmer-long-sparkle.flac', 0.5)): put(f, win_t, g)
     ref = np.percentile(np.abs(y[:int(win_t * SR)]), 99.7) + 1e-9
     y = np.tanh(y / ref * 0.35).astype(np.float32)
-    if song:
-        from battle import song_bed
-        b = song_bed(song, n); b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.013; y = y + np.clip(b, -0.3, 0.3)
+    if song:                                                      # the whole song from the start - the video is exactly as long
+        b = load_wav(song)[:n].copy()
+        if len(b) < n: b = np.vstack([b, np.zeros((n - len(b), 2), np.float32)])
+        fo = int(0.25 * SR); b[-fo:] *= np.linspace(1, 0, fo)[:, None]
+        b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.013; y = y + np.clip(b, -0.3, 0.3)
     y = y * (0.9 / (np.abs(y).max() + 1e-9))                     # same loudness every video (~-18 dB)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', out], input=y.astype(np.float32).tobytes(), check=True)
 
@@ -394,8 +399,20 @@ def render(P, dur, audio, out, seed, stills=None):
     if ff: ff.stdin.close(); ff.wait()
 
 
+def song_len(song):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', song], capture_output=True, text=True)
+    return float(r.stdout.strip())
+
+
 def make(out, seed=0, song=None, stills=None):
-    P = plan(seed); rc = P['race']; win_t = min(rc.lfinish, rc.rfinish); dur = win_t + 3.3
+    """with a song the video is exactly as long as the song (the winner arrives 3.3 s before it ends), otherwise ~62 s"""
+    dur = None
+    if song:
+        try: dur = song_len(song)
+        except Exception: dur = None
+    if not dur or dur < 15: dur = None
+    P = plan(seed, dur - 3.3 if dur else 58.6); rc = P['race']; win_t = min(rc.lfinish, rc.rfinish)
+    if dur is None: dur = win_t + 3.3
     if stills: render(P, dur, None, out, seed, stills=[min(s, dur - 0.05) for s in stills])
     else:
         tmp = out[:-4] + '_a.wav'; mix(P, dur, tmp, song); render(P, dur, tmp, out, seed); os.remove(tmp)
