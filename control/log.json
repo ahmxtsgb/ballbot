@@ -1,0 +1,12 @@
+[
+ {
+  "id": "2026-12-18-fill-1",
+  "action": "fill_bruv",
+  "args": {
+   "date": "2026-12-18"
+  },
+  "at": "2026-12-18T01:15",
+  "ok": true,
+  "result": "justliftbruv für 18.12.: fehlende Videos werden gerendert und eingeplant (~15–20 Min., Übersicht kommt in Telegram)"
+ }
+]
