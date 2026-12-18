@@ -48,5 +48,21 @@
   },
   "reason": "1 Duell-Video sofort (Nachholen) + 16:30 und 20:30 heute neu einplanen",
   "approved": "Nutzer am 18.12. 14:18: 'genau diese videos soll er in verschiedensten varianten auf cubethat posten lösch auch alles was bei cubethat geplant ist plan dort alles ein dort ist auch bis jetzt nichts hochgekommen hol das nach'"
+ },
+ {
+  "id": "2026-12-18-cube-posts-2",
+  "action": "posts",
+  "args": {
+   "bot": "cubethat"
+  },
+  "reason": "prüfen, ob das nachgeholte Duell-Video live ist (nur lesen)",
+  "approved": "Nutzer am 18.12. 14:27: 'ja schau selbst nach gib mir dann bescheid ob alles passt' (zu: cubethat auf Duell umstellen, 14:18)"
+ },
+ {
+  "id": "2026-12-18-status-1",
+  "action": "status",
+  "args": {},
+  "reason": "Bot-Log: wie lief das Nachholen, warum fehlte heute 12:00 (nur lesen)",
+  "approved": "Nutzer am 18.12. 14:27: 'ja schau selbst nach gib mir dann bescheid ob alles passt' (zu: cubethat auf Duell umstellen, 14:18)"
  }
 ]
