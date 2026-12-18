@@ -1,6 +1,6 @@
 {
- "date": "2026-12-17",
- "created": "2026-12-17T23:43",
+ "date": "2026-12-18",
+ "created": "2026-12-18T20:40",
  "accounts": {
   "justliftballs": {
    "bot": "ballbot",
@@ -8,16 +8,110 @@
    "account_id": "6b210fc12f7e36fda9ac2595",
    "analytics": {
     "overview": {
-     "totalPosts": 26,
-     "publishedPosts": 26,
+     "totalPosts": 28,
+     "publishedPosts": 28,
      "scheduledPosts": 0,
-     "lastSync": "2026-12-17T22:10:17.039Z",
+     "lastSync": "2026-12-18T17:37:42.909Z",
      "dataStaleness": {
-      "staleAccountCount": 0,
-      "syncTriggered": false
+      "staleAccountCount": 1,
+      "syncTriggered": true
      }
     },
     "posts": [
+     {
+      "_id": "6b256f65682a5b843344af81",
+      "latePostId": "6b2428d6c9cddb84c762ba9d",
+      "content": "Closer (feat. Halsey) but every drop hits perfectly #escapeball #perfecttiming #fy #beatdrop #closerfeathalsey",
+      "publishedAt": "2026-12-18T17:31:58.000Z",
+      "scheduledFor": "2026-12-18T17:31:58.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 1,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 10,
+       "follows": 0,
+       "igReelsAvgWatchTime": 0,
+       "igReelsVideoViewTotalTime": 0,
+       "reelsSkipRate": 0,
+       "completionRate": 0,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 29.834,
+       "engagementRate": 10,
+       "lastUpdated": "2026-12-18T17:37:41Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7720698169729846567?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/o8QdKWVgaDtHJgD4eOQJhLIGw3GfPSVRseodEM~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_1b2ba494&x-expires=1797699600&x-signature=%2FgmmqEbTiTz9zz27yV1mctpcZ64%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b2538ad7e03806a0078982e",
+      "latePostId": "6b2427f62b77f04a0f8ead82",
+      "content": "Faded (Slowed Remix) but with perfect timing 🎶 #escapeball #perfecttiming #fy #satisfying #fadedslowedremix",
+      "publishedAt": "2026-12-18T13:04:36.000Z",
+      "scheduledFor": "2026-12-18T13:04:36.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 3,
+       "comments": 1,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 77,
+       "follows": 0,
+       "igReelsAvgWatchTime": 7770,
+       "igReelsVideoViewTotalTime": 722000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0538,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 27.234,
+       "engagementRate": 6.49,
+       "lastUpdated": "2026-12-18T17:37:41Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftballs/video/7720629268329352487?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oQABQI0zZsBvUPSZJKKwMIaEL8lTAgLi3ViyP~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_60c9e559&x-expires=1797685200&x-signature=WtBeX%2BFjA96poLt7C0nvnUYpvVQ%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&id",
+      "mediaType": "video"
+     },
      {
       "_id": "6b245dc72cf50e0b1df32d1d",
       "latePostId": "6b22dd7f35bdc4b3bfd2f09d",
@@ -28,17 +122,17 @@
       "analytics": {
        "impressions": 0,
        "reach": 0,
-       "likes": 13,
-       "comments": 0,
-       "shares": 0,
-       "saves": 0,
+       "likes": 425,
+       "comments": 1,
+       "shares": 10,
+       "saves": 27,
        "clicks": 0,
-       "views": 279,
-       "follows": 0,
-       "igReelsAvgWatchTime": 6350,
-       "igReelsVideoViewTotalTime": 894000,
+       "views": 8590,
+       "follows": 2,
+       "igReelsAvgWatchTime": 9150,
+       "igReelsVideoViewTotalTime": 80888000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0496,
+       "completionRate": 0.08,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -51,8 +145,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 26.667,
-       "engagementRate": 4.66,
-       "lastUpdated": "2026-12-17T22:10:15Z"
+       "engagementRate": 5.39,
+       "lastUpdated": "2026-12-18T17:37:41Z"
       },
       "platforms": [
        {}
@@ -62,7 +156,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oYFSK4WrJE8TDcOLEfaFwBVBmLkfIr7lwMXQID~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_693c6126&x-expires=1797631200&x-signature=ssHZMs36b8HdHJgQbwtb3m%2BMF5w%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oYFSK4WrJE8TDcOLEfaFwBVBmLkfIr7lwMXQID~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_7173f29c&x-expires=1797685200&x-signature=RAUEiN%2BiIWd%2BnBBWa7xeRBLc2So%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac",
       "mediaType": "video"
      },
      {
@@ -75,17 +169,17 @@
       "analytics": {
        "impressions": 0,
        "reach": 0,
-       "likes": 26,
+       "likes": 31,
        "comments": 5,
        "shares": 3,
-       "saves": 4,
+       "saves": 5,
        "clicks": 0,
-       "views": 4136,
+       "views": 5112,
        "follows": 2,
-       "igReelsAvgWatchTime": 7410,
-       "igReelsVideoViewTotalTime": 28511000,
+       "igReelsAvgWatchTime": 7430,
+       "igReelsVideoViewTotalTime": 39544000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0395,
+       "completionRate": 0.0426,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -98,8 +192,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 31.267,
-       "engagementRate": 0.92,
-       "lastUpdated": "2026-12-17T22:10:15Z"
+       "engagementRate": 0.86,
+       "lastUpdated": "2026-12-18T17:37:41Z"
       },
       "platforms": [
        {}
@@ -109,7 +203,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oEMDSfLJhDuGOBCdvUeDS7ejgkGLIOIWggUgEj~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_163a3cdd&x-expires=1797616800&x-signature=Y8OfvzsWKrFVNaouFexMA4fkmx0%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oEMDSfLJhDuGOBCdvUeDS7ejgkGLIOIWggUgEj~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_413ea720&x-expires=1797670800&x-signature=BE7LOqsjvy6tMOeAchXirBfKLtM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
       "mediaType": "video"
      },
      {
@@ -123,16 +217,16 @@
        "impressions": 0,
        "reach": 0,
        "likes": 17,
-       "comments": 4,
+       "comments": 5,
        "shares": 0,
-       "saves": 0,
+       "saves": 1,
        "clicks": 0,
-       "views": 2675,
+       "views": 2890,
        "follows": 0,
-       "igReelsAvgWatchTime": 8290,
-       "igReelsVideoViewTotalTime": 31804000,
+       "igReelsAvgWatchTime": 8200,
+       "igReelsVideoViewTotalTime": 34284000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0847,
+       "completionRate": 0.0842,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -145,8 +239,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 26.334,
-       "engagementRate": 0.79,
-       "lastUpdated": "2026-12-17T22:10:15Z"
+       "engagementRate": 0.8,
+       "lastUpdated": "2026-12-18T17:37:41Z"
       },
       "platforms": [
        {}
@@ -156,7 +250,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oIkjsWeeQPx7JWQ0LUMQegG3hdtRDaMwgQa8Dh~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_31ae1d62&x-expires=1797602400&x-signature=XW2317h8kKPbOtgkYIdej6CEbE4%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oIkjsWeeQPx7JWQ0LUMQegG3hdtRDaMwgQa8Dh~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_7876d296&x-expires=1797699600&x-signature=afp26xFPWWz0z2AqZD0bgzrZKkw%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
       "mediaType": "video"
      },
      {
@@ -168,18 +262,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 0,
-       "likes": 17634,
-       "comments": 63,
-       "shares": 1870,
-       "saves": 1110,
+       "reach": 7387,
+       "likes": 24166,
+       "comments": 86,
+       "shares": 2551,
+       "saves": 1694,
        "clicks": 0,
-       "views": 167355,
-       "follows": 97,
-       "igReelsAvgWatchTime": 15250,
-       "igReelsVideoViewTotalTime": 3698675000,
+       "views": 224297,
+       "follows": 138,
+       "igReelsAvgWatchTime": 15450,
+       "igReelsVideoViewTotalTime": 5082995000,
        "reelsSkipRate": 0,
-       "completionRate": 0.2205,
+       "completionRate": 0.2235,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -192,8 +286,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 26.767,
-       "engagementRate": 12.36,
-       "lastUpdated": "2026-12-17T22:10:15Z"
+       "engagementRate": 385.77,
+       "lastUpdated": "2026-12-18T17:37:41Z"
       },
       "platforms": [
        {}
@@ -203,7 +297,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/osBVBfDzIcsfznrriD5dmDbEUcwFQwr0DQQEPE~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_41b9610e&x-expires=1797631200&x-signature=YSVVFqYy65WpejiRQ5HYJ6tudAs%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/osBVBfDzIcsfznrriD5dmDbEUcwFQwr0DQQEPE~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_da08750a&x-expires=1797685200&x-signature=MdGQZR8wLhQnxTQWr%2FPBiqZI1hs%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
       "mediaType": "video"
      },
      {
@@ -215,18 +309,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 5880,
+       "reach": 6429,
        "likes": 19,
        "comments": 1,
        "shares": 0,
        "saves": 2,
        "clicks": 0,
-       "views": 6792,
+       "views": 6883,
        "follows": 2,
-       "igReelsAvgWatchTime": 6970,
-       "igReelsVideoViewTotalTime": 54056000,
+       "igReelsAvgWatchTime": 6920,
+       "igReelsVideoViewTotalTime": 54415000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0409,
+       "completionRate": 0.0407,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -239,8 +333,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 26.934,
-       "engagementRate": 0.37,
-       "lastUpdated": "2026-12-17T22:10:15Z"
+       "engagementRate": 0.34,
+       "lastUpdated": "2026-12-18T17:37:41Z"
       },
       "platforms": [
        {}
@@ -250,7 +344,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ooCq1FIozOAiliCT0IIRwkfnjcBGBARIVJo1Dg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_19de99ed&x-expires=1797616800&x-signature=Ow1i5uLvdLJ9kdG2IAMMQdeXJd8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ooCq1FIozOAiliCT0IIRwkfnjcBGBARIVJo1Dg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_3f22e62e&x-expires=1797670800&x-signature=BNPMHoVqrDzWveEIAKGJ6wukJTI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
       "mediaType": "video"
      },
      {
@@ -262,18 +356,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 2045,
-       "likes": 48,
+       "reach": 2226,
+       "likes": 49,
        "comments": 4,
        "shares": 2,
        "saves": 10,
        "clicks": 0,
-       "views": 2626,
+       "views": 2707,
        "follows": 1,
-       "igReelsAvgWatchTime": 5000,
-       "igReelsVideoViewTotalTime": 13763000,
+       "igReelsAvgWatchTime": 4950,
+       "igReelsVideoViewTotalTime": 14062000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0563,
+       "completionRate": 0.0552,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -286,8 +380,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 12.8,
-       "engagementRate": 3.13,
-       "lastUpdated": "2026-12-17T22:10:15Z"
+       "engagementRate": 2.92,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -297,7 +391,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ocSEmYFH1QDtI4UAGCUQfaE2r4QeRb7DmkxDYB~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_3b29527f&x-expires=1797616800&x-signature=vwtwNQdNqurTYZ9fTQWODsT0L%2FM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/ocSEmYFH1QDtI4UAGCUQfaE2r4QeRb7DmkxDYB~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_f3e5ff92&x-expires=1797670800&x-signature=hKRNxMWRg9BUXQCDOLIKIqv%2Fx1M%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
       "mediaType": "video"
      },
      {
@@ -344,7 +438,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/o0WSQtNWNAeSGepSQyNhgjFDMx28QDj6IfygQM~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_ca7d9d8a&x-expires=1797616800&x-signature=2sUiRgGhPg7Y%2BPyk70yu6gOAxhM%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797620059099_09458ac5e939a5fd_6b210fc3dc1e999fcf3f9b9a-0.jpg",
       "mediaType": "video"
      },
      {
@@ -356,18 +450,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 5099,
-       "likes": 80,
-       "comments": 1,
+       "reach": 5290,
+       "likes": 81,
+       "comments": 2,
        "shares": 3,
-       "saves": 15,
+       "saves": 16,
        "clicks": 0,
-       "views": 5412,
+       "views": 5566,
        "follows": 2,
-       "igReelsAvgWatchTime": 11180,
-       "igReelsVideoViewTotalTime": 75236000,
+       "igReelsAvgWatchTime": 11170,
+       "igReelsVideoViewTotalTime": 75383000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0223,
+       "completionRate": 0.0222,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -380,8 +474,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 60.034,
-       "engagementRate": 1.94,
-       "lastUpdated": "2026-12-17T14:47:58Z"
+       "engagementRate": 1.93,
+       "lastUpdated": "2026-12-18T17:37:41Z"
       },
       "platforms": [
        {}
@@ -391,7 +485,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/oEO1e7HE3HjZVQfQ8DFWAwQDgsMbRG9pfcNITs~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_c71ec5e2&x-expires=1797562800&x-signature=0iQ8fiXTD6O45OdYhH7%2BEn22EX8%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797620059072_d9399cf9862eb03e_6b210fc3dc1e999fcf3f9b99-0.jpg",
       "mediaType": "video"
      },
      {
@@ -403,18 +497,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 1312,
+       "reach": 1403,
        "likes": 16,
-       "comments": 1,
+       "comments": 2,
        "shares": 0,
        "saves": 2,
        "clicks": 0,
-       "views": 1560,
+       "views": 1632,
        "follows": 2,
        "igReelsAvgWatchTime": 4070,
-       "igReelsVideoViewTotalTime": 6629000,
+       "igReelsVideoViewTotalTime": 6667000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0172,
+       "completionRate": 0.0171,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -427,8 +521,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 32.634,
-       "engagementRate": 1.45,
-       "lastUpdated": "2026-12-17T14:47:58Z"
+       "engagementRate": 1.43,
+       "lastUpdated": "2026-12-18T17:37:41Z"
       },
       "platforms": [
        {}
@@ -438,7 +532,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-0037-euttp/owsBSz1IaUVB4AY2o5zhWfiaiCAIMMj3k2oGII~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_14eda364&x-expires=1797562800&x-signature=OhF9YV65ga0c%2FIxTT3A1n99dMxo%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "thumbnailUrl": "https://media.zernio.com/media/external-posts/1797620059180_d1c2d1dd72a61d56_6b210fc3dc1e999fcf3f9b98-0.jpg",
       "mediaType": "video"
      },
      {
@@ -497,18 +591,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 7380,
-       "likes": 104,
+       "reach": 7473,
+       "likes": 106,
        "comments": 1,
        "shares": 2,
-       "saves": 15,
+       "saves": 16,
        "clicks": 0,
-       "views": 7532,
+       "views": 7666,
        "follows": 2,
-       "igReelsAvgWatchTime": 6070,
-       "igReelsVideoViewTotalTime": 48701000,
+       "igReelsAvgWatchTime": 6060,
+       "igReelsVideoViewTotalTime": 49193000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0168,
+       "completionRate": 0.0166,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -521,8 +615,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 36.834,
-       "engagementRate": 1.65,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 1.67,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -544,18 +638,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 10285,
-       "likes": 184,
+       "reach": 10448,
+       "likes": 185,
        "comments": 2,
        "shares": 0,
        "saves": 29,
        "clicks": 0,
-       "views": 10630,
+       "views": 10744,
        "follows": 8,
        "igReelsAvgWatchTime": 7280,
-       "igReelsVideoViewTotalTime": 82008000,
+       "igReelsVideoViewTotalTime": 83137000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0786,
+       "completionRate": 0.0785,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -568,8 +662,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 27.434,
-       "engagementRate": 2.09,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 2.07,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -591,16 +685,16 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 7493,
-       "likes": 104,
+       "reach": 7566,
+       "likes": 105,
        "comments": 1,
        "shares": 2,
-       "saves": 14,
+       "saves": 15,
        "clicks": 0,
-       "views": 7794,
+       "views": 7871,
        "follows": 2,
-       "igReelsAvgWatchTime": 5880,
-       "igReelsVideoViewTotalTime": 48618000,
+       "igReelsAvgWatchTime": 5860,
+       "igReelsVideoViewTotalTime": 49031000,
        "reelsSkipRate": 0,
        "completionRate": 0.0135,
        "profileViews": 0,
@@ -615,8 +709,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 40.7,
-       "engagementRate": 1.61,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 1.63,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -638,18 +732,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 19712,
-       "likes": 634,
+       "reach": 20017,
+       "likes": 638,
        "comments": 3,
        "shares": 27,
        "saves": 68,
        "clicks": 0,
-       "views": 21657,
+       "views": 21949,
        "follows": 6,
-       "igReelsAvgWatchTime": 9820,
-       "igReelsVideoViewTotalTime": 215668000,
+       "igReelsAvgWatchTime": 9810,
+       "igReelsVideoViewTotalTime": 219535000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0437,
+       "completionRate": 0.0435,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -662,8 +756,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 26.334,
-       "engagementRate": 3.71,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 3.68,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -685,18 +779,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 57695,
-       "likes": 5870,
+       "reach": 57860,
+       "likes": 5874,
        "comments": 67,
        "shares": 340,
-       "saves": 1216,
+       "saves": 1215,
        "clicks": 0,
-       "views": 61584,
+       "views": 61728,
        "follows": 82,
-       "igReelsAvgWatchTime": 16430,
-       "igReelsVideoViewTotalTime": 1112052000,
+       "igReelsAvgWatchTime": 16400,
+       "igReelsVideoViewTotalTime": 1113324000,
        "reelsSkipRate": 0,
-       "completionRate": 0.063,
+       "completionRate": 0.0628,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -709,8 +803,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 60.034,
-       "engagementRate": 12.99,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 12.96,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -732,18 +826,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 10072,
-       "likes": 76,
+       "reach": 10101,
+       "likes": 77,
        "comments": 1,
        "shares": 1,
-       "saves": 11,
+       "saves": 12,
        "clicks": 0,
-       "views": 10138,
+       "views": 10175,
        "follows": 4,
-       "igReelsAvgWatchTime": 7740,
-       "igReelsVideoViewTotalTime": 84325000,
+       "igReelsAvgWatchTime": 7730,
+       "igReelsVideoViewTotalTime": 84412000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0942,
+       "completionRate": 0.0939,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -756,8 +850,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 25.567,
-       "engagementRate": 0.88,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 0.9,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -779,18 +873,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 6235,
+       "reach": 6275,
        "likes": 108,
        "comments": 2,
        "shares": 5,
        "saves": 8,
        "clicks": 0,
-       "views": 6419,
+       "views": 6502,
        "follows": 3,
-       "igReelsAvgWatchTime": 5780,
-       "igReelsVideoViewTotalTime": 39392000,
+       "igReelsAvgWatchTime": 5760,
+       "igReelsVideoViewTotalTime": 39489000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0886,
+       "completionRate": 0.0882,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -803,8 +897,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 22.534,
-       "engagementRate": 1.97,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 1.96,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -826,18 +920,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 3046,
+       "reach": 3082,
        "likes": 57,
        "comments": 1,
        "shares": 0,
        "saves": 11,
        "clicks": 0,
-       "views": 3374,
+       "views": 3429,
        "follows": 2,
-       "igReelsAvgWatchTime": 6530,
-       "igReelsVideoViewTotalTime": 22486000,
+       "igReelsAvgWatchTime": 6510,
+       "igReelsVideoViewTotalTime": 22701000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0586,
+       "completionRate": 0.0588,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -850,8 +944,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 29.234,
-       "engagementRate": 2.27,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 2.24,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -873,18 +967,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 448054,
-       "likes": 46057,
-       "comments": 239,
-       "shares": 1810,
-       "saves": 5599,
+       "reach": 470645,
+       "likes": 47910,
+       "comments": 258,
+       "shares": 1891,
+       "saves": 5813,
        "clicks": 0,
-       "views": 480761,
-       "follows": 289,
-       "igReelsAvgWatchTime": 10670,
-       "igReelsVideoViewTotalTime": 5678551000,
+       "views": 498035,
+       "follows": 303,
+       "igReelsAvgWatchTime": 10550,
+       "igReelsVideoViewTotalTime": 5949523000,
        "reelsSkipRate": 0,
-       "completionRate": 0.1885,
+       "completionRate": 0.1897,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -897,8 +991,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 21.534,
-       "engagementRate": 11.99,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 11.87,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -920,18 +1014,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 7606,
-       "likes": 240,
+       "reach": 7830,
+       "likes": 242,
        "comments": 1,
        "shares": 9,
-       "saves": 30,
+       "saves": 31,
        "clicks": 0,
-       "views": 8559,
+       "views": 8692,
        "follows": 2,
-       "igReelsAvgWatchTime": 7170,
-       "igReelsVideoViewTotalTime": 60396000,
+       "igReelsAvgWatchTime": 7180,
+       "igReelsVideoViewTotalTime": 62295000,
        "reelsSkipRate": 0,
-       "completionRate": 0.093,
+       "completionRate": 0.0926,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -944,8 +1038,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 21.9,
-       "engagementRate": 3.68,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 3.61,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -967,18 +1061,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 858701,
-       "likes": 168480,
-       "comments": 649,
-       "shares": 13443,
-       "saves": 17060,
+       "reach": 869587,
+       "likes": 169204,
+       "comments": 652,
+       "shares": 13493,
+       "saves": 17123,
        "clicks": 0,
-       "views": 873224,
-       "follows": 601,
-       "igReelsAvgWatchTime": 13260,
-       "igReelsVideoViewTotalTime": 14786580000,
+       "views": 881900,
+       "follows": 613,
+       "igReelsAvgWatchTime": 13230,
+       "igReelsVideoViewTotalTime": 14952275000,
        "reelsSkipRate": 0,
-       "completionRate": 0.1905,
+       "completionRate": 0.1902,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -991,8 +1085,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 36.317,
-       "engagementRate": 23.25,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 23.05,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -1014,18 +1108,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 4041,
-       "likes": 38,
+       "reach": 4060,
+       "likes": 40,
        "comments": 1,
        "shares": 2,
        "saves": 9,
        "clicks": 0,
-       "views": 4262,
+       "views": 4301,
        "follows": 2,
-       "igReelsAvgWatchTime": 5670,
-       "igReelsVideoViewTotalTime": 25483000,
+       "igReelsAvgWatchTime": 5660,
+       "igReelsVideoViewTotalTime": 25545000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0561,
+       "completionRate": 0.0558,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -1038,8 +1132,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 21.534,
-       "engagementRate": 1.24,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 1.28,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -1061,18 +1155,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 429058,
-       "likes": 58694,
-       "comments": 512,
-       "shares": 5021,
-       "saves": 6978,
+       "reach": 454492,
+       "likes": 59949,
+       "comments": 522,
+       "shares": 5099,
+       "saves": 7104,
        "clicks": 0,
-       "views": 464404,
-       "follows": 455,
-       "igReelsAvgWatchTime": 9640,
-       "igReelsVideoViewTotalTime": 5445305000,
+       "views": 478418,
+       "follows": 485,
+       "igReelsAvgWatchTime": 9610,
+       "igReelsVideoViewTotalTime": 5768247000,
        "reelsSkipRate": 0,
-       "completionRate": 0.1238,
+       "completionRate": 0.124,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -1085,8 +1179,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 29.634,
-       "engagementRate": 16.6,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 15.99,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -1108,18 +1202,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 3822,
-       "likes": 32,
+       "reach": 3858,
+       "likes": 33,
        "comments": 1,
        "shares": 1,
        "saves": 4,
        "clicks": 0,
-       "views": 4046,
+       "views": 4080,
        "follows": 0,
-       "igReelsAvgWatchTime": 7070,
-       "igReelsVideoViewTotalTime": 30011000,
+       "igReelsAvgWatchTime": 7090,
+       "igReelsVideoViewTotalTime": 30253000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0867,
+       "completionRate": 0.087,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -1132,8 +1226,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 29.234,
-       "engagementRate": 0.99,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 1.01,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -1155,16 +1249,16 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 1581141,
-       "likes": 178013,
-       "comments": 548,
-       "shares": 7637,
-       "saves": 12926,
+       "reach": 1632402,
+       "likes": 182897,
+       "comments": 560,
+       "shares": 7859,
+       "saves": 13263,
        "clicks": 0,
-       "views": 1657855,
-       "follows": 710,
-       "igReelsAvgWatchTime": 13230,
-       "igReelsVideoViewTotalTime": 23832369000,
+       "views": 1708555,
+       "follows": 735,
+       "igReelsAvgWatchTime": 13210,
+       "igReelsVideoViewTotalTime": 24552124000,
        "reelsSkipRate": 0,
        "completionRate": 0.2199,
        "profileViews": 0,
@@ -1179,8 +1273,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 28.734,
-       "engagementRate": 12.59,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 12.53,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -1202,18 +1296,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 14867,
-       "likes": 425,
+       "reach": 15876,
+       "likes": 457,
        "comments": 16,
-       "shares": 32,
-       "saves": 75,
+       "shares": 34,
+       "saves": 84,
        "clicks": 0,
-       "views": 17902,
+       "views": 19049,
        "follows": 18,
-       "igReelsAvgWatchTime": 11590,
-       "igReelsVideoViewTotalTime": 197619000,
+       "igReelsAvgWatchTime": 11850,
+       "igReelsVideoViewTotalTime": 215998000,
        "reelsSkipRate": 0,
-       "completionRate": 0.0959,
+       "completionRate": 0.097,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -1226,8 +1320,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 29.434,
-       "engagementRate": 3.69,
-       "lastUpdated": "2026-12-17T11:03:23Z"
+       "engagementRate": 3.72,
+       "lastUpdated": "2026-12-18T13:44:13Z"
       },
       "platforms": [
        {}
@@ -1244,7 +1338,7 @@
     "pagination": {
      "page": 1,
      "limit": 50,
-     "total": 26,
+     "total": 28,
      "pages": 1
     },
     "accounts": [
@@ -1253,20 +1347,20 @@
       "platform": "tiktok",
       "username": "justliftbruv",
       "displayName": "lift",
-      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=28596fad&x-expires=1797678000&x-signature=ze3jAx5tlO5P4rh4DGx1G60OALg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profilePicture": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=6b64aa92&x-expires=1797760800&x-signature=SLkojaaFvTjz4GTEOSmgyeFHHYA%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6aff12ef4d2386b60f787838",
-      "followersCount": 9469,
-      "followersLastUpdated": "2026-12-17T11:31:26.007Z"
+      "followersCount": 9470,
+      "followersLastUpdated": "2026-12-18T10:09:32.127Z"
      },
      {
       "_id": "6b210fc12f7e36fda9ac2595",
       "platform": "tiktok",
       "username": "justliftballs",
       "displayName": "justliftballs",
-      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=65fd16b3&x-expires=1797696000&x-signature=Qbm272eyHCC8l8NxU6KOJ6OH%2Bks%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=05ef5bd1&x-expires=1797775200&x-signature=Jt5Ej1AQLCb%2FRB%2BM95N6Fo%2BErKE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useas",
       "profileId": "6aff12ef4d2386b60f787838",
-      "followersCount": 1727,
-      "followersLastUpdated": "2026-12-17T16:06:16.501Z"
+      "followersCount": 1786,
+      "followersLastUpdated": "2026-12-18T14:39:11.926Z"
      }
     ],
     "hasAnalyticsAccess": true
@@ -1280,16 +1374,16 @@
       "platform": "tiktok",
       "username": "justliftballs",
       "displayName": "justliftballs",
-      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=65fd16b3&x-expires=1797696000&x-signature=Qbm272eyHCC8l8NxU6KOJ6OH%2Bks%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
-      "currentFollowers": 1727,
-      "lastUpdated": "2026-12-17T16:06:16.501Z",
-      "growth": 184,
-      "growthPercentage": 11.92,
-      "dataPoints": 3,
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=05ef5bd1&x-expires=1797775200&x-signature=Jt5Ej1AQLCb%2FRB%2BM95N6Fo%2BErKE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useas",
+      "currentFollowers": 1786,
+      "lastUpdated": "2026-12-18T14:39:11.926Z",
+      "growth": 243,
+      "growthPercentage": 15.75,
+      "dataPoints": 4,
       "accountStats": {
        "followingCount": 0,
-       "videoCount": 24,
-       "likesCount": 473979
+       "videoCount": 27,
+       "likesCount": 492441
       }
      }
     ],
@@ -1306,12 +1400,16 @@
       {
        "date": "2026-12-17",
        "followers": 1727
+      },
+      {
+       "date": "2026-12-18",
+       "followers": 1786
       }
      ]
     },
     "dateRange": {
-     "from": "2026-11-17T00:00:00.000Z",
-     "to": "2026-12-17T23:59:59.999Z"
+     "from": "2026-11-18T00:00:00.000Z",
+     "to": "2026-12-18T23:59:59.999Z"
     },
     "granularity": "daily"
    },
@@ -1328,13 +1426,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 1596008,
-       "likes": 178438,
-       "comments": 564,
-       "shares": 7669,
-       "saves": 13001,
+       "reach": 1648278,
+       "likes": 183354,
+       "comments": 576,
+       "shares": 7893,
+       "saves": 13347,
        "clicks": 0,
-       "views": 1675757
+       "views": 1727604
       }
      },
      {
@@ -1348,13 +1446,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 432880,
-       "likes": 58726,
-       "comments": 513,
-       "shares": 5022,
-       "saves": 6982,
+       "reach": 458350,
+       "likes": 59982,
+       "comments": 523,
+       "shares": 5100,
+       "saves": 7108,
        "clicks": 0,
-       "views": 468450
+       "views": 482498
       }
      },
      {
@@ -1368,13 +1466,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 1318402,
-       "likes": 214815,
-       "comments": 890,
-       "shares": 15264,
-       "saves": 22698,
+       "reach": 1352122,
+       "likes": 217396,
+       "comments": 912,
+       "shares": 15395,
+       "saves": 22976,
        "clicks": 0,
-       "views": 1366806
+       "views": 1392928
       }
      },
      {
@@ -1388,13 +1486,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 19353,
-       "likes": 241,
+       "reach": 19458,
+       "likes": 242,
        "comments": 4,
        "shares": 6,
-       "saves": 30,
+       "saves": 31,
        "clicks": 0,
-       "views": 19931
+       "views": 20106
       }
      },
      {
@@ -1408,13 +1506,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 77407,
-       "likes": 6504,
+       "reach": 77877,
+       "likes": 6512,
        "comments": 70,
        "shares": 367,
-       "saves": 1284,
+       "saves": 1283,
        "clicks": 0,
-       "views": 83241
+       "views": 83677
       }
      },
      {
@@ -1428,13 +1526,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 7493,
-       "likes": 104,
+       "reach": 7566,
+       "likes": 105,
        "comments": 1,
        "shares": 2,
-       "saves": 14,
+       "saves": 15,
        "clicks": 0,
-       "views": 7794
+       "views": 7871
       }
      },
      {
@@ -1448,13 +1546,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 10285,
-       "likes": 184,
+       "reach": 10448,
+       "likes": 185,
        "comments": 2,
        "shares": 0,
        "saves": 29,
        "clicks": 0,
-       "views": 10630
+       "views": 10744
       }
      },
      {
@@ -1468,13 +1566,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 7380,
-       "likes": 104,
+       "reach": 7473,
+       "likes": 106,
        "comments": 1,
        "shares": 2,
-       "saves": 15,
+       "saves": 16,
        "clicks": 0,
-       "views": 7532
+       "views": 7666
       }
      },
      {
@@ -1508,13 +1606,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 10775,
-       "likes": 157,
-       "comments": 6,
+       "reach": 11057,
+       "likes": 158,
+       "comments": 8,
        "shares": 5,
-       "saves": 26,
+       "saves": 27,
        "clicks": 0,
-       "views": 11642
+       "views": 11868
       }
      },
      {
@@ -1528,13 +1626,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 2045,
-       "likes": 48,
+       "reach": 2226,
+       "likes": 49,
        "comments": 4,
        "shares": 2,
        "saves": 10,
        "clicks": 0,
-       "views": 2626
+       "views": 2707
       }
      },
      {
@@ -1548,13 +1646,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 5880,
+       "reach": 6429,
        "likes": 19,
        "comments": 1,
        "shares": 0,
        "saves": 2,
        "clicks": 0,
-       "views": 6792
+       "views": 6883
       }
      },
      {
@@ -1568,13 +1666,13 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 0,
-       "likes": 17635,
-       "comments": 64,
-       "shares": 1870,
-       "saves": 1110,
+       "reach": 7387,
+       "likes": 24167,
+       "comments": 87,
+       "shares": 2551,
+       "saves": 1694,
        "clicks": 0,
-       "views": 167439
+       "views": 224381
       }
      },
      {
@@ -1589,40 +1687,60 @@
       "metrics": {
        "impressions": 0,
        "reach": 0,
-       "likes": 56,
-       "comments": 9,
-       "shares": 3,
-       "saves": 4,
+       "likes": 473,
+       "comments": 11,
+       "shares": 13,
+       "saves": 33,
        "clicks": 0,
-       "views": 7090
+       "views": 16592
+      }
+     },
+     {
+      "date": "2026-12-18",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 4,
+       "comments": 1,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 87
       }
      }
     ],
     "platformBreakdown": [
      {
       "platform": "tiktok",
-      "postCount": 27,
+      "postCount": 29,
       "impressions": 0,
-      "reach": 3490441,
-      "likes": 477076,
-      "comments": 2134,
-      "shares": 30212,
-      "saves": 45213,
+      "reach": 3611204,
+      "likes": 492797,
+      "comments": 2206,
+      "shares": 31336,
+      "saves": 46580,
       "clicks": 0,
-      "views": 3838545
+      "views": 3998427
      }
     ],
     "totals": {
-     "postCount": 27,
+     "postCount": 29,
      "impressions": 0,
-     "reach": 3490441,
-     "likes": 477076,
-     "comments": 2134,
-     "shares": 30212,
-     "saves": 45213,
+     "reach": 3611204,
+     "likes": 492797,
+     "comments": 2206,
+     "shares": 31336,
+     "saves": 46580,
      "clicks": 0,
-     "views": 3838545,
-     "engagement": 554635
+     "views": 3998427,
+     "engagement": 572919
     }
    },
    "best_time": {
@@ -1630,79 +1748,85 @@
      {
       "day_of_week": 0,
       "hour": 22,
-      "avg_engagement": 199124,
+      "avg_engagement": 204579,
       "post_count": 1
      },
      {
       "day_of_week": 2,
       "hour": 17,
-      "avg_engagement": 110154.5,
+      "avg_engagement": 114484.5,
       "post_count": 2
      },
      {
       "day_of_week": 1,
       "hour": 22,
-      "avg_engagement": 71205,
+      "avg_engagement": 72674,
       "post_count": 1
      },
      {
       "day_of_week": 2,
       "hour": 21,
-      "avg_engagement": 53705,
+      "avg_engagement": 55872,
       "post_count": 1
      },
      {
       "day_of_week": 4,
       "hour": 15,
-      "avg_engagement": 7493,
+      "avg_engagement": 7496,
       "post_count": 1
      },
      {
       "day_of_week": 4,
       "hour": 22,
-      "avg_engagement": 732,
+      "avg_engagement": 736,
       "post_count": 1
      },
      {
       "day_of_week": 0,
       "hour": 19,
-      "avg_engagement": 548,
+      "avg_engagement": 591,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 21,
+      "avg_engagement": 463,
       "post_count": 1
      },
      {
       "day_of_week": 2,
       "hour": 20,
-      "avg_engagement": 280,
+      "avg_engagement": 283,
       "post_count": 1
      },
      {
       "day_of_week": 6,
       "hour": 19,
-      "avg_engagement": 215,
+      "avg_engagement": 216,
       "post_count": 1
      },
      {
       "day_of_week": 0,
       "hour": 13,
-      "avg_engagement": 122,
+      "avg_engagement": 125,
       "post_count": 1
      },
      {
       "day_of_week": 5,
       "hour": 18,
-      "avg_engagement": 121,
+      "avg_engagement": 123,
       "post_count": 1
      },
      {
       "day_of_week": 3,
       "hour": 22,
-      "avg_engagement": 89,
+      "avg_engagement": 91,
       "post_count": 1
      },
      {
       "day_of_week": 3,
       "hour": 17,
-      "avg_engagement": 86.66666666666667,
+      "avg_engagement": 89.66666666666667,
       "post_count": 3
      },
      {
@@ -1718,12 +1842,6 @@
       "post_count": 1
      },
      {
-      "day_of_week": 4,
-      "hour": 17,
-      "avg_engagement": 64,
-      "post_count": 1
-     },
-     {
       "day_of_week": 1,
       "hour": 16,
       "avg_engagement": 58,
@@ -1732,13 +1850,25 @@
      {
       "day_of_week": 2,
       "hour": 5,
-      "avg_engagement": 50,
+      "avg_engagement": 52,
       "post_count": 1
      },
      {
       "day_of_week": 1,
       "hour": 14,
-      "avg_engagement": 38,
+      "avg_engagement": 39,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 17,
+      "avg_engagement": 33,
+      "post_count": 2
+     },
+     {
+      "day_of_week": 3,
+      "hour": 13,
+      "avg_engagement": 23,
       "post_count": 1
      },
      {
@@ -1749,20 +1879,14 @@
      },
      {
       "day_of_week": 3,
-      "hour": 13,
-      "avg_engagement": 21,
-      "post_count": 1
-     },
-     {
-      "day_of_week": 3,
       "hour": 16,
-      "avg_engagement": 19,
+      "avg_engagement": 20,
       "post_count": 1
      },
      {
-      "day_of_week": 3,
-      "hour": 21,
-      "avg_engagement": 13,
+      "day_of_week": 4,
+      "hour": 13,
+      "avg_engagement": 5,
       "post_count": 1
      },
      {
@@ -1780,16 +1904,110 @@
    "account_id": "6aff1338b7eed013b9bcff7d",
    "analytics": {
     "overview": {
-     "totalPosts": 30,
-     "publishedPosts": 30,
+     "totalPosts": 32,
+     "publishedPosts": 32,
      "scheduledPosts": 0,
-     "lastSync": "2026-12-17T22:10:17.039Z",
+     "lastSync": "2026-12-18T17:37:42.909Z",
      "dataStaleness": {
-      "staleAccountCount": 0,
-      "syncTriggered": false
+      "staleAccountCount": 1,
+      "syncTriggered": true
      }
     },
     "posts": [
+     {
+      "_id": "6b256f5cfd1ef36ebf05cf8a",
+      "latePostId": "6b242bf4754175106c176ad3",
+      "content": "can it escape the black hole? 🕳️ Faded (Slowed Remix) #blackhole #space #satisfying #fyp #visualizer #fadedslowedremix",
+      "publishedAt": "2026-12-18T13:46:41.000Z",
+      "scheduledFor": "2026-12-18T13:46:41.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 4,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 354,
+       "follows": 0,
+       "igReelsAvgWatchTime": 8480,
+       "igReelsVideoViewTotalTime": 2933000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1445,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 27.261,
+       "engagementRate": 1.13,
+       "lastUpdated": "2026-12-18T17:37:31Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7720640123347438881?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oILKW0kWSJPAGbDYIvWnyD5DMfUegerEgW0ggG~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_983e9896&x-expires=1797699600&x-signature=ApkmnZDhXiP6RlQcAotNCqArgD0%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b2494987920d6772861020d",
+      "latePostId": "6b22de7ac1bf45e24a0d0e11",
+      "content": "Dancing On My Own (Live) × black hole 🌌 #blackhole #space #satisfying #fyp #visualizer #dancingonmyownlive",
+      "publishedAt": "2026-12-17T22:19:40.000Z",
+      "scheduledFor": "2026-12-17T22:19:40.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 13,
+       "comments": 1,
+       "shares": 0,
+       "saves": 2,
+       "clicks": 0,
+       "views": 702,
+       "follows": 0,
+       "igReelsAvgWatchTime": 9200,
+       "igReelsVideoViewTotalTime": 6584000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.1145,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.68,
+       "engagementRate": 2.28,
+       "lastUpdated": "2026-12-18T17:37:31Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@justliftbruv/video/7720401255398509863?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6aff12ef4d2386b60f787838",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oAcff5FbIiQXVD9DFYrwkBBBJIX2mTWPQEziQB~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_7a26e796&x-expires=1797699600&x-signature=JWK2Ev3hUOJDRM5njpc%2FUpHcLFI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
      {
       "_id": "6b242a1c6da358a713821560",
       "latePostId": "6b22dc96b4bdfb53ff95c361",
@@ -1800,17 +2018,17 @@
       "analytics": {
        "impressions": 0,
        "reach": 0,
-       "likes": 6,
-       "comments": 0,
-       "shares": 0,
-       "saves": 1,
+       "likes": 18,
+       "comments": 1,
+       "shares": 1,
+       "saves": 2,
        "clicks": 0,
-       "views": 397,
+       "views": 1139,
        "follows": 0,
-       "igReelsAvgWatchTime": 9740,
-       "igReelsVideoViewTotalTime": 3662000,
+       "igReelsAvgWatchTime": 11960,
+       "igReelsVideoViewTotalTime": 13992000,
        "reelsSkipRate": 0,
-       "completionRate": 0.117,
+       "completionRate": 0.1564,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -1823,8 +2041,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 31.267,
-       "engagementRate": 1.76,
-       "lastUpdated": "2026-12-17T22:10:08Z"
+       "engagementRate": 1.93,
+       "lastUpdated": "2026-12-18T17:37:31Z"
       },
       "platforms": [
        {}
@@ -1834,7 +2052,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/o0dEgtgAPIf8pUBWJoYfgSgIengxPDGM0GQDSL~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_49526d02&x-expires=1797616800&x-signature=NMyaRcncC%2B1hQewaXcXui8q2ctQ%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/o0dEgtgAPIf8pUBWJoYfgSgIengxPDGM0GQDSL~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_22bece01&x-expires=1797670800&x-signature=qb66e8vqJeh%2FAuroyaB1QdKIVZA%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
       "mediaType": "video"
      },
      {
@@ -1847,17 +2065,17 @@
       "analytics": {
        "impressions": 0,
        "reach": 0,
-       "likes": 6,
+       "likes": 11,
        "comments": 0,
        "shares": 0,
-       "saves": 2,
+       "saves": 4,
        "clicks": 0,
-       "views": 437,
-       "follows": 1,
-       "igReelsAvgWatchTime": 8690,
-       "igReelsVideoViewTotalTime": 3977000,
+       "views": 703,
+       "follows": 2,
+       "igReelsAvgWatchTime": 9670,
+       "igReelsVideoViewTotalTime": 7144000,
        "reelsSkipRate": 0,
-       "completionRate": 0.1048,
+       "completionRate": 0.1231,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -1870,8 +2088,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 26.355,
-       "engagementRate": 1.83,
-       "lastUpdated": "2026-12-17T22:10:08Z"
+       "engagementRate": 2.13,
+       "lastUpdated": "2026-12-18T17:37:31Z"
       },
       "platforms": [
        {}
@@ -1881,7 +2099,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/o8gvBpMXhjBIA0ZTQ3caziI2SFYy6iIaBP4J1~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_63d84c01&x-expires=1797602400&x-signature=Xqm%2F2bkQ9F5tyOVcOlebZB6Sa5I%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&id",
+      "thumbnailUrl": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/o8gvBpMXhjBIA0ZTQ3caziI2SFYy6iIaBP4J1~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_bf6a2b91&x-expires=1797699600&x-signature=Zg1OfKPORzeAVu%2BAGnoBOFM%2FCwk%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&",
       "mediaType": "video"
      },
      {
@@ -1893,18 +2111,18 @@
       "status": "published",
       "analytics": {
        "impressions": 0,
-       "reach": 0,
+       "reach": 496,
        "likes": 14,
        "comments": 0,
        "shares": 0,
        "saves": 4,
        "clicks": 0,
-       "views": 648,
+       "views": 653,
        "follows": 0,
-       "igReelsAvgWatchTime": 9900,
-       "igReelsVideoViewTotalTime": 7365000,
+       "igReelsAvgWatchTime": 9870,
+       "igReelsVideoViewTotalTime": 7395000,
        "reelsSkipRate": 0,
-       "completionRate": 0.1183,
+       "completionRate": 0.1175,
        "profileViews": 0,
        "websiteClicks": 0,
        "impressionSources": {},
@@ -1917,8 +2135,8 @@
        "totalLikes": null,
        "totalComments": null,
        "videoDurationSeconds": 29.467,
-       "engagementRate": 2.78,
-       "lastUpdated": "2026-12-17T22:10:08Z"
+       "engagementRate": 3.63,
+       "lastUpdated": "2026-12-18T17:37:31Z"
       },
       "platforms": [
        {}
@@ -1928,7 +2146,7 @@
       "isExternal": true,
       "isAd": false,
       "profileId": "6aff12ef4d2386b60f787838",
-      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oI10t2aZXicAMiivZ33Gy5JBJgsNAWIKuIMBK~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_6e5bead3&x-expires=1797631200&x-signature=Z8j25GJ1mXEix8XFLHhkBAv9L9M%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=",
+      "thumbnailUrl": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oI10t2aZXicAMiivZ33Gy5JBJgsNAWIKuIMBK~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_2074448c&x-expires=1797685200&x-signature=DAU39vihG%2BIe1eKJTXdizX4t5kc%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&id",
       "mediaType": "video"
      },
      {
@@ -3204,7 +3422,7 @@
     "pagination": {
      "page": 1,
      "limit": 50,
-     "total": 30,
+     "total": 32,
      "pages": 1
     },
     "accounts": [
@@ -3213,20 +3431,20 @@
       "platform": "tiktok",
       "username": "justliftbruv",
       "displayName": "lift",
-      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=28596fad&x-expires=1797678000&x-signature=ze3jAx5tlO5P4rh4DGx1G60OALg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profilePicture": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=6b64aa92&x-expires=1797760800&x-signature=SLkojaaFvTjz4GTEOSmgyeFHHYA%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6aff12ef4d2386b60f787838",
-      "followersCount": 9469,
-      "followersLastUpdated": "2026-12-17T11:31:26.007Z"
+      "followersCount": 9470,
+      "followersLastUpdated": "2026-12-18T10:09:32.127Z"
      },
      {
       "_id": "6b210fc12f7e36fda9ac2595",
       "platform": "tiktok",
       "username": "justliftballs",
       "displayName": "justliftballs",
-      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=65fd16b3&x-expires=1797696000&x-signature=Qbm272eyHCC8l8NxU6KOJ6OH%2Bks%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/174d6bbcbec9c0288613f45ae4cb2bfa~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=05ef5bd1&x-expires=1797775200&x-signature=Jt5Ej1AQLCb%2FRB%2BM95N6Fo%2BErKE%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useas",
       "profileId": "6aff12ef4d2386b60f787838",
-      "followersCount": 1727,
-      "followersLastUpdated": "2026-12-17T16:06:16.501Z"
+      "followersCount": 1786,
+      "followersLastUpdated": "2026-12-18T14:39:11.926Z"
      }
     ],
     "hasAnalyticsAccess": true
@@ -3240,16 +3458,16 @@
       "platform": "tiktok",
       "username": "justliftbruv",
       "displayName": "lift",
-      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=28596fad&x-expires=1797678000&x-signature=ze3jAx5tlO5P4rh4DGx1G60OALg%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
-      "currentFollowers": 9469,
-      "lastUpdated": "2026-12-17T11:31:26.007Z",
-      "growth": 1682,
-      "growthPercentage": 21.6,
-      "dataPoints": 28,
+      "profilePicture": "https://p19-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/30fa5ba542c2e84bdfe453966cd87eb9~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=6b64aa92&x-expires=1797760800&x-signature=SLkojaaFvTjz4GTEOSmgyeFHHYA%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
+      "currentFollowers": 9470,
+      "lastUpdated": "2026-12-18T10:09:32.127Z",
+      "growth": 1683,
+      "growthPercentage": 21.61,
+      "dataPoints": 29,
       "accountStats": {
        "followingCount": 6,
-       "videoCount": 1,
-       "likesCount": 188204
+       "videoCount": 4,
+       "likesCount": 188233
       }
      }
     ],
@@ -3366,12 +3584,16 @@
       {
        "date": "2026-12-17",
        "followers": 9469
+      },
+      {
+       "date": "2026-12-18",
+       "followers": 9470
       }
      ]
     },
     "dateRange": {
-     "from": "2026-11-17T00:00:00.000Z",
-     "to": "2026-12-17T23:59:59.999Z"
+     "from": "2026-11-18T00:00:00.000Z",
+     "to": "2026-12-18T23:59:59.999Z"
     },
     "granularity": "daily"
    },
@@ -3728,20 +3950,20 @@
       },
       "metrics": {
        "impressions": 0,
-       "reach": 0,
+       "reach": 496,
        "likes": 15,
        "comments": 0,
        "shares": 0,
        "saves": 4,
        "clicks": 0,
-       "views": 769
+       "views": 774
       }
      },
      {
       "date": "2026-12-17",
-      "postCount": 2,
+      "postCount": 3,
       "platforms": {
-       "tiktok": 2
+       "tiktok": 3
       },
       "platformMetrics": {
        "tiktok": {}
@@ -3749,40 +3971,60 @@
       "metrics": {
        "impressions": 0,
        "reach": 0,
-       "likes": 12,
+       "likes": 42,
+       "comments": 2,
+       "shares": 1,
+       "saves": 8,
+       "clicks": 0,
+       "views": 2544
+      }
+     },
+     {
+      "date": "2026-12-18",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 4,
        "comments": 0,
        "shares": 0,
-       "saves": 3,
+       "saves": 0,
        "clicks": 0,
-       "views": 834
+       "views": 354
       }
      }
     ],
     "platformBreakdown": [
      {
       "platform": "tiktok",
-      "postCount": 65,
+      "postCount": 67,
       "impressions": 0,
-      "reach": 77883,
-      "likes": 2218,
-      "comments": 33,
-      "shares": 37,
-      "saves": 251,
+      "reach": 78379,
+      "likes": 2252,
+      "comments": 35,
+      "shares": 38,
+      "saves": 256,
       "clicks": 0,
-      "views": 90778
+      "views": 92847
      }
     ],
     "totals": {
-     "postCount": 65,
+     "postCount": 67,
      "impressions": 0,
-     "reach": 77883,
-     "likes": 2218,
-     "comments": 33,
-     "shares": 37,
-     "saves": 251,
+     "reach": 78379,
+     "likes": 2252,
+     "comments": 35,
+     "shares": 38,
+     "saves": 256,
      "clicks": 0,
-     "views": 90778,
-     "engagement": 2539
+     "views": 92847,
+     "engagement": 2581
     }
    },
    "best_time": {
@@ -3824,12 +4066,6 @@
       "post_count": 1
      },
      {
-      "day_of_week": 3,
-      "hour": 22,
-      "avg_engagement": 48,
-      "post_count": 1
-     },
-     {
       "day_of_week": 2,
       "hour": 6,
       "avg_engagement": 42,
@@ -3858,6 +4094,12 @@
       "hour": 19,
       "avg_engagement": 35,
       "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 22,
+      "avg_engagement": 32,
+      "post_count": 2
      },
      {
       "day_of_week": 4,
@@ -3908,10 +4150,22 @@
       "post_count": 2
      },
      {
+      "day_of_week": 3,
+      "hour": 18,
+      "avg_engagement": 22,
+      "post_count": 1
+     },
+     {
       "day_of_week": 2,
       "hour": 19,
       "avg_engagement": 20.5,
       "post_count": 2
+     },
+     {
+      "day_of_week": 2,
+      "hour": 17,
+      "avg_engagement": 19,
+      "post_count": 1
      },
      {
       "day_of_week": 6,
@@ -3920,20 +4174,14 @@
       "post_count": 1
      },
      {
-      "day_of_week": 2,
+      "day_of_week": 3,
       "hour": 17,
-      "avg_engagement": 19,
+      "avg_engagement": 18,
       "post_count": 1
      },
      {
       "day_of_week": 2,
       "hour": 16,
-      "avg_engagement": 18,
-      "post_count": 1
-     },
-     {
-      "day_of_week": 3,
-      "hour": 17,
       "avg_engagement": 18,
       "post_count": 1
      },
@@ -3944,14 +4192,14 @@
       "post_count": 1
      },
      {
-      "day_of_week": 4,
-      "hour": 17,
+      "day_of_week": 6,
+      "hour": 13,
       "avg_engagement": 16,
       "post_count": 1
      },
      {
-      "day_of_week": 6,
-      "hour": 13,
+      "day_of_week": 4,
+      "hour": 17,
       "avg_engagement": 16,
       "post_count": 1
      },
@@ -3974,6 +4222,12 @@
       "post_count": 1
      },
      {
+      "day_of_week": 3,
+      "hour": 13,
+      "avg_engagement": 15,
+      "post_count": 1
+     },
+     {
       "day_of_week": 4,
       "hour": 15,
       "avg_engagement": 14,
@@ -3983,12 +4237,6 @@
       "day_of_week": 0,
       "hour": 18,
       "avg_engagement": 12,
-      "post_count": 1
-     },
-     {
-      "day_of_week": 3,
-      "hour": 19,
-      "avg_engagement": 11,
       "post_count": 1
      },
      {
@@ -4006,6 +4254,12 @@
      {
       "day_of_week": 6,
       "hour": 17,
+      "avg_engagement": 11,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 19,
       "avg_engagement": 11,
       "post_count": 1
      },
@@ -4040,18 +4294,6 @@
       "post_count": 1
      },
      {
-      "day_of_week": 3,
-      "hour": 13,
-      "avg_engagement": 8,
-      "post_count": 1
-     },
-     {
-      "day_of_week": 3,
-      "hour": 18,
-      "avg_engagement": 7,
-      "post_count": 1
-     },
-     {
       "day_of_week": 0,
       "hour": 19,
       "avg_engagement": 7,
@@ -4068,6 +4310,12 @@
       "hour": 6,
       "avg_engagement": 5,
       "post_count": 2
+     },
+     {
+      "day_of_week": 4,
+      "hour": 13,
+      "avg_engagement": 4,
+      "post_count": 1
      },
      {
       "day_of_week": 1,
@@ -4090,20 +4338,162 @@
    "account_id": "6b2429ac91cb4e20a5a2d80d",
    "analytics": {
     "overview": {
-     "totalPosts": 0,
-     "publishedPosts": 0,
+     "totalPosts": 3,
+     "publishedPosts": 3,
      "scheduledPosts": 0,
-     "lastSync": "2026-12-17T18:44:52.248Z",
+     "lastSync": "2026-12-18T18:13:12.119Z",
      "dataStaleness": {
-      "staleAccountCount": 1,
-      "syncTriggered": true
+      "staleAccountCount": 0,
+      "syncTriggered": false
      }
     },
-    "posts": [],
+    "posts": [
+     {
+      "_id": "6b2577b670102039e52e1d14",
+      "latePostId": "6b24a33cfac1dbecd394a771",
+      "content": "Patrick vs Spongebob – who wins? 👀 #patrick #spongebob #whowins #satisfying #viral #marblerace",
+      "publishedAt": "2026-12-18T16:31:04.000Z",
+      "scheduledFor": "2026-12-18T16:31:04.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 3,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 288,
+       "follows": 0,
+       "igReelsAvgWatchTime": 7010,
+       "igReelsVideoViewTotalTime": 1940000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0217,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 24.934,
+       "engagementRate": 1.04,
+       "lastUpdated": "2026-12-18T18:13:10Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@triangletho/video/7720682469908827431?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oklakFDDMDWESfgfXgCMJ69AIfcITuGERBIKrC~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_9e6fb92e&x-expires=1797703200&x-signature=Ou8CYSzLJ1r%2FZXbVVbbKpaqafLI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b25414dcee8bfd930c48a91",
+      "latePostId": "6b24a281ea6320a0b80b96b3",
+      "content": "Android vs Iphone 💸 guess the winner before the end #android #iphone #whowins #oddlysatisfying #fyp #marblerace",
+      "publishedAt": "2026-12-18T12:03:04.000Z",
+      "scheduledFor": "2026-12-18T12:03:04.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 9,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 779,
+       "follows": 1,
+       "igReelsAvgWatchTime": 8280,
+       "igReelsVideoViewTotalTime": 6661000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0348,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 22.8,
+       "engagementRate": 1.16,
+       "lastUpdated": "2026-12-18T18:13:10Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@triangletho/video/7720613399226354977?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oIwIZIBQQvkgM8SDeltGeGADHxJLD4kgfN2WQb~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_050045e9&x-expires=1797688800&x-signature=6thqwcRwTS6V1qGDSNUr2B%2BpZvA%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b2465ca56014458881f6b6f",
+      "latePostId": "6b244610f69ac689fc91b684",
+      "content": "team Amazon or team Ebay? 👇 #amazon #ebay #whowins #oddlysatisfying #foryou #marblerace",
+      "publishedAt": "2026-12-17T20:34:38.000Z",
+      "scheduledFor": "2026-12-17T20:34:38.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 27,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 843,
+       "follows": 0,
+       "igReelsAvgWatchTime": 7850,
+       "igReelsVideoViewTotalTime": 7106000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0221,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 26.867,
+       "engagementRate": 3.2,
+       "lastUpdated": "2026-12-18T18:13:10Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@triangletho/video/7720374172337098017?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/owX5G9fDMQjfDnWgHjFOpSqIIDuJAE6xFD3eQg~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_c7c8d66e&x-expires=1797674400&x-signature=DqGYaHgoCoq3VcxZBPVdUuCN3NI%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "mediaType": "video"
+     }
+    ],
     "pagination": {
      "page": 1,
      "limit": 50,
-     "total": 0,
+     "total": 3,
      "pages": 1
     },
     "accounts": [
@@ -4112,20 +4502,20 @@
       "platform": "tiktok",
       "username": "triangletho",
       "displayName": "triangletho",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533015315_e37d89cea34fb583_tiktok-avatar--000uwN_HXGRobeIs6weM2Rh5ZzlsOBxgWIU.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/84be513e2c92254f318ea3a255e0391f~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=14ee51f9&x-expires=1797778800&x-signature=xFiGcnmLrqFJQi1lhg7TirwrQjY%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6b24296e60e08f0ac491fc56",
       "followersCount": 7,
-      "followersLastUpdated": "2026-12-17T18:43:35.570Z"
+      "followersLastUpdated": "2026-12-18T15:07:42.089Z"
      },
      {
       "_id": "6b242da16dfbf755fea7536b",
       "platform": "tiktok",
       "username": "cubethat0",
       "displayName": "cubethat",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/bb2b059988efb0ed816fe18b4658c7e2~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=999074bc&x-expires=1797778800&x-signature=T82t7ICtlzya9RmXmF7dq3ggt3E%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6b24296e60e08f0ac491fc56",
       "followersCount": 0,
-      "followersLastUpdated": "2026-12-17T18:44:49.827Z"
+      "followersLastUpdated": "2026-12-18T15:07:48.821Z"
      }
     ],
     "hasAnalyticsAccess": true
@@ -4139,63 +4529,288 @@
       "platform": "tiktok",
       "username": "triangletho",
       "displayName": "triangletho",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533015315_e37d89cea34fb583_tiktok-avatar--000uwN_HXGRobeIs6weM2Rh5ZzlsOBxgWIU.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/84be513e2c92254f318ea3a255e0391f~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=14ee51f9&x-expires=1797778800&x-signature=xFiGcnmLrqFJQi1lhg7TirwrQjY%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "currentFollowers": 7,
-      "lastUpdated": "2026-12-17T18:43:35.570Z",
+      "lastUpdated": "2026-12-18T15:07:42.089Z",
       "growth": 0,
       "growthPercentage": 0,
-      "dataPoints": 0
+      "dataPoints": 1,
+      "accountStats": {
+       "followingCount": 0,
+       "videoCount": 2,
+       "likesCount": 364
+      }
      }
     ],
     "stats": {
-     "6b2429ac91cb4e20a5a2d80d": []
+     "6b2429ac91cb4e20a5a2d80d": [
+      {
+       "date": "2026-12-18",
+       "followers": 7
+      }
+     ]
     },
     "dateRange": {
-     "from": "2026-11-17T00:00:00.000Z",
-     "to": "2026-12-17T23:59:59.999Z"
+     "from": "2026-11-18T00:00:00.000Z",
+     "to": "2026-12-18T23:59:59.999Z"
     },
     "granularity": "daily"
    },
    "daily_metrics": {
-    "dailyData": [],
-    "platformBreakdown": [],
+    "dailyData": [
+     {
+      "date": "2026-12-17",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 27,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 843
+      }
+     },
+     {
+      "date": "2026-12-18",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 12,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 1067
+      }
+     }
+    ],
+    "platformBreakdown": [
+     {
+      "platform": "tiktok",
+      "postCount": 3,
+      "impressions": 0,
+      "reach": 0,
+      "likes": 39,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0,
+      "clicks": 0,
+      "views": 1910
+     }
+    ],
     "totals": {
-     "postCount": 0,
+     "postCount": 3,
      "impressions": 0,
      "reach": 0,
-     "likes": 0,
+     "likes": 39,
      "comments": 0,
      "shares": 0,
      "saves": 0,
      "clicks": 0,
-     "views": 0,
-     "engagement": 0
+     "views": 1910,
+     "engagement": 39
     }
    },
    "best_time": {
-    "slots": []
+    "slots": [
+     {
+      "day_of_week": 3,
+      "hour": 20,
+      "avg_engagement": 27,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 12,
+      "avg_engagement": 9,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 16,
+      "avg_engagement": 3,
+      "post_count": 1
+     }
+    ]
    }
   },
   "cubethat": {
    "bot": "cubethat",
-   "format": "$2 -> $4 billion merge",
+   "format": "STRENGTH vs NUMBERS duel (1 ball xN vs swarm +N, since 18.12.; before: $2 -> $4 billion merge)",
    "account_id": "6b242da16dfbf755fea7536b",
    "analytics": {
     "overview": {
-     "totalPosts": 0,
-     "publishedPosts": 0,
+     "totalPosts": 3,
+     "publishedPosts": 3,
      "scheduledPosts": 0,
-     "lastSync": "2026-12-17T18:44:52.248Z",
+     "lastSync": "2026-12-18T18:13:12.119Z",
      "dataStaleness": {
-      "staleAccountCount": 1,
-      "syncTriggered": true
+      "staleAccountCount": 0,
+      "syncTriggered": false
      }
     },
-    "posts": [],
+    "posts": [
+     {
+      "_id": "6b2577b57361289061a52878",
+      "latePostId": "6b2555c69e7344edfc83b65f",
+      "content": "×3 vs +200 … guess the winner 🏆 #whowins #satisfying #simulation #foryou #exponential",
+      "publishedAt": "2026-12-18T15:53:38.000Z",
+      "scheduledFor": "2026-12-18T15:53:38.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 6,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 437,
+       "follows": 1,
+       "igReelsAvgWatchTime": 11260,
+       "igReelsVideoViewTotalTime": 4728000,
+       "reelsSkipRate": 0,
+       "completionRate": 0.0714,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 32.067,
+       "engagementRate": 1.6,
+       "lastUpdated": "2026-12-18T18:13:08Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@cubethat0/video/7720672849635134753?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oAfBIwc6YfFNYRglOqBoIoXVQCFxDrEVJWDmCE~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_9eb5f39f&x-expires=1797703200&x-signature=aabBHIcghWmKBmoWFrhfHZd%2FNSg%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&i",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b25414b8b9379e1694daba9",
+      "latePostId": "6b253a3de35188e2a8ac98f7",
+      "content": "×3 vs +100 … guess the winner 🏆 #whowins #satisfying #simulation #foryou #exponential",
+      "publishedAt": "2026-12-18T13:55:48.000Z",
+      "scheduledFor": "2026-12-18T13:55:48.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 0,
+       "follows": 0,
+       "igReelsAvgWatchTime": 0,
+       "igReelsVideoViewTotalTime": 0,
+       "reelsSkipRate": 0,
+       "completionRate": 0,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 61.905,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T14:20:59Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@cubethat0/video/7720642466998717729?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/oYDvHrTB2ltEwDFBbzICHqEmaOQfIlflXQJI3D~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_b4872546&x-expires=1797688800&x-signature=mWSteMmkS2j5SG2jFBkiWlnQTSs%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc",
+      "mediaType": "video"
+     },
+     {
+      "_id": "6b2465ca56014458881f6b70",
+      "latePostId": "6b244713f69ac689fc91b8ba",
+      "content": "from an apple to $4 billion 🍎➡️💰 #money #satisfying #asmr #viral #billionaire #merge",
+      "publishedAt": "2026-12-17T20:38:38.000Z",
+      "scheduledFor": "2026-12-17T20:38:38.000Z",
+      "status": "published",
+      "analytics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 0,
+       "follows": 0,
+       "igReelsAvgWatchTime": 7220,
+       "igReelsVideoViewTotalTime": 79000,
+       "reelsSkipRate": 0,
+       "completionRate": 0,
+       "profileViews": 0,
+       "websiteClicks": 0,
+       "impressionSources": {},
+       "audienceTypes": {},
+       "audienceCountries": {},
+       "retentionCurve": {},
+       "replays": 0,
+       "reposts": 0,
+       "totalViews": null,
+       "totalLikes": null,
+       "totalComments": null,
+       "videoDurationSeconds": 30.3,
+       "engagementRate": 0,
+       "lastUpdated": "2026-12-18T14:20:59Z"
+      },
+      "platforms": [
+       {}
+      ],
+      "platform": "tiktok",
+      "platformPostUrl": "https://www.tiktok.com/@cubethat0/video/7720375206178475303?utm_campaign=tt4d_open_api&utm_source=7608030276714774544",
+      "isExternal": true,
+      "isAd": false,
+      "profileId": "6b24296e60e08f0ac491fc56",
+      "thumbnailUrl": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-p-4864-euttp/ooRPMZUhIigkl4GsZEIiGBTIABaS0m5BvHxy4~tplv-tiktokx-cropcenter-q:300:400:q70.jpeg?dr=9232&refresh_token=v3_91c5f5ce&x-expires=1797674400&x-signature=MwNdgNW1DBfDUMC1zAcv3CLCdeY%3D&t=bacd0480&ps=933b5bde&shp=d05b14bd&shcp=8aecc5ac&idc=",
+      "mediaType": "video"
+     }
+    ],
     "pagination": {
      "page": 1,
      "limit": 50,
-     "total": 0,
+     "total": 3,
      "pages": 1
     },
     "accounts": [
@@ -4204,20 +4819,20 @@
       "platform": "tiktok",
       "username": "triangletho",
       "displayName": "triangletho",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533015315_e37d89cea34fb583_tiktok-avatar--000uwN_HXGRobeIs6weM2Rh5ZzlsOBxgWIU.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/84be513e2c92254f318ea3a255e0391f~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=14ee51f9&x-expires=1797778800&x-signature=xFiGcnmLrqFJQi1lhg7TirwrQjY%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6b24296e60e08f0ac491fc56",
       "followersCount": 7,
-      "followersLastUpdated": "2026-12-17T18:43:35.570Z"
+      "followersLastUpdated": "2026-12-18T15:07:42.089Z"
      },
      {
       "_id": "6b242da16dfbf755fea7536b",
       "platform": "tiktok",
       "username": "cubethat0",
       "displayName": "cubethat",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/bb2b059988efb0ed816fe18b4658c7e2~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=999074bc&x-expires=1797778800&x-signature=T82t7ICtlzya9RmXmF7dq3ggt3E%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6b24296e60e08f0ac491fc56",
       "followersCount": 0,
-      "followersLastUpdated": "2026-12-17T18:44:49.827Z"
+      "followersLastUpdated": "2026-12-18T15:07:48.821Z"
      }
     ],
     "hasAnalyticsAccess": true
@@ -4231,41 +4846,124 @@
       "platform": "tiktok",
       "username": "cubethat0",
       "displayName": "cubethat",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797533089596_def8e7378a1f887a_tiktok-avatar--000YpCEPXwj4gqXnVwRp3xoBoJAkf7RNI3_.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/bb2b059988efb0ed816fe18b4658c7e2~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=999074bc&x-expires=1797778800&x-signature=T82t7ICtlzya9RmXmF7dq3ggt3E%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "currentFollowers": 0,
-      "lastUpdated": "2026-12-17T18:44:49.827Z",
+      "lastUpdated": "2026-12-18T15:07:48.821Z",
       "growth": 0,
       "growthPercentage": 0,
-      "dataPoints": 0
+      "dataPoints": 1,
+      "accountStats": {
+       "followingCount": 0,
+       "videoCount": 1,
+       "likesCount": 0
+      }
      }
     ],
     "stats": {
-     "6b242da16dfbf755fea7536b": []
+     "6b242da16dfbf755fea7536b": [
+      {
+       "date": "2026-12-18",
+       "followers": 0
+      }
+     ]
     },
     "dateRange": {
-     "from": "2026-11-17T00:00:00.000Z",
-     "to": "2026-12-17T23:59:59.999Z"
+     "from": "2026-11-18T00:00:00.000Z",
+     "to": "2026-12-18T23:59:59.999Z"
     },
     "granularity": "daily"
    },
    "daily_metrics": {
-    "dailyData": [],
-    "platformBreakdown": [],
+    "dailyData": [
+     {
+      "date": "2026-12-17",
+      "postCount": 1,
+      "platforms": {
+       "tiktok": 1
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 0,
+       "comments": 0,
+       "shares": 0,
+       "saves": 0,
+       "clicks": 0,
+       "views": 0
+      }
+     },
+     {
+      "date": "2026-12-18",
+      "postCount": 2,
+      "platforms": {
+       "tiktok": 2
+      },
+      "platformMetrics": {
+       "tiktok": {}
+      },
+      "metrics": {
+       "impressions": 0,
+       "reach": 0,
+       "likes": 6,
+       "comments": 0,
+       "shares": 0,
+       "saves": 1,
+       "clicks": 0,
+       "views": 437
+      }
+     }
+    ],
+    "platformBreakdown": [
+     {
+      "platform": "tiktok",
+      "postCount": 3,
+      "impressions": 0,
+      "reach": 0,
+      "likes": 6,
+      "comments": 0,
+      "shares": 0,
+      "saves": 1,
+      "clicks": 0,
+      "views": 437
+     }
+    ],
     "totals": {
-     "postCount": 0,
+     "postCount": 3,
      "impressions": 0,
      "reach": 0,
-     "likes": 0,
+     "likes": 6,
      "comments": 0,
      "shares": 0,
-     "saves": 0,
+     "saves": 1,
      "clicks": 0,
-     "views": 0,
-     "engagement": 0
+     "views": 437,
+     "engagement": 7
     }
    },
    "best_time": {
-    "slots": []
+    "slots": [
+     {
+      "day_of_week": 4,
+      "hour": 15,
+      "avg_engagement": 7,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 3,
+      "hour": 20,
+      "avg_engagement": 0,
+      "post_count": 1
+     },
+     {
+      "day_of_week": 4,
+      "hour": 13,
+      "avg_engagement": 0,
+      "post_count": 1
+     }
+    ]
    }
   },
   "letballout": {
@@ -4279,8 +4977,8 @@
      "scheduledPosts": 0,
      "lastSync": "2026-12-17T21:36:29.545Z",
      "dataStaleness": {
-      "staleAccountCount": 0,
-      "syncTriggered": false
+      "staleAccountCount": 1,
+      "syncTriggered": true
      }
     },
     "posts": [],
@@ -4296,20 +4994,20 @@
       "platform": "tiktok",
       "username": "letballout",
       "displayName": "letballout",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543386194_6207783a7ea39044_tiktok-avatar--000308IyK_EHnXL6IySBl3IesdW3cVuYlAn.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/80312bbc75b7ff69ba69da89cdb2e4cf~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=3ed75749&x-expires=1797778800&x-signature=yxu4zZopKwbB6oJsJkV9lnLaSM4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6b2454651aa410b21045edd8",
       "followersCount": 0,
-      "followersLastUpdated": "2026-12-17T21:36:26.406Z"
+      "followersLastUpdated": "2026-12-18T15:09:11.552Z"
      },
      {
       "_id": "6b2454e4f7d9d941e59bc7eb",
       "platform": "tiktok",
       "username": "justproductslift",
       "displayName": "oceanball",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543140676_0a5bf0f5a537e2fa_tiktok-avatar--000cT-63gBaehLkt1thmL7GYc1Q9aVgPQuF.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/4624ed0cc95106362f37cdd9e3b40ed6~tplv-tiktokx-cropcenter:168:168.jpeg?dr=14577&refresh_token=70bd368a&x-expires=1797778800&x-signature=2yDa70yqi2%2Frwd8FYkRuAsDvrf4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=my3",
       "profileId": "6b2454651aa410b21045edd8",
       "followersCount": 0,
-      "followersLastUpdated": "2026-12-17T21:32:20.858Z"
+      "followersLastUpdated": "2026-12-18T15:08:56.323Z"
      }
     ],
     "hasAnalyticsAccess": true
@@ -4323,20 +5021,30 @@
       "platform": "tiktok",
       "username": "letballout",
       "displayName": "letballout",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543386194_6207783a7ea39044_tiktok-avatar--000308IyK_EHnXL6IySBl3IesdW3cVuYlAn.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/80312bbc75b7ff69ba69da89cdb2e4cf~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=3ed75749&x-expires=1797778800&x-signature=yxu4zZopKwbB6oJsJkV9lnLaSM4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "currentFollowers": 0,
-      "lastUpdated": "2026-12-17T21:36:26.406Z",
+      "lastUpdated": "2026-12-18T15:09:11.552Z",
       "growth": 0,
       "growthPercentage": 0,
-      "dataPoints": 0
+      "dataPoints": 1,
+      "accountStats": {
+       "followingCount": 0,
+       "videoCount": 3,
+       "likesCount": 0
+      }
      }
     ],
     "stats": {
-     "6b2455da3b352e8cb34868e3": []
+     "6b2455da3b352e8cb34868e3": [
+      {
+       "date": "2026-12-18",
+       "followers": 0
+      }
+     ]
     },
     "dateRange": {
-     "from": "2026-11-17T00:00:00.000Z",
-     "to": "2026-12-17T23:59:59.999Z"
+     "from": "2026-11-18T00:00:00.000Z",
+     "to": "2026-12-18T23:59:59.999Z"
     },
     "granularity": "daily"
    },
@@ -4371,8 +5079,8 @@
      "scheduledPosts": 0,
      "lastSync": "2026-12-17T21:36:29.545Z",
      "dataStaleness": {
-      "staleAccountCount": 0,
-      "syncTriggered": false
+      "staleAccountCount": 1,
+      "syncTriggered": true
      }
     },
     "posts": [],
@@ -4388,20 +5096,20 @@
       "platform": "tiktok",
       "username": "letballout",
       "displayName": "letballout",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543386194_6207783a7ea39044_tiktok-avatar--000308IyK_EHnXL6IySBl3IesdW3cVuYlAn.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn-eu.com/tos-useast2a-avt-0068-euttp/80312bbc75b7ff69ba69da89cdb2e4cf~tplv-tiktokx-cropcenter:168:168.jpeg?dr=10397&refresh_token=3ed75749&x-expires=1797778800&x-signature=yxu4zZopKwbB6oJsJkV9lnLaSM4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=useast2b",
       "profileId": "6b2454651aa410b21045edd8",
       "followersCount": 0,
-      "followersLastUpdated": "2026-12-17T21:36:26.406Z"
+      "followersLastUpdated": "2026-12-18T15:09:11.552Z"
      },
      {
       "_id": "6b2454e4f7d9d941e59bc7eb",
       "platform": "tiktok",
       "username": "justproductslift",
       "displayName": "oceanball",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543140676_0a5bf0f5a537e2fa_tiktok-avatar--000cT-63gBaehLkt1thmL7GYc1Q9aVgPQuF.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/4624ed0cc95106362f37cdd9e3b40ed6~tplv-tiktokx-cropcenter:168:168.jpeg?dr=14577&refresh_token=70bd368a&x-expires=1797778800&x-signature=2yDa70yqi2%2Frwd8FYkRuAsDvrf4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=my3",
       "profileId": "6b2454651aa410b21045edd8",
       "followersCount": 0,
-      "followersLastUpdated": "2026-12-17T21:32:20.858Z"
+      "followersLastUpdated": "2026-12-18T15:08:56.323Z"
      }
     ],
     "hasAnalyticsAccess": true
@@ -4415,20 +5123,30 @@
       "platform": "tiktok",
       "username": "justproductslift",
       "displayName": "oceanball",
-      "profilePicture": "https://media.zernio.com/media/tiktok-avatars/1797543140676_0a5bf0f5a537e2fa_tiktok-avatar--000cT-63gBaehLkt1thmL7GYc1Q9aVgPQuF.jpg",
+      "profilePicture": "https://p16-common-sign.tiktokcdn.com/tos-alisg-avt-0068/4624ed0cc95106362f37cdd9e3b40ed6~tplv-tiktokx-cropcenter:168:168.jpeg?dr=14577&refresh_token=70bd368a&x-expires=1797778800&x-signature=2yDa70yqi2%2Frwd8FYkRuAsDvrf4%3D&t=4d5b0474&ps=13740610&shp=a5d48078&shcp=8aecc5ac&idc=my3",
       "currentFollowers": 0,
-      "lastUpdated": "2026-12-17T21:32:20.858Z",
+      "lastUpdated": "2026-12-18T15:08:56.323Z",
       "growth": 0,
       "growthPercentage": 0,
-      "dataPoints": 0
+      "dataPoints": 1,
+      "accountStats": {
+       "followingCount": 0,
+       "videoCount": 3,
+       "likesCount": 389
+      }
      }
     ],
     "stats": {
-     "6b2454e4f7d9d941e59bc7eb": []
+     "6b2454e4f7d9d941e59bc7eb": [
+      {
+       "date": "2026-12-18",
+       "followers": 0
+      }
+     ]
     },
     "dateRange": {
-     "from": "2026-11-17T00:00:00.000Z",
-     "to": "2026-12-17T23:59:59.999Z"
+     "from": "2026-11-18T00:00:00.000Z",
+     "to": "2026-12-18T23:59:59.999Z"
     },
     "granularity": "daily"
    },
@@ -4484,6 +5202,22 @@
       ]
      },
      "failed": []
+    },
+    {
+     "day": "2026-12-19",
+     "songs": {
+      "balls": [
+       "s0010",
+       "s0011",
+       "s0012"
+      ],
+      "bruv": [
+       "s0010",
+       "s0011",
+       "s0012"
+      ]
+     },
+     "failed": []
     }
    ],
    "times": [
@@ -4503,9 +5237,9 @@
     "s0007": "Faded (Slowed Remix)",
     "s0008": "Closer (feat. Halsey)",
     "s0009": "All I Want for Christmas Is You",
-    "s0010": "ssstik.io_1797357760816.mp3",
-    "s0011": "ssstik.io_1797357967038.mp3",
-    "s0012": "ssstik.io_1797358004437.mp3",
+    "s0010": "Living Next Door to Alice (Remastered)",
+    "s0011": "Starboy (feat. Daft Punk)",
+    "s0012": "Another Love",
     "s0013": "ssstik.io_1797358034488.mp3",
     "s0014": "ssstik.io_1797358066460.mp3",
     "s0015": "ssstik.io_1797358123013.mp3",
@@ -4595,6 +5329,14 @@
      "matches": [
       42
      ]
+    },
+    {
+     "day": "2026-12-18",
+     "matches": [
+      2,
+      53,
+      5
+     ]
     }
    ]
   },
@@ -4611,6 +5353,29 @@
      "matches": [
       1
      ]
+    },
+    {
+     "day": "2026-12-18",
+     "matches": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "day": "2026-12-18-catchup",
+     "matches": [
+      5,
+      6,
+      7
+     ]
+    },
+    {
+     "day": "2026-12-18-catchup",
+     "matches": [
+      8,
+      9
+     ]
     }
    ]
   },
@@ -4619,6 +5384,10 @@
     {
      "day": "2026-12-17-now",
      "pos": 1
+    },
+    {
+     "day": "2026-12-18",
+     "pos": 4
     }
    ]
   },
@@ -4627,17 +5396,17 @@
   "ballbot2_times": "11:30 15:30 19:30"
  },
  "server": {
-  "timers": "Fri 2026-12-18 01:00:00 CET 1h 15min -                                      - ballbot2-daily.timer         ballbot2-daily.service\nFri 2026-12-18 04:00:00 CET 4h 15min -                                      - battlebot-daily.timer        battlebot-daily.service\nFri 2026-12-18 05:00:00 CET 5h 15min -                                      - cubebot-daily.timer          cubebot-daily.service\nFri 2026-12-18 19:00:00 CET      19h Thu 2026-12-17 19:00:16 CET 4h 43min ago ballbot-daily.timer          ballbot-daily.service\nFri 2026-12-18 20:40:00 CET      20h -                                      - stats-push.timer             stats-push.service\n",
-  "last_results": "ballbot-daily: success Thu 2026-12-17 19:28:23 CET 0 \nballbot2-daily: success  0 \nbattlebot-daily: success  0 \ncubebot-daily: success  0 \nstats-push: success  0 \ncontrol-agent: success  0 \n",
+  "timers": "Fri 2026-12-18 20:45:00 CET  4min 5s Fri 2026-12-18 20:30:36 CET    10min ago control-agent.timer          control-agent.service\nSat 2026-12-19 01:00:00 CET 4h 19min Fri 2026-12-18 01:00:16 CET      19h ago ballbot2-daily.timer         ballbot2-daily.service\nSat 2026-12-19 04:00:00 CET       7h Fri 2026-12-18 04:00:36 CET      16h ago battlebot-daily.timer        battlebot-daily.service\nSat 2026-12-19 05:00:00 CET       8h Fri 2026-12-18 05:00:26 CET      15h ago cubebot-daily.timer          cubebot-daily.service\nSat 2026-12-19 19:00:00 CET      22h Fri 2026-12-18 19:00:35 CET 1h 40min ago ballbot-daily.timer          ballbot-daily.service\n-                                  - Fri 2026-12-18 20:40:42 CET      12s ago stats-push.timer             stats-push.service\n",
+  "last_results": "ballbot-daily: success Fri 2026-12-18 19:54:21 CET 0 \nballbot2-daily: success Fri 2026-12-18 01:53:09 CET 0 \nbattlebot-daily: success Fri 2026-12-18 04:10:04 CET 0 \ncubebot-daily: success Fri 2026-12-18 05:10:31 CET 0 \nstats-push: success  0 \ncontrol-agent: success Fri 2026-12-18 20:30:38 CET 0 \n",
   "telegram_bot": "active\n",
   "logs": {
-   "ballbot": "2026-12-17 19:19:58,579 INFO bot started\n2026-12-17 19:23:55,219 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 19:28:22,478 WARNING Aiohttp retry client was not closed\n2026-12-17 19:28:22,479 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f235896dd30>\n2026-12-17 19:28:22,479 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f23589f8250>, 175477.524398848)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f235896dfd0>\n2026-12-17 19:28:22,480 WARNING Aiohttp retry client was not closed\n2026-12-17 19:28:22,480 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f2358110190>\n2026-12-17 19:28:22,480 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f23589fad50>, 175832.839372525)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f2358110410>\n2026-12-17 19:28:22,481 WARNING Aiohttp retry client was not closed\n2026-12-17 19:28:22,482 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f2358110910>\n2026-12-17 19:28:22,482 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f23589fb250>, 176149.856912038)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f2358110b90>\n2026-12-17 20:10:12,235 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 20:41:57,233 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 22:03:23,223 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 22:04:21,000 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-17 23:19:37,715 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n",
-   "battle_cube": "2026-12-17 20:49:37,740 /srv/battlebot/out/2026-12-17-now/1_triangletho.mp4 in 257s: {'seed': 9784047, 'end': 23.3, 'ks': [6, 7], 'changes': 3, 'winner': 'CHARIZARD'}\n2026-12-17 21:15:37,240 /srv/battlebot/out/2026-12-17-now/1_triangletho.mp4 in 237s: {'seed': 9784047, 'end': 23.3, 'ks': [6, 7], 'changes': 3, 'winner': 'XBOX'}\n2026-12-17 21:20:43,350 /srv/battlebot/out/cube_2026-12-17-now/1_cubethat.mp4 in 293s: {'final_t': 27.57, 'length': 30.37, 'spawned': 36, 'seed': 457031}\n2026-12-17 21:29:12,540 /srv/battlebot/out/2026-12-17-now/1_triangletho.mp4 in 222s: {'seed': 9784047, 'end': 23.3, 'ks': [6, 7], 'changes': 3, 'winner': 'EBAY'}\n2026-12-17 21:33:25,709 /srv/battlebot/out/cube_2026-12-17-now/1_cubethat.mp4 in 241s: {'final_t': 27.49, 'length': 30.29, 'spawned': 36, 'seed': 457000}\n",
+   "ballbot": "connector: <aiohttp.connector.TCPConnector object at 0x7f1ff5065d30>\n2026-12-18 19:09:49,772 INFO Recognizer created with segment_duration_seconds = 12\n2026-12-18 19:09:49,774 INFO using xing header for duration\n2026-12-18 19:09:50,185 INFO balls song s0011 ok in 278s\n2026-12-18 19:10:48,387 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n2026-12-18 19:16:54,526 INFO Recognizer created with segment_duration_seconds = 12\n2026-12-18 19:16:54,527 INFO using xing header for duration\n2026-12-18 19:16:54,943 INFO balls song s0012 ok in 425s\n2026-12-18 19:27:21,476 WARNING Aiohttp retry client was not closed\n2026-12-18 19:27:21,477 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f1ff410c550>\n2026-12-18 19:27:21,478 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f1ff50f93d0>, 262106.437127617)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f1ff410c7d0>\n2026-12-18 19:27:21,479 WARNING Aiohttp retry client was not closed\n2026-12-18 19:27:21,479 ERROR Unclosed client session\nclient_session: <aiohttp.client.ClientSession object at 0x7f1ff410ccd0>\n2026-12-18 19:27:21,479 ERROR Unclosed connector\nconnections: ['deque([(<aiohttp.client_proto.ResponseHandler object at 0x7f1ff50f99d0>, 262531.195378821)])']\nconnector: <aiohttp.connector.TCPConnector object at 0x7f1ff410cf50>\n2026-12-18 19:31:28,301 INFO bruv song s0010 ok in 247s\n2026-12-18 19:35:54,459 INFO bruv song s0011 ok in 266s\n2026-12-18 19:42:47,304 INFO bruv song s0012 ok in 413s\n2026-12-18 20:00:09,836 INFO bot started\n2026-12-18 20:19:31,454 WARNING poll: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))\n",
+   "battle_cube": "/1_triangletho.mp4 in 222s: {'seed': 9784047, 'end': 23.3, 'ks': [6, 7], 'changes': 3, 'winner': 'EBAY'}\n2026-12-17 21:33:25,709 /srv/battlebot/out/cube_2026-12-17-now/1_cubethat.mp4 in 241s: {'final_t': 27.49, 'length': 30.29, 'spawned': 36, 'seed': 457000}\n2026-12-18 04:03:30,826 /srv/battlebot/out/2026-12-18/1_triangletho.mp4 in 171s: {'seed': 48951043, 'end': 19.2, 'ks': [8, 6], 'changes': 2, 'winner': 'ANDROID'}\n2026-12-18 04:06:37,730 /srv/battlebot/out/2026-12-18/2_triangletho.mp4 in 178s: {'seed': 91572040, 'end': 21.3, 'ks': [5, 9], 'changes': 2, 'winner': 'SPONGEBOB'}\n2026-12-18 04:09:54,045 /srv/battlebot/out/2026-12-18/3_triangletho.mp4 in 187s: {'seed': 63317057, 'end': 24.5, 'ks': [7, 6], 'changes': 2, 'winner': 'ADIDAS'}\n2026-12-18 05:03:50,470 /srv/battlebot/out/cube_2026-12-18/1_cubethat.mp4 in 202s: {'final_t': 27.72, 'length': 30.52, 'spawned': 36, 'seed': 679001}\n2026-12-18 05:07:10,709 /srv/battlebot/out/cube_2026-12-18/2_cubethat.mp4 in 189s: {'final_t': 26.64, 'length': 29.44, 'spawned': 34, 'seed': 628004}\n2026-12-18 05:10:20,661 /srv/battlebot/out/cube_2026-12-18/3_cubethat.mp4 in 180s: {'final_t': 27.56, 'length': 30.36, 'spawned': 35, 'seed': 436000}\n2026-12-18 14:50:55,182 /srv/battlebot/out/cube_2026-12-18-catchup/1_cubethat.mp4 in 343s: {'seed': 93568, 'L': 8, 'm': 3, 'a': 100, 'color': 'orange', 'winner': 'ball', 'finish': 58.6, 'length': 61.9, 'hp': [4, 16, 69, 285, 1110, 4180, 15200, 54100], 'hook': '1 BALL vs AN ARMY', 'dtL': 0.58, 'Tr': 0.561}\n2026-12-18 14:57:21,213 /srv/battlebot/out/cube_2026-12-18-catchup/2_cubethat.mp4 in 366s: {'seed': 94620, 'L': 8, 'm': 3, 'a': 250, 'color': 'pink', 'winner': 'swarm', 'finish': 58.6, 'length': 61.9, 'hp': [5, 23, 93, 343, 1210, 4160, 14000, 46700], 'hook': 'EXPONENTIAL vs LINEAR', 'dtL': 0.575, 'Tr': 1.209}\n2026-12-18 15:03:25,834 /srv/battlebot/out/cube_2026-12-18-catchup/3_cubethat.mp4 in 345s: {'seed': 20880, 'L': 8, 'm': 3, 'a': 100, 'color': 'violet', 'winner': 'ball', 'finish': 58.6, 'length': 61.9, 'hp': [3, 19, 81, 312, 1140, 3990, 13700, 46200], 'hook': 'EXPONENTIAL vs LINEAR', 'dtL': 0.598, 'Tr': 0.624}\n2026-12-18 15:03:49,724 verify 6b253a3de35188e2a8ac98f7: published [] https://www.tiktok.com/@cubethat0/video/7720642466998717729\n2026-12-18 16:48:23,721 /srv/battlebot/out/cube_2026-12-18-catchup/1_cubethat.mp4 in 195s: {'seed': 93568, 'L': 8, 'm': 3, 'a': 200, 'color': 'orange', 'winner': 'ball', 'finish': 28.8, 'length': 32.1, 'hp': [2, 11, 45, 162, 560, 1890, 6280, 20600], 'hook': '1 BALL vs AN ARMY', 'dtL': 0.644, 'Tr': 1.211}\n2026-12-18 16:52:31,460 /srv/battlebot/out/cube_2026-12-18-catchup/2_cubethat.mp4 in 235s: {'seed': 94620, 'L': 8, 'm': 3, 'a': 200, 'color': 'pink', 'winner': 'swarm', 'finish': 34.3, 'length': 37.6, 'hp': [2, 10, 44, 177, 673, 2460, 8760, 30500], 'hook': 'EXPONENTIAL vs LINEAR', 'dtL': 0.607, 'Tr': 0.91}\n2026-12-18 16:56:00,219 verify 6b2555c69e7344edfc83b65f: published [] https://www.tiktok.com/@cubethat0/video/7720672849635134753\n",
    "ballbot2": ""
   },
   "disk": "/dev/vda4        62G   11G   49G  18% /\n",
-  "memory": "               total        used        free      shared  buff/cache   available\nMem:            3921        1265         813           0        2110        2656\n",
-  "uptime": " 23:44:08 up 2 days,  5:22,  3 users,  load average: 5.44, 4.99, 4.08\n",
-  "code_version": "be3a8b8 Fernbedienung: control_agent (nur erlaubte, freigegebene Aktionen über control/queue.json), statsrepo-Modul, Server-Bericht in der Statistik, CONTROL.md Thu Dec 17 23:41:21 2026 +0100\n"
+  "memory": "               total        used        free      shared  buff/cache   available\nMem:            3921         449        1777           0        1983        3472\n",
+  "uptime": " 20:40:55 up 3 days,  2:19,  0 users,  load average: 0.00, 0.00, 0.17\n",
+  "code_version": "caf319c Telegram-Vorschau nie mehr verzerrt: sendVideo mit Breite/Höhe/Dauer + 9:16-Vorschaubild in allen Bots, setsar=1 in Vorschau und TikTok-Export Fri Dec 18 19:36:48 2026 +0100\n"
  }
 }
