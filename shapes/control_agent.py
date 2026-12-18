@@ -18,6 +18,9 @@ ENVKEY = {'triangletho': ('battlebot.env', 'BATTLE_TIMES'), 'cubethat': ('battle
 TEST = {'triangletho': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--now']),
         'cubethat': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--cube', '--now']),
         'ballbot2': ('ballbot2.env', ['/opt/ballbot/venv/bin/python', '/opt/ballbot/shapes/ballbot2.py', '--now'])}
+ZACC = {'triangletho': ('battlebot.env', 'BATTLE_ZERNIO_KEY', 'BATTLE_ACCOUNT_ID'), 'cubethat': ('battlebot.env', 'BATTLE_ZERNIO_KEY', 'CUBE_ACCOUNT_ID')}
+CATCHUP = {'triangletho': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--catchup']),
+           'cubethat': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--cube', '--catchup'])}
 LOCKS = ['ballbot/daily.lock', 'battlebot/lock', 'battlebot/cube_lock', 'ballbot2/lock']
 HHMM = re.compile(r'^([01]\d|2[0-3]):[0-5]\d$')
 
@@ -62,6 +65,31 @@ def set_env(fname, key, value):
     tmp = p + '.ctrl'
     with open(tmp, 'w') as f: f.write('\n'.join(lines) + '\n')
     os.chmod(tmp, 0o600); os.replace(tmp, p)
+
+
+def env_of(fname):
+    out = {}
+    for l in open(os.path.join(ETC, fname)):
+        if '=' in l and not l.lstrip().startswith('#'):
+            k, v = l.split('=', 1); out[k.strip()] = v.strip().strip('"').strip("'")
+    return out
+
+
+def zernio(b):
+    """(request function, account id) for a bot's Zernio key - the key never leaves the server"""
+    if b not in ZACC: raise ValueError(f"gibt es nur für {', '.join(ZACC)}")
+    f, kk, ka = ZACC[b]; e = env_of(f); key, acc = e.get(kk, ''), e.get(ka, '')
+    if not key or not acc: raise ValueError(f'{b}: Zernio-Key oder Account-ID fehlt in {f}')
+    def req(method, path, **kw):
+        if DRY and method != 'GET': return {'dry': True}
+        r = requests.request(method, 'https://zernio.com/api/v1' + path, headers={'Authorization': f'Bearer {key}'}, timeout=60, **kw)
+        if r.status_code >= 400: raise RuntimeError(f'Zernio {method} {path.split("?")[0]}: {r.status_code} {r.text[:200]}')
+        try: return r.json()
+        except ValueError: return {}
+    return req, acc
+
+
+def mine(p, acc): return acc in json.dumps(p.get('platforms', ''))
 
 
 def busy():
@@ -131,7 +159,35 @@ def do(job):
         out = run(['git', '-C', '/opt/ballbot', 'pull', '--ff-only']); run(['systemctl', 'restart', 'ballbot-bot.service'])
         return 'Code aktualisiert: ' + out.splitlines()[-1] if out else 'Code aktualisiert'
     if a == 'status': return status()
-    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, fill_bruv, restart_telegram, git_pull, status)")
+    if a == 'posts':                                                     # read only: the account's posts incl. Zernio/TikTok error texts
+        b = bot_of(args); req, acc = zernio(b); seen = {}; errs = []
+        for params in ({'limit': 100}, {'status': 'failed', 'limit': 50}, {'status': 'scheduled', 'limit': 100}):
+            try:
+                for p in req('GET', '/posts', params=params).get('posts', []):
+                    if mine(p, acc): seen[p.get('_id') or p.get('id') or json.dumps(p)[:80]] = {k: v for k, v in p.items() if k not in ('mediaItems',)}
+            except Exception as e: errs.append(str(e)[:150])
+        out = sorted(seen.values(), key=lambda p: str(p.get('scheduledFor') or p.get('createdAt') or ''))
+        os.makedirs(os.path.join(SR.REPO, 'control'), exist_ok=True)
+        json.dump(dict(at=dt.datetime.now().isoformat(timespec='minutes'), errors=errs, posts=out),
+                  open(os.path.join(SR.REPO, 'control', f'posts_{b}.json'), 'w'), indent=1, ensure_ascii=False)
+        cnt = {}
+        for p in out: cnt[str(p.get('status'))] = cnt.get(str(p.get('status')), 0) + 1
+        return f"{b}: {len(out)} Posts bei Zernio ({', '.join(f'{k} {v}' for k, v in cnt.items()) or 'keine'}) → control/posts_{b}.json"
+    if a == 'clear_scheduled':                                           # delete ONLY not-yet-published posts of exactly this account
+        b = bot_of(args); req, acc = zernio(b); gone = skip = 0
+        for p in req('GET', '/posts', params={'status': 'scheduled', 'limit': 100}).get('posts', []):
+            if not mine(p, acc) or p.get('status') not in (None, 'scheduled'): continue
+            if len([x for x in p.get('platforms', []) if isinstance(x, dict)]) > 1: skip += 1; continue
+            req('DELETE', f"/posts/{p.get('_id') or p.get('id')}"); gone += 1
+        return f'{b}: {gone} geplante Posts gelöscht' + (f' ({skip} mit anderen Accounts geteilt, nicht angefasst)' if skip else '')
+    if a == 'catchup':                                                   # 1 video right away + the rest of today's times
+        b = bot_of(args)
+        if b not in CATCHUP: raise ValueError(f"catchup gibt es für {', '.join(CATCHUP)}")
+        env, cmd = CATCHUP[b]; unit = 'claude-catchup-' + re.sub(r'[^a-zA-Z0-9-]', '-', str(job.get('id')))[:40]
+        run(['systemd-run', '--unit', unit, '--collect', f'--property=EnvironmentFile={os.path.join(ETC, env)}'] + cmd)
+        return f'{b}: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)'
+    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, fill_bruv, restart_telegram, git_pull, status, "
+                     f"posts, clear_scheduled, catchup)")
 
 
 def notify(text):

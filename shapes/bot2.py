@@ -5,6 +5,8 @@ Reads (never writes) the ball bot's songs folder and Telegram owner so previews 
    venv/bin/python shapes/bot2.py            nightly run (plans today)
    venv/bin/python shapes/bot2.py --test     render 1 video, post nothing
    venv/bin/python shapes/bot2.py --now      render 1 video and post it in ~5 minutes
+   venv/bin/python shapes/bot2.py --catchup  1 video right away + the rest of today's times (after an outage)
+   --cube = cubethat (CUBE_FORMAT=duel: STRENGTH vs NUMBERS duels, default; merge = the old $2 -> $4 billion videos)
    venv/bin/python shapes/bot2.py --accounts list the TikTok accounts of the Zernio key"""
 import os, sys, json, glob, time, random, hashlib, fcntl, subprocess, datetime as dt, logging
 from zoneinfo import ZoneInfo
@@ -12,7 +14,8 @@ import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 DATA = os.environ.get('BATTLE_DATA', '/srv/battlebot'); os.makedirs(os.path.join(DATA, 'out'), exist_ok=True)
-CUBE = '--cube' in sys.argv                     # cubethat: "$2 -> $4 billion" merge videos
+CUBE = '--cube' in sys.argv                     # cubethat account
+FORMAT = os.environ.get('CUBE_FORMAT', 'duel') if CUBE else 'battle'
 KEY = os.environ.get('BATTLE_ZERNIO_KEY', '')
 ACC = os.environ.get('CUBE_ACCOUNT_ID' if CUBE else 'BATTLE_ACCOUNT_ID', '')
 TIMES = os.environ.get('CUBE_TIMES' if CUBE else 'BATTLE_TIMES', '12:00 16:30 20:30' if CUBE else '13:00 17:30 21:30').split()
@@ -92,7 +95,70 @@ def preview(src):
                     '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst], check=True); return dst
 
 
+def pid_of(r):
+    p = r.get('post', r) if isinstance(r, dict) else {}
+    return (p.get('_id') or p.get('id')) if isinstance(p, dict) else None
+
+
+def errors_of(p):
+    out = []
+    def walk(o):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                if 'error' in k.lower() and isinstance(v, str) and v.strip(): out.append(v.strip()[:200])
+                else: walk(v)
+        elif isinstance(o, list):
+            for v in o: walk(v)
+    walk(p); return out
+
+
+def post_state(pid):
+    j = zr('GET', f'/posts/{pid}'); p = j.get('post', j) if isinstance(j, dict) else {}
+    url = next((x.get('platformPostUrl') or x.get('postUrl') or x.get('url') for x in p.get('platforms', []) if isinstance(x, dict)
+                and (x.get('platformPostUrl') or x.get('postUrl') or x.get('url'))), None)
+    return p.get('status'), errors_of(p), url
+
+
+def check_failed():
+    """warn in Telegram when posts of this account failed in the last 2 days (otherwise nobody notices that nothing shows up)"""
+    if DRY or not ACC: return
+    try: posts = zr('GET', '/posts', params={'status': 'failed', 'limit': 50}).get('posts', [])
+    except Exception as e: log.warning('check_failed: %s', e); return
+    since = (dt.date.today() - dt.timedelta(days=2)).isoformat()
+    bad = [p for p in posts if ACC in json.dumps(p.get('platforms', '')) and str(p.get('scheduledFor') or p.get('createdAt') or '')[:10] >= since]
+    if bad:
+        errs = [e for p in bad for e in errors_of(p)]
+        tg(f'⚠️ {NAME}: {len(bad)} Post(s) der letzten 2 Tage sind bei TikTok fehlgeschlagen.\nFehler: ' + (errs[0] if errs else 'keine Angabe von Zernio'))
+
+
+def verify(checks):
+    """after an immediate post: wait until it went out, then tell Telegram whether TikTok took it (with Zernio's error text if not)"""
+    for when, pid, title in checks:
+        if not pid or DRY: continue
+        wait = (when.replace(tzinfo=TZ) - dt.datetime.now(TZ)).total_seconds() + 180
+        if wait > 0: time.sleep(min(wait, 3600))
+        st, errs, url = None, [], None
+        for i in range(16):
+            try: st, errs, url = post_state(pid)
+            except Exception as e: log.warning('verify: %s', e)
+            if st in ('published', 'failed', 'partial') or errs: break
+            time.sleep(90)
+        log.info('verify %s: %s %s %s', pid, st, errs, url)
+        if st == 'published' and not errs: tg(f'{ICON} {NAME}: ✅ ist live auf TikTok – {title}' + (f'\n{url}' if url else ''))
+        else: tg(f'{ICON} {NAME}: ❌ der Post ist bei TikTok nicht durchgegangen (Status bei Zernio: {st})\n' + ('\n'.join(errs[:3]) or 'Zernio nennt keinen Fehler.'))
+
+
 def tag(name): return '#' + ''.join(c for c in name.lower() if c.isalnum())
+
+
+def caption_duel(res, rnd):
+    m, a = res['m'], res['a']
+    hook = rnd.choice([f'1 ball ×{m} vs an army +{a} – who wins? 👀', 'strength or numbers? pick your side before the end 👇',
+                       f'×{m} vs +{a} … guess the winner 🏆', 'would you bet on the ball or the swarm? 👇',
+                       'exponential vs linear – who reaches the bottom first? ⚡', 'wait for the ending 😳 who did you pick?'])
+    tags = ['#whowins', '#satisfying', rnd.choice(['#oddlysatisfying', '#simulation']), rnd.choice(['#fyp', '#foryou', '#viral']),
+            rnd.choice(['#math', '#exponential', '#physics'])]
+    return hook + '\n' + ' '.join(tags)
 
 
 def caption_cube(cmp, rnd):
@@ -130,17 +196,23 @@ def next_matches(st, n, M):
 
 
 def run(mode='nightly'):
-    import battle, merge
+    import battle, merge, duel
     lk = open(os.path.join(DATA, PFX + 'lock'), 'w')
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: print('läuft schon'); return
     M = json.load(open(os.path.join(HERE, 'matchups.json'))); st = load(); POOL = json.load(open(os.path.join(HERE, 'compare.json')))
-    n = 1 if mode in ('test', 'now') else len(TIMES)
+    now = dt.datetime.now(TZ); day = now.date()
+    if mode in ('test', 'now'): slots = ['now']
+    elif mode == 'catchup':                       # 1 video right away + every slot of today that is still far enough away
+        slots = ['now'] + [x for x in TIMES if dt.datetime.combine(day, dt.time(*map(int, x.split(':'))), TZ) > now + dt.timedelta(minutes=40)]
+    else: slots = list(TIMES)
+    n = len(slots)
+    if mode in ('nightly', 'catchup'): check_failed()
     if CUBE: idx = [st.setdefault('count', 0) + i for i in range(n)]; st['count'] += n if mode != 'test' else 0
     else: idx = next_matches(st, n, M) if mode != 'test' else [random.randrange(len(M))]
     songs = sorted(glob.glob(os.path.join(SONGS, '*.mp3')))
-    day = dt.datetime.now(TZ).date(); tagd = day.isoformat() + ('-' + mode if mode != 'nightly' else '')
-    od = os.path.join(DATA, 'out', PFX + tagd); os.makedirs(od, exist_ok=True); lines = []
+    tagd = day.isoformat() + ('-' + mode if mode != 'nightly' else '')
+    od = os.path.join(DATA, 'out', PFX + tagd); os.makedirs(od, exist_ok=True); lines = []; checks = []
     tg(f'{ICON} {NAME}: ich mache jetzt {n} Video(s) …')
     for i, mi in enumerate(idx):
         seed = int(hashlib.sha1(f'{tagd}-{i}-{st["round"]}'.encode()).hexdigest()[:8], 16) % 100000
@@ -150,18 +222,22 @@ def run(mode='nightly'):
         raw = os.path.join(od, f'{i + 1}_raw.mp4'); fin = os.path.join(od, f'{i + 1}_{NAME}.mp4')
         try:
             t0 = time.time()
-            if CUBE:
+            if CUBE and FORMAT == 'duel':
+                res = duel.make(raw, seed, song=song); cap = caption_duel(res, rnd)
+                title = f"×{res['m']} vs +{res['a']} · {res['color']} → {'Kugel' if res['winner'] == 'ball' else 'Schwarm'} gewinnt"
+            elif CUBE:
                 cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
                 res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song, variety=True); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
             else:
                 res = battle.make(raw, seed, mu=mu, song=song); cap = caption(mu, rnd); title = f"{mu['a']} vs {mu['b']} → {res['winner']} gewinnt"
             for_tiktok(raw, fin); os.remove(raw)
-            if mode == 'now': when = (dt.datetime.now(TZ) + dt.timedelta(minutes=5)).replace(tzinfo=None, second=0, microsecond=0)
+            if slots[i] == 'now': when = (dt.datetime.now(TZ) + dt.timedelta(minutes=5)).replace(tzinfo=None, second=0, microsecond=0)
             else:
-                hh, mm = map(int, TIMES[i % len(TIMES)].split(':')); when = dt.datetime.combine(day, dt.time(hh, mm))
+                hh, mm = map(int, slots[i].split(':')); when = dt.datetime.combine(day, dt.time(hh, mm))
             status = '🧪'
             if mode != 'test':
-                schedule(upload(fin), cap, when, hashlib.sha1(f'{tagd}|{i}|{mi}'.encode()).hexdigest()); status = '✅'
+                r = schedule(upload(fin), cap, when, hashlib.sha1(f'{tagd}|{i}|{mi}'.encode()).hexdigest()); status = '✅'
+                if slots[i] == 'now': checks.append((when, pid_of(r), title))
             lines.append(f"{status} {when:%H:%M}  {title}")
             log.info('%s in %.0fs: %s', fin, time.time() - t0, res)
             tg(f"{ICON} {NAME} · {when:%H:%M}\n{cap}", preview(fin))
@@ -175,10 +251,11 @@ def run(mode='nightly'):
     for d in glob.glob(os.path.join(DATA, 'out', PFX + '*' if PFX else '[0-9]*')):   # keep 7 days
         if os.path.getmtime(d) < time.time() - 7 * 86400: subprocess.run(['rm', '-rf', d])
     print('\n'.join(lines))
+    verify(checks)
 
 
 if __name__ == '__main__':
     if '--accounts' in sys.argv:
         for a in zr('GET', '/accounts').get('accounts', []):
             print(a.get('_id') or a.get('id'), a.get('platform'), a.get('username') or a.get('displayName') or a.get('name'))
-    else: run('test' if '--test' in sys.argv else 'now' if '--now' in sys.argv else 'nightly')
+    else: run('test' if '--test' in sys.argv else 'now' if '--now' in sys.argv else 'catchup' if '--catchup' in sys.argv else 'nightly')
