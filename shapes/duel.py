@@ -225,11 +225,9 @@ def mix(P, dur, out, song=None):
                  ('fm/shimmer-long-sparkle.flac', 0.5)): put(f, win_t, g)
     ref = np.percentile(np.abs(y[:int(win_t * SR)]), 99.7) + 1e-9
     y = np.tanh(y / ref * 0.35).astype(np.float32)
-    if song:                                                      # the whole song from the start - the video is exactly as long
-        b = load_wav(song)[:n].copy()
-        if len(b) < n: b = np.vstack([b, np.zeros((n - len(b), 2), np.float32)])
-        fo = int(0.25 * SR); b[-fo:] *= np.linspace(1, 0, fo)[:, None]
-        b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.013; y = y + np.clip(b, -0.3, 0.3)
+    if song:                                                      # strongest part of the song, as quiet as in the approved test
+        from battle import song_bed
+        b = song_bed(song, n); b = b / (np.sqrt((b ** 2).mean()) + 1e-9) * 0.013; y = y + np.clip(b, -0.3, 0.3)
     y = y * (0.9 / (np.abs(y).max() + 1e-9))                     # same loudness every video (~-18 dB)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', out], input=y.astype(np.float32).tobytes(), check=True)
 
@@ -404,15 +402,10 @@ def song_len(song):
     return float(r.stdout.strip())
 
 
-def make(out, seed=0, song=None, stills=None):
-    """with a song the video is exactly as long as the song (the winner arrives 3.3 s before it ends), otherwise ~62 s"""
-    dur = None
-    if song:
-        try: dur = song_len(song)
-        except Exception: dur = None
-    if not dur or dur < 15: dur = None
-    P = plan(seed, dur - 3.3 if dur else 58.6); rc = P['race']; win_t = min(rc.lfinish, rc.rfinish)
-    if dur is None: dur = win_t + 3.3
+def make(out, seed=0, song=None, stills=None, length=None):
+    """30-40 s like the other accounts (length: fixed seconds instead); the winner arrives 3.3 s before the end"""
+    dur = float(length) if length else random.Random(seed * 31 + 7).uniform(30.0, 40.0)
+    P = plan(seed, dur - 3.3); rc = P['race']; win_t = min(rc.lfinish, rc.rfinish)
     if stills: render(P, dur, None, out, seed, stills=[min(s, dur - 0.05) for s in stills])
     else:
         tmp = out[:-4] + '_a.wav'; mix(P, dur, tmp, song); render(P, dur, tmp, out, seed); os.remove(tmp)
