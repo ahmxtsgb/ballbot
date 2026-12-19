@@ -23,7 +23,8 @@ E_T = CFG['E_T']; BEST = CFG['BEST']; START_COUNT = CFG['START_COUNT']; HOOK = C
 COUNTDOWN = [tuple(x) for x in CFG['COUNTDOWN']]
 THEMES = [tuple(x) for x in CFG['THEMES']]
 CUR_T = [0.0]
-HAZE = {'purple': (34, 12, 50), 'iceblue': (10, 30, 50), 'silver': (30, 34, 44), 'glass': (8, 40, 46), 'gold': (52, 36, 8), 'synth': (40, 14, 52), 'autumn': (54, 26, 8), 'autumn2': (58, 14, 6), 'winter': (18, 32, 58)}
+HAZE = {'p_sunset': (50, 18, 26), 'p_ocean': (8, 32, 46), 'p_lavender': (34, 20, 52), 'p_mint': (8, 38, 34), 'p_candy': (46, 16, 48), 'p_peach': (50, 30, 18),
+        'purple': (34, 12, 50), 'iceblue': (10, 30, 50), 'silver': (30, 34, 44), 'glass': (8, 40, 46), 'gold': (52, 36, 8), 'synth': (40, 14, 52), 'autumn': (54, 26, 8), 'autumn2': (58, 14, 6), 'winter': (18, 32, 58)}
 A = json.load(open('analysis.json'))
 BEATS = np.array(A['beats']) - 0.02
 ACC = np.array(sorted(set(list(A['accents']) + list(CFG.get('EXTRA_ACC', [])))))
@@ -49,8 +50,7 @@ def theme_at(t):
     for a_, n_ in THEMES:
         if t >= a_ - 1e-6: th = n_
     return th
-def hsv(h, s=1.0, v=1.0):
-    th = theme_at(CUR_T[0])
+def _hsv_th(th, h, s, v):
     if th == 'white': s = s * 0.22
     elif th == 'ice': h = 0.56 + 0.12 * math.sin(2 * math.pi * h); s = 0.45 + 0.55 * s
     elif th == 'fire': h = 0.04 + 0.065 * math.sin(2 * math.pi * h); s = 0.6 + 0.4 * s
@@ -59,12 +59,27 @@ def hsv(h, s=1.0, v=1.0):
     elif th == 'winter': h = 0.58 + 0.06 * math.sin(2 * math.pi * h); s = 0.2 + 0.45 * s
     elif th == 'synth': h = 0.68 + 0.17 * math.sin(2 * math.pi * h); s = 0.55 + 0.45 * s
     elif th == 'pastel': s = s * 0.62
+    elif th == 'p_sunset': h = 0.97 + 0.08 * math.sin(2 * math.pi * h); s = s * 0.62 + 0.08      # coral / pink / peach
+    elif th == 'p_ocean': h = 0.52 + 0.07 * math.sin(2 * math.pi * h); s = s * 0.6 + 0.06        # aqua / sky blue
+    elif th == 'p_lavender': h = 0.76 + 0.08 * math.sin(2 * math.pi * h); s = s * 0.55 + 0.06   # lilac / violet / pink
+    elif th == 'p_mint': h = 0.40 + 0.08 * math.sin(2 * math.pi * h); s = s * 0.55 + 0.06       # mint / teal / lime
+    elif th == 'p_candy': h = 0.87 + 0.13 * math.sin(2 * math.pi * h); s = s * 0.62 + 0.06      # pink / purple / blue
+    elif th == 'p_peach': h = 0.08 + 0.05 * math.sin(2 * math.pi * h); s = s * 0.55 + 0.06      # cream / peach / gold
     elif th == 'purple': h = 0.78 + 0.06 * math.sin(2 * math.pi * h); s = 0.5 + 0.5 * s
     elif th == 'iceblue': h = 0.55 + 0.045 * math.sin(2 * math.pi * h); s = 0.3 + 0.5 * s
     elif th == 'silver': h = 0.6; s = 0.08 + 0.10 * s
     elif th == 'glass': h = 0.5 + 0.045 * math.sin(2 * math.pi * h); s = 0.45 + 0.4 * s
     elif th == 'gold': h = 0.115 + 0.025 * math.sin(2 * math.pi * h); s = 0.55 + 0.4 * s
-    r, g, b = colorsys.hsv_to_rgb(h % 1.0, s, v); return int(r * 255), int(g * 255), int(b * 255)
+    return colorsys.hsv_to_rgb(h % 1.0, min(1.0, s), v)
+THEME_FADE = 0.45                    # theme switches (e.g. at the big drop) blend over this many seconds
+def hsv(h, s=1.0, v=1.0):
+    t = CUR_T[0]; th = prev = THEMES[0][1]; ta = 0.0
+    for a_, n_ in THEMES:
+        if t >= a_ - 1e-6: prev, th, ta = th, n_, a_
+    c = _hsv_th(th, h, s, v)
+    if prev != th and t - ta < THEME_FADE:
+        f = (t - ta) / THEME_FADE; c0 = _hsv_th(prev, h, s, v); c = tuple(c0[i] + (c[i] - c0[i]) * f for i in range(3))
+    return int(c[0] * 255), int(c[1] * 255), int(c[2] * 255)
 def wrap(a): return (a + math.pi) % (2 * math.pi) - math.pi
 def phase_at(t):
     for k, a, b in PHASES:
@@ -510,6 +525,12 @@ for j in range(1, len(LEVELS)):
         pcs.append((ph, sp, rot, pts, r_.uniform(0, 1)))
     SHATTER.append((LEVELS[j][0], pcs))
 
+BGC = tuple(int(x) for x in CFG.get('bg', (0, 0, 0)))          # background tint (default pure black)
+_SR = np.random.default_rng(77)
+STARS = [(float(_SR.uniform(0, W)), float(_SR.uniform(0, H)), float(_SR.uniform(1.8, 3.2)), float(_SR.uniform(0, 6.28)), float(_SR.uniform(0.4, 1.0)))
+         for _ in range(int(CFG.get('stars', 0)))]
+
+
 def frame(t):
     k_, a, b = phase_at(t); oa = out_amount(t)
     ke = kick_env(t); be = bass_env(t); le = loud_env(t)
@@ -526,7 +547,12 @@ def frame(t):
     sc = RS * Q ** (-u) * punch
     def S_(gx, gy, s_=None): s_ = sc if s_ is None else s_; return CX + gx * s_, CY + gy * s_
     rc = RS * punch
-    base = Image.new('RGBA', (W, H), (0, 0, 0, 255))
+    base = Image.new('RGBA', (W, H), BGC + (255,))
+    if STARS:                        # twinkling background stars, flashing on the beats of the song
+        bd_ = ImageDraw.Draw(base)
+        for x_, y_, r_, ph_, w_ in STARS:
+            lv_ = min(1.0, 0.10 + 0.12 * (0.5 + 0.5 * math.sin(t * 1.7 + ph_)) + 0.75 * bp * w_)
+            bd_.ellipse([x_ - r_, y_ - r_, x_ + r_, y_ + r_], fill=tuple(int(c + (255 - c) * lv_) for c in BGC) + (255,))
     sharp = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sharp)
     glow = Image.new('RGBA', (W // HS, H // HS), (0, 0, 0, 0)); gd = ImageDraw.Draw(glow)
     def gcirc(x, y, r, col): gd.ellipse([(x - r) / HS, (y - r) / HS, (x + r) / HS, (y + r) / HS], fill=col)
