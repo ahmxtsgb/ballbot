@@ -7,7 +7,10 @@ from analyze import analyze
 from director import Song, choose_window, choose_window_long, build
 PY = sys.executable; R30 = os.path.join(HERE, 'render30.py')
 VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'), 'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space'),
-            'neo': dict(a0=-1.7, dgn=-0.07, theme=None, skin='neo'), 'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='ocean')}
+            'neo': dict(a0=-1.7, dgn=-0.07, theme=None, skin='neo'), 'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='ocean'),
+            'nw_halo': dict(a0=-0.9, dgn=0.03, theme=None, skin='nw', style='halo'),          # neon-white looks (skin_nw.py)
+            'nw_glitch': dict(a0=-2.0, dgn=-0.10, theme=None, skin='nw', style='glitch'),
+            'nw_dots': dict(a0=-1.4, dgn=0.0, theme=None, skin='nw', style='dots')}
 THEMES = ['purple', 'iceblue', 'gold', 'synth', 'glass', 'fire']
 
 
@@ -121,7 +124,8 @@ def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixe
                 src = os.path.join(wd, variants[0], f)
                 if os.path.exists(src): shutil.copy(src, vd)
         cfg = dict(base); cfg.update(json.loads(json.dumps(tl)))
-        cfg['lw'] = 1.5 if V.get('skin') in ('space', 'neo', 'ocean') else 1.8; cfg['ball_draw'] = 1.3
+        cfg['lw'] = 1.5 if V.get('skin') in ('space', 'neo', 'ocean', 'nw') else 1.8; cfg['ball_draw'] = 1.3
+        if V.get('style'): cfg['nw_style'] = V['style']
         cfg['a0'] = round(V['a0'] + a0_shift, 3); cfg['gn'] = round(tl['gn'] + V['dgn'], 3)
         cfg['THEMES'] = [[0.0, V['theme'] or THEMES[theme_idx % len(THEMES)]]]
         if vn == 'balls': ball_look(cfg, song, theme_idx)

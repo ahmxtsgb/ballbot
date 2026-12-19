@@ -1,0 +1,267 @@
+#!/usr/bin/env python3
+# Neon-WHITE looks (one skin, three completely different styles, picked by cfg 'nw_style'):
+#   halo   - calm & elegant: thin white neon rings, glowing halo core, floating dust, long soft comet, soft light waves
+#   glitch - stress: dashed vibrating rings, scanlines, hard shake on kicks, RGB split + torn slices on drops, strobe, dial core
+#   dots   - techy: rings made of glowing dots, dot-grid floor, rotating hexagon around the core, laser spokes on drops
+# Same physics + timeline as render30 (imported, the solver runs on import).
+import os, sys, math, subprocess
+import numpy as np, cv2, cairocffi as cairo
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import render30 as R
+
+W, H, FPS, CX, CY = R.W, R.H, R.FPS, R.CX, R.CY
+TAU = 2 * math.pi
+STYLE = R.CFG.get('nw_style', 'halo')
+WHITE = (1.0, 1.0, 1.0)
+ACC = {'halo': (0.78, 0.90, 1.0), 'glitch': (1.0, 0.22, 0.30), 'dots': (0.55, 0.88, 1.0)}[STYLE]      # the only (tiny) accent
+def lerp(a, b, x): return tuple(a[i] + (b[i] - a[i]) * x for i in range(3))
+
+
+# ---------------- static layers ----------------
+_r = np.random.default_rng(11)
+xx_, yy_ = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+d2 = ((xx_ - CX) / 800.0) ** 2 + ((yy_ - CY) / 1300.0) ** 2; vig = np.clip(1.15 - 0.55 * d2, 0.35, 1.0)
+if STYLE == 'halo':                                      # black with a very faint cold glow in the middle
+    g = 3 + 16 * np.exp(-(((xx_ - CX) / 520.0) ** 2 + ((yy_ - CY) / 700.0) ** 2))
+    BG = np.stack([g * 1.15, g * 1.05, g * 0.95], 2)
+elif STYLE == 'glitch':                                  # black + scanlines
+    BG = np.full((H, W, 3), 4.0, np.float32); BG[::4] += 9
+else:                                                    # black + dot grid
+    BG = np.full((H, W, 3), 3.0, np.float32)
+    for y in range(30, H, 60):
+        for x in range(30, W, 60): cv2.circle(BG, (x, y), 2, (34, 32, 30), -1, lineType=cv2.LINE_AA)
+BG = np.clip(BG * vig[:, :, None], 0, 255).astype(np.uint8)
+del xx_, yy_, d2
+DUST = [(_r.uniform(0, TAU), _r.uniform(0, 1), _r.uniform(0.04, 0.12), _r.uniform(1.2, 3.0), _r.uniform(0.25, 0.7)) for _ in range(170)]
+STREAK_T = [s[0] for s in R.STREAKS]; DROP_T = list(R.OUT_STARTS)
+ACC_T = np.array(sorted(R.ACC)) if len(R.ACC) else np.array([-9.0])
+
+
+def font_face(ctx, fam, size, bold=False):
+    ctx.select_font_face(fam, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL); ctx.set_font_size(size)
+
+
+def text_c(ctx, s, x, y, fam, size, rgba, spacing=0.0, bold=False, outline=0):
+    font_face(ctx, fam, size, bold)
+    if spacing:
+        ws = [ctx.text_extents(ch)[4] for ch in s]; tot = sum(ws) + spacing * (len(s) - 1); cx_ = x - tot / 2
+        ctx.set_source_rgba(*rgba)
+        for ch, w_ in zip(s, ws): ctx.move_to(cx_, y); ctx.show_text(ch); cx_ += w_ + spacing
+        return
+    e = ctx.text_extents(s); ctx.move_to(x - e[2] / 2 - e[0], y)
+    if outline:
+        ctx.text_path(s); ctx.set_line_join(cairo.LINE_JOIN_ROUND); ctx.set_line_width(outline); ctx.set_source_rgba(0, 0, 0, rgba[3] * 0.9)
+        ctx.stroke_preserve(); ctx.set_source_rgba(*rgba); ctx.fill(); return
+    ctx.set_source_rgba(*rgba); ctx.show_text(s)
+
+
+def hexagon(ctx, cx, cy, r, rot):
+    ctx.new_path()
+    for i in range(7):
+        a = rot + i * TAU / 6; (ctx.move_to if i == 0 else ctx.line_to)(cx + r * math.cos(a), cy + r * math.sin(a))
+
+
+def frame(t):
+    fi = int(round(t * FPS))
+    k_, a_, b_ = R.phase_at(t); oa = R.out_amount(t); R.CUR_T[0] = t
+    ke = R.kick_env(t); be = R.bass_env(t); le = R.loud_env(t)
+    tp = R.tphys(t); dp = R.drop_env(t)
+    u = R.cam_u(tp); esc = min(1.0, R.absorb_rate(tp) / 25.0)
+    pf = lambda tt, oa_: 1 + R.CFG['punch'] * ((0.035 if oa_ > 0.5 else 0.012) * R.kick_env(tt) + 0.07 * R.drop_env(tt))
+    punch = pf(t, oa); sc = R.RS * R.Q ** (-u) * punch; rc = R.RS * punch
+    def scale_at(tt): return R.RS * R.Q ** (-R.cam_u(tt)) * pf(tt, R.out_amount(tt))
+    sx, sy = R.shake(t); jr = np.random.default_rng(fi * 7 + 3)
+    if STYLE == 'halo': sx, sy = sx * 0.35, sy * 0.35                                    # calm
+    elif STYLE == 'glitch':                                                                # stress: jitter on every kick and drop
+        amp = 9 * ke + 26 * dp; sx += amp * jr.uniform(-1, 1); sy += amp * jr.uniform(-1, 1)
+    cx, cy = CX + sx, CY + sy
+    def S_(gx, gy, s=None): s = sc if s is None else s; return cx + gx * s, cy + gy * s
+    ai = np.searchsorted(ACC_T, t) - 1; acc_age = t - ACC_T[ai] if ai >= 0 else 9.0
+
+    surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+    buf = np.ndarray((H, W, 4), np.uint8, surf.get_data()); buf[:, :, :3] = BG; buf[:, :, 3] = 255; surf.mark_dirty()
+    ctx = cairo.Context(surf); end_age = t - R.E_T if k_ == 'end' else -1.0
+
+    if STYLE == 'halo':                                                                     # floating dust drifting outwards
+        for (an, r0, v, sz, al) in DUST:
+            f = (r0 + v * t) % 1.0; rr_ = 120 + 1150 * f ** 1.3
+            ctx.new_path(); ctx.arc(cx + rr_ * math.cos(an + 0.05 * t), cy + rr_ * math.sin(an + 0.05 * t), sz, 0, TAU)
+            ctx.set_source_rgba(1, 1, 1, al * min(1.0, f * 6) * (1 - f) * (0.6 + 0.6 * be)); ctx.fill()
+
+    # ---- core ----
+    shrink = max(0.0, 1.0 - end_age / 0.45) if end_age >= 0 else 1.0
+    rcore = rc * shrink; cur = 0
+    for (s0, L_, ts_) in R.STREAKS:
+        p0 = R.tphys(s0)
+        if p0 <= tp <= ts_: cur = int(max(0.0, R.cam_u(tp) - R.cam_u(p0)))
+    if rcore > 2:
+        fl = 0.55 + 0.6 * esc + 0.35 * be + 0.4 * dp
+        ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_source_rgb(0.01, 0.01, 0.015); ctx.fill()
+        if STYLE == 'halo':
+            g = cairo.RadialGradient(cx, cy, rcore * 0.98, cx, cy, rcore * 1.55); g.add_color_stop_rgba(0, 1, 1, 1, min(1, 0.32 * fl)); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+            ctx.new_path(); ctx.arc(cx, cy, rcore * 1.55, 0, TAU); ctx.arc_negative(cx, cy, rcore, TAU, 0); ctx.set_source(g); ctx.fill()
+            ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_line_width(5 + 4 * be); ctx.set_source_rgba(1, 1, 1, min(1, 0.7 * fl)); ctx.stroke()
+        elif STYLE == 'glitch':
+            for j in range(72):                                                              # warning dial
+                an = j * TAU / 72 + t * 0.6; L0 = 26 if j % 6 == 0 else 12
+                ctx.new_path(); ctx.move_to(cx + (rcore - 8) * math.cos(an), cy + (rcore - 8) * math.sin(an))
+                ctx.line_to(cx + (rcore - 8 - L0) * math.cos(an), cy + (rcore - 8 - L0) * math.sin(an))
+                ctx.set_line_width(3 if j % 6 == 0 else 2); ctx.set_source_rgba(1, 1, 1, 0.55 + 0.4 * ke); ctx.stroke()
+            for off, col in ((4 + 10 * dp, ACC), (0, WHITE)):
+                ctx.new_path(); ctx.arc(cx + off, cy, rcore, 0, TAU); ctx.set_line_width(6); ctx.set_source_rgba(*col, min(1, 0.85 * fl)); ctx.stroke()
+        else:
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_dash([0.01, 16], t * 30)
+            ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_line_width(9); ctx.set_source_rgba(1, 1, 1, min(1, 0.85 * fl)); ctx.stroke(); ctx.set_dash([], 0)
+            hexagon(ctx, cx, cy, rcore * 1.16, t * 0.35); ctx.set_line_width(3); ctx.set_source_rgba(*ACC, 0.55 + 0.3 * be); ctx.stroke()
+            hexagon(ctx, cx, cy, rcore * 1.24, -t * 0.22 + 0.3); ctx.set_line_width(2); ctx.set_source_rgba(1, 1, 1, 0.35); ctx.stroke()
+    surf.flush(); base2 = buf[:, :, :3].copy()
+
+    # ---- escapes: waves / laser spokes ----
+    for t0 in STREAK_T:
+        ag = t - t0
+        if 0 <= ag < 0.75:
+            big = any(abs(t0 - d) < 0.02 for d in DROP_T); f = ag / 0.75
+            if STYLE == 'halo':
+                for j, dl in enumerate((0.0, 0.12)):
+                    f2 = max(0.0, (ag - dl) / 0.75)
+                    if f2 <= 0: continue
+                    ctx.new_path(); ctx.arc(cx, cy, rc + (980 if big else 600) * f2 ** 0.6, 0, TAU)
+                    ctx.set_line_width((18 if big else 9) * (1 - f2) + 1); ctx.set_source_rgba(1, 1, 1, (0.55 if big else 0.32) * (1 - f2) ** 1.6); ctx.stroke()
+            elif STYLE == 'glitch':
+                for off, col in ((-7, ACC), (7, (0.3, 0.9, 1.0)), (0, WHITE)):
+                    ctx.new_path(); ctx.arc(cx + off * (1 - f), cy, rc + (900 if big else 540) * f ** 0.5, 0, TAU)
+                    ctx.set_line_width((12 if big else 6) * (1 - f) + 1); ctx.set_source_rgba(*col, (0.8 if big else 0.5) * (1 - f) ** 1.3); ctx.stroke()
+            else:
+                ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_dash([0.01, 22], 0)
+                ctx.new_path(); ctx.arc(cx, cy, rc + (900 if big else 520) * f ** 0.6, 0, TAU)
+                ctx.set_line_width((14 if big else 8) * (1 - f) + 2); ctx.set_source_rgba(1, 1, 1, (0.85 if big else 0.55) * (1 - f) ** 1.4); ctx.stroke(); ctx.set_dash([], 0)
+                if big:
+                    for j in range(16):
+                        an = j * TAU / 16 + t0
+                        ctx.new_path(); ctx.move_to(cx + rc * math.cos(an), cy + rc * math.sin(an))
+                        ctx.line_to(cx + (rc + 1500 * f ** 0.5) * math.cos(an), cy + (rc + 1500 * f ** 0.5) * math.sin(an))
+                        ctx.set_line_width(5 * (1 - f) + 1); ctx.set_source_rgba(*ACC, 0.8 * (1 - f)); ctx.stroke()
+
+    # ---- rings (their gaps form the rotating arm) ----
+    if k_ != 'end':
+        th = R.theta(tp); q0 = max(0, math.ceil(u - 1e-9)); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        for q in range(q0, R.NR):
+            rs = R.RS * R.Q ** (q - u) * punch; d_ = q - q0
+            if rs > 1260: break
+            g_ = th + R.S[q]; a0 = g_ + R.HALF + R.SPB[q]; a1 = g_ - R.HALF - R.SPA[q] + TAU
+            al = 0.85 * min(1.0, (0.12 + 0.88 * math.exp(-d_ / 22.0)) * (0.62 + 0.45 * min(1.2, le)) * (1 + 0.7 * ke * math.exp(-d_ / 9.0)) * (1 + 0.25 * oa))
+            wd = min(8.5, max(2.4, 0.0105 * rs)) * (1 + 0.35 * be * math.exp(-d_ / 12.0)) * R.CFG.get('lw', 1.0)
+            if STYLE == 'halo':
+                col = lerp(WHITE, ACC, min(1.0, d_ / 60.0)); ctx.set_dash([], 0); ctx.set_line_width(wd * 0.55)
+                ctx.new_path(); ctx.arc(cx, cy, rs, a0, a1); ctx.set_source_rgba(*col, al * 0.62); ctx.stroke()
+                if d_ < 26:
+                    for ang in (a0, a1):
+                        ctx.new_path(); ctx.arc(cx + rs * math.cos(ang), cy + rs * math.sin(ang), wd * 0.7, 0, TAU); ctx.set_source_rgba(1, 1, 1, al); ctx.fill()
+            elif STYLE == 'glitch':
+                jit = 3.5 * ke * jr.uniform(-1, 1) if d_ < 40 else 0.0
+                if q % 2:                                                         # every 2nd ring dashed, long dashes (TikTok-safe)
+                    dash = max(30.0, TAU * rs / 26.0); ctx.set_line_width(wd * 1.05)
+                    ctx.set_dash([dash * 0.7, dash * 0.3], (t * 70) % (dash * 2))
+                else: ctx.set_dash([], 0); ctx.set_line_width(wd * 0.6)
+                ctx.new_path(); ctx.arc(cx, cy, rs + jit, a0, a1); ctx.set_source_rgba(1, 1, 1, al * (1.0 if q % 2 else 0.7)); ctx.stroke()
+            else:
+                sp = max(wd * 3.3, TAU * rs / 105.0); ctx.set_dash([0.01, sp], (q * 7.0) % sp); ctx.set_line_width(wd * 1.45)   # fewer, bigger dots: TikTok-safe
+                ctx.new_path(); ctx.arc(cx, cy, rs, a0, a1); ctx.set_source_rgba(*lerp(WHITE, ACC, 0.35 * (q % 3 == 0)), al); ctx.stroke()
+        ctx.set_dash([], 0.0)
+
+    # ---- ball ----
+    zb = R.BN * R.RS * R.CFG.get('ball_draw', 1.0); ntr = 110 if R.in_hold(tp) else 55
+    if STYLE == 'halo': ntr = int(ntr * 1.6)
+    pts = [S_(*R.gpos(max(0.0, tp - j * 0.0045)), scale_at(max(0.0, tp - j * 0.0045))) for j in range(ntr)]
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+    if STYLE == 'dots':
+        for j in range(0, ntr, 4):
+            f = 1 - j / ntr; ctx.new_path(); ctx.arc(*pts[j], zb * (0.25 + 0.75 * f), 0, TAU); ctx.set_source_rgba(*lerp(ACC, WHITE, f), 0.85 * f); ctx.fill()
+    else:
+        ghosts = ((-6, ACC), (6, (0.3, 0.9, 1.0)), (0, WHITE)) if STYLE == 'glitch' else ((0, WHITE),)
+        for off, col in ghosts:
+            for j in range(ntr - 1, 0, -1):
+                f = 1 - j / ntr
+                ctx.new_path(); ctx.move_to(pts[j][0] + off, pts[j][1]); ctx.line_to(pts[j - 1][0] + off, pts[j - 1][1])
+                ctx.set_line_width(2 * zb * (0.15 + 0.85 * f)); ctx.set_source_rgba(*col, (0.8 if off == 0 else 0.35) * f ** (1.2 if STYLE == 'halo' else 1.8)); ctx.stroke()
+    bx, by = pts[0]
+    ctx.new_path(); ctx.arc(bx, by, zb * (2.6 + 1.4 * be), 0, TAU); ctx.set_source_rgba(1, 1, 1, 0.22); ctx.fill()
+    ctx.new_path(); ctx.arc(bx, by, zb, 0, TAU); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    if STYLE == 'dots':
+        ctx.new_path(); ctx.arc(bx, by, zb * 2.0, 0, TAU); ctx.set_line_width(2.5); ctx.set_source_rgba(*ACC, 0.8); ctx.stroke()
+
+    # ---- sparks from the ball on every escape ----
+    for i_, t0 in enumerate(STREAK_T):
+        ag = t - t0
+        if 0 <= ag < 0.75:
+            px, py = S_(*R.gpos(R.tphys(t0)), scale_at(t0)); rr = np.random.default_rng(1000 + i_)
+            for _ in range(30 if STYLE != 'halo' else 18):
+                an = rr.uniform(0, TAU); v = rr.uniform(250, 900); dd = v * (1 - math.exp(-ag * 4)) / 4; life = 1 - ag / 0.75
+                x_, y_ = px + dd * math.cos(an), py + dd * math.sin(an)
+                if STYLE == 'glitch':
+                    ctx.rectangle(x_ - 3, y_ - 3, 6, 6); ctx.set_source_rgba(*(ACC if rr.uniform() < 0.3 else WHITE), life); ctx.fill()
+                else:
+                    ctx.new_path(); ctx.arc(x_, y_, 2.2 + 2 * life, 0, TAU); ctx.set_source_rgba(1, 1, 1, life); ctx.fill()
+
+    # ---- the end: warp streaks ----
+    if end_age >= 0:
+        rr = np.random.default_rng(99)
+        for _ in range(120):
+            an = rr.uniform(0, TAU); r0 = rr.uniform(60, 500); v = rr.uniform(900, 2600)
+            r1 = r0 + v * end_age; r2 = r1 + min(420, 60 + 700 * end_age)
+            ctx.new_path(); ctx.move_to(cx + r1 * math.cos(an), cy + r1 * math.sin(an)); ctx.line_to(cx + r2 * math.cos(an), cy + r2 * math.sin(an))
+            ctx.set_line_width(2.5); ctx.set_source_rgba(*lerp(WHITE, ACC, rr.uniform() * 0.5), max(0.0, 0.9 - 0.45 * end_age)); ctx.stroke()
+
+    surf.flush()
+    img = np.ascontiguousarray(buf[:, :, :3])
+    src = cv2.subtract(img, base2)                                            # bloom only rings / ball / sparks
+    small = cv2.resize(src, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    bw = {'halo': (0.6, 0.85), 'glitch': (0.7, 0.8), 'dots': (0.8, 1.0)}[STYLE]
+    gl = cv2.addWeighted(cv2.GaussianBlur(small, (0, 0), 2.4), bw[0], cv2.GaussianBlur(small, (0, 0), 8), bw[1], 0)
+    img = cv2.add(img, cv2.resize(gl, (W, H), interpolation=cv2.INTER_LINEAR))
+    fla = max([math.exp(-(t - d) / 0.08) for d in DROP_T + [R.E_T] if 0 <= t - d < 0.4] or [0.0])
+    fk = {'halo': 0.14, 'glitch': 0.38, 'dots': 0.22}[STYLE]
+    if STYLE == 'glitch' and acc_age < 0.12: fla = max(fla, 0.45 * (1 - acc_age / 0.12))     # strobe on accents
+    if fla > 0.02: img = cv2.addWeighted(img, 1.0, np.full_like(img, 255), fk * fla, 0)
+    if STYLE == 'glitch':                                                                   # RGB split + torn slices
+        sh = int(round(2 + 12 * dp + 5 * ke))
+        if sh > 0: img[:, :, 2] = np.roll(img[:, :, 2], sh, axis=1); img[:, :, 0] = np.roll(img[:, :, 0], -sh, axis=1)
+        if dp > 0.25 or acc_age < 0.15:
+            for _ in range(int(jr.integers(3, 7))):
+                y0 = int(jr.integers(0, H - 80)); hh = int(jr.integers(8, 70)); dx = int(jr.integers(-90, 90) * max(dp, 0.5))
+                img[y0:y0 + hh] = np.roll(img[y0:y0 + hh], dx, axis=1)
+    # ---- counter inside the core, crisp after the bloom ----
+    if rcore > 2:
+        s3 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); b3 = np.ndarray((H, W, 4), np.uint8, s3.get_data())
+        y0_, y1_ = max(0, int(cy - rcore)), min(H, int(cy + rcore)); b3[y0_:y1_, :, :3] = img[y0_:y1_]; b3[y0_:y1_, :, 3] = 255; s3.mark_dirty()
+        c3 = cairo.Context(s3); lab = f'{cur:,}' if cur else str(max(0, int(round(R.NR - u))))
+        sub = 'STREAK' if cur else 'RINGS LEFT'; popc = 1 + 0.16 * ke + (0.12 if cur else 0) * esc
+        font_face(c3, 'Anton', 10); w10 = c3.text_extents(lab)[4]
+        fs = min(rcore * 0.6, 10 * rcore * 1.3 / max(w10, 1)) * popc
+        jx = jr.uniform(-4, 4) * ke if STYLE == 'glitch' else 0
+        text_c(c3, lab, cx + jx, cy + fs * 0.36, 'Anton', fs, (1, 1, 1, 0.97))
+        text_c(c3, sub, cx, cy - fs * 0.6, 'Inter Display', max(18, fs * 0.17), (*ACC, 0.9) if STYLE != 'halo' else (1, 1, 1, 0.75), spacing=5, bold=True)
+        s3.flush(); img[y0_:y1_] = b3[y0_:y1_, :, :3]
+    # ---- title on top, crisp ----
+    s2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, 460)
+    b2 = np.ndarray((460, W, 4), np.uint8, s2.get_data()); b2[:, :, :3] = img[:460]; b2[:, :, 3] = 255; s2.mark_dirty()
+    c2 = cairo.Context(s2); n_ = 0 if k_ == 'end' else max(0, int(round(R.NR - u))); pop = 1 + 0.10 * esc + 0.06 * ke
+    if STYLE == 'halo': text_c(c2, 'E S C A P E', W / 2, 300, 'Inter Display', int(40 * pop), (1, 1, 1, 0.85), spacing=10)
+    elif STYLE == 'glitch': text_c(c2, 'DO NOT FALL BACK', W / 2 + jr.uniform(-4, 4) * ke, 300, 'Anton', int(64 * pop), (1, 1, 1, 0.97), spacing=3, outline=5)
+    else: text_c(c2, '•  ESCAPE THE GRID  •', W / 2, 300, 'Inter Display', 38, (*ACC, 0.9), spacing=5, bold=True)
+    s2.flush(); img[:460] = b2[:, :, :3]
+    return img
+
+
+def render_part(k, n):
+    N = int(round(R.T_END * FPS)); lo, hi = N * k // n, N * (k + 1) // n
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', f'p21_{k}.mp4'], stdin=subprocess.PIPE)
+    for i in range(lo, hi): p.stdin.write(frame(i / FPS).tobytes())
+    p.stdin.close(); p.wait()
+
+
+if __name__ == '__main__':
+    if sys.argv[1] == 'preview':
+        for t in [float(x) for x in sys.argv[2:]]: cv2.imwrite(f'pv_nw_{t:05.2f}.png', cv2.resize(frame(t), (540, 960), interpolation=cv2.INTER_AREA))
+    elif sys.argv[1] == 'part': render_part(int(sys.argv[2]), int(sys.argv[3]))
