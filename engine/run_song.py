@@ -9,7 +9,7 @@ PY = sys.executable; R30 = os.path.join(HERE, 'render30.py')
 VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'), 'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space'),
             'neo': dict(a0=-1.7, dgn=-0.07, theme=None, skin='neo'), 'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='ocean'),
             'nw_halo': dict(a0=-0.9, dgn=0.03, theme=None, skin='nw', style='halo'),          # neon-white looks (skin_nw.py)
-            'nw_glitch': dict(a0=-2.0, dgn=-0.10, theme=None, skin='nw', style='glitch'),
+            'nw_vinyl': dict(a0=-2.0, dgn=-0.10, theme=None, skin='nw', style='vinyl'),
             'nw_dots': dict(a0=-1.4, dgn=0.0, theme=None, skin='nw', style='dots')}
 THEMES = ['purple', 'iceblue', 'gold', 'synth', 'glass', 'fire']
 

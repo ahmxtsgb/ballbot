@@ -13,7 +13,7 @@ W, H, FPS, CX, CY = R.W, R.H, R.FPS, R.CX, R.CY
 TAU = 2 * math.pi
 STYLE = R.CFG.get('nw_style', 'halo')
 WHITE = (1.0, 1.0, 1.0)
-ACC = {'halo': (0.78, 0.90, 1.0), 'glitch': (1.0, 0.22, 0.30), 'dots': (0.55, 0.88, 1.0)}[STYLE]      # the only (tiny) accent
+ACC = {'halo': (0.78, 0.90, 1.0), 'glitch': (1.0, 0.22, 0.30), 'dots': (0.55, 0.88, 1.0), 'vinyl': (0.92, 0.92, 1.0)}[STYLE]      # the only (tiny) accent
 def lerp(a, b, x): return tuple(a[i] + (b[i] - a[i]) * x for i in range(3))
 
 
@@ -24,6 +24,8 @@ d2 = ((xx_ - CX) / 800.0) ** 2 + ((yy_ - CY) / 1300.0) ** 2; vig = np.clip(1.15 
 if STYLE == 'halo':                                      # black with a very faint cold glow in the middle
     g = 3 + 16 * np.exp(-(((xx_ - CX) / 520.0) ** 2 + ((yy_ - CY) / 700.0) ** 2))
     BG = np.stack([g * 1.15, g * 1.05, g * 0.95], 2)
+elif STYLE == 'vinyl':                                   # dark record shine in the middle
+    g = 4 + 22 * np.exp(-(((xx_ - CX) / 650.0) ** 2 + ((yy_ - CY) / 650.0) ** 2)); BG = np.stack([g, g, g * 1.02], 2)
 elif STYLE == 'glitch':                                  # black + scanlines
     BG = np.full((H, W, 3), 4.0, np.float32); BG[::4] += 9
 else:                                                    # black + dot grid
@@ -101,10 +103,11 @@ def frame(t):
     punch = pf(t, oa); sc = R.RS * R.Q ** (-u) * punch; rc = R.RS * punch
     def scale_at(tt): return R.RS * R.Q ** (-R.cam_u(tt)) * pf(tt, R.out_amount(tt))
     sx, sy = R.shake(t); jr = np.random.default_rng(fi * 7 + 3)
-    if STYLE == 'halo': sx, sy = sx * 0.35, sy * 0.35                                    # calm
+    if STYLE in ('halo', 'vinyl'): sx, sy = sx * (0.35 if STYLE == 'halo' else 0.5), sy * (0.35 if STYLE == 'halo' else 0.5)   # calm
     elif STYLE == 'glitch':                                                                # stress: jitter on every kick and drop
         amp = 9 * ke + 26 * dp; sx += amp * jr.uniform(-1, 1); sy += amp * jr.uniform(-1, 1)
     cx, cy = CX + sx, CY + sy
+    SHEEN = t * 0.7 + 2.5 * dp                                                             # vinyl light reflex angle
     def S_(gx, gy, s=None): s = sc if s is None else s; return cx + gx * s, cy + gy * s
     ai = np.searchsorted(ACC_T, t) - 1; acc_age = t - ACC_T[ai] if ai >= 0 else 9.0
 
@@ -139,6 +142,13 @@ def frame(t):
                 ctx.set_line_width(3 if j % 6 == 0 else 2); ctx.set_source_rgba(1, 1, 1, 0.55 + 0.4 * ke); ctx.stroke()
             for off, col in ((4 + 10 * dp, ACC), (0, WHITE)):
                 ctx.new_path(); ctx.arc(cx + off, cy, rcore, 0, TAU); ctx.set_line_width(6); ctx.set_source_rgba(*col, min(1, 0.85 * fl)); ctx.stroke()
+        elif STYLE == 'vinyl':                                                               # white record label
+            g = cairo.RadialGradient(cx - rcore * 0.3, cy - rcore * 0.3, rcore * 0.1, cx, cy, rcore)
+            g.add_color_stop_rgb(0, 0.98, 0.98, 0.99); g.add_color_stop_rgb(1, 0.80, 0.80, 0.84)
+            ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_source(g); ctx.fill()
+            for rr_, lw_ in ((0.93, 2.0), (0.88, 1.2)):
+                ctx.new_path(); ctx.arc(cx, cy, rcore * rr_, 0, TAU); ctx.set_line_width(lw_); ctx.set_source_rgba(0, 0, 0, 0.2); ctx.stroke()
+            ctx.new_path(); ctx.arc(cx, cy, rcore + 4, 0, TAU); ctx.set_line_width(5); ctx.set_source_rgba(1, 1, 1, min(1, 0.6 * fl)); ctx.stroke()
         else:
             ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_dash([0.01, 16], t * 30)
             ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_line_width(9); ctx.set_source_rgba(1, 1, 1, min(1, 0.85 * fl)); ctx.stroke(); ctx.set_dash([], 0)
@@ -157,6 +167,9 @@ def frame(t):
                     if f2 <= 0: continue
                     ctx.new_path(); ctx.arc(cx, cy, rc + (980 if big else 600) * f2 ** 0.6, 0, TAU)
                     ctx.set_line_width((18 if big else 9) * (1 - f2) + 1); ctx.set_source_rgba(1, 1, 1, (0.55 if big else 0.32) * (1 - f2) ** 1.6); ctx.stroke()
+            elif STYLE == 'vinyl':
+                ctx.new_path(); ctx.arc(cx, cy, rc + (950 if big else 560) * f ** 0.65, 0, TAU)
+                ctx.set_line_width((10 if big else 5) * (1 - f) + 1); ctx.set_source_rgba(1, 1, 1, (0.6 if big else 0.35) * (1 - f) ** 1.5); ctx.stroke()
             elif STYLE == 'glitch':
                 for off, col in ((-7, ACC), (7, (0.3, 0.9, 1.0)), (0, WHITE)):
                     ctx.new_path(); ctx.arc(cx + off * (1 - f), cy, rc + (900 if big else 540) * f ** 0.5, 0, TAU)
@@ -187,6 +200,11 @@ def frame(t):
                 if d_ < 26:
                     for ang in (a0, a1):
                         ctx.new_path(); ctx.arc(cx + rs * math.cos(ang), cy + rs * math.sin(ang), wd * 0.7, 0, TAU); ctx.set_source_rgba(1, 1, 1, al); ctx.fill()
+            elif STYLE == 'vinyl':                                               # record grooves with a travelling light reflex
+                ctx.set_line_cap(cairo.LINE_CAP_BUTT); ctx.set_dash([], 0); ctx.set_line_width(wd * (0.75 if q % 3 == 0 else 0.42)); span = a1 - a0; nch = 18
+                for c_ in range(nch):
+                    s0_ = a0 + span * c_ / nch; s1_ = a0 + span * (c_ + 1) / nch; sh = max(0.0, math.cos(2 * ((s0_ + s1_) / 2 - SHEEN))) ** 10
+                    ctx.new_path(); ctx.arc(cx, cy, rs, s0_, s1_ + 0.004); ctx.set_source_rgba(1, 1, 1, al * (0.42 + 0.58 * sh)); ctx.stroke()
             elif STYLE == 'glitch':
                 jit = 3.5 * ke * jr.uniform(-1, 1) if d_ < 40 else 0.0
                 if q % 2:                                                         # every 2nd ring dashed, long dashes (TikTok-safe)
@@ -216,7 +234,9 @@ def frame(t):
                 ctx.set_line_width(2 * zb * (0.15 + 0.85 * f)); ctx.set_source_rgba(*col, (0.8 if off == 0 else 0.35) * f ** (1.2 if STYLE == 'halo' else 1.8)); ctx.stroke()
     bx, by = pts[0]
     ctx.new_path(); ctx.arc(bx, by, zb * (2.6 + 1.4 * be), 0, TAU); ctx.set_source_rgba(1, 1, 1, 0.22); ctx.fill()
-    ctx.new_path(); ctx.arc(bx, by, zb, 0, TAU); ctx.set_source_rgb(1, 1, 1); ctx.fill()
+    ctx.new_path(); ctx.arc(bx, by, zb, 0, TAU); ctx.set_source_rgb(1, 1, 1); ctx.fill_preserve()
+    if STYLE == 'vinyl': ctx.set_line_width(3); ctx.set_source_rgb(0.05, 0.05, 0.06); ctx.stroke()          # visible on the white label too
+    ctx.new_path()
     if STYLE == 'dots':
         ctx.new_path(); ctx.arc(bx, by, zb * 2.0, 0, TAU); ctx.set_line_width(2.5); ctx.set_source_rgba(*ACC, 0.8); ctx.stroke()
 
@@ -246,11 +266,11 @@ def frame(t):
     img = np.ascontiguousarray(buf[:, :, :3])
     src = cv2.subtract(img, base2)                                            # bloom only rings / ball / sparks
     small = cv2.resize(src, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
-    bw = {'halo': (0.6, 0.85), 'glitch': (0.7, 0.8), 'dots': (0.8, 1.0)}[STYLE]
+    bw = {'halo': (0.6, 0.85), 'glitch': (0.7, 0.8), 'dots': (0.8, 1.0), 'vinyl': (0.5, 0.7)}[STYLE]
     gl = cv2.addWeighted(cv2.GaussianBlur(small, (0, 0), 2.4), bw[0], cv2.GaussianBlur(small, (0, 0), 8), bw[1], 0)
     img = cv2.add(img, cv2.resize(gl, (W, H), interpolation=cv2.INTER_LINEAR))
     fla = max([math.exp(-(t - d) / 0.08) for d in DROP_T + [R.E_T] if 0 <= t - d < 0.4] or [0.0])
-    fk = {'halo': 0.14, 'glitch': 0.38, 'dots': 0.22}[STYLE]
+    fk = {'halo': 0.14, 'glitch': 0.38, 'dots': 0.22, 'vinyl': 0.12}[STYLE]
     if STYLE == 'glitch' and acc_age < 0.12: fla = max(fla, 0.45 * (1 - acc_age / 0.12))     # strobe on accents
     if fla > 0.02: img = cv2.addWeighted(img, 1.0, np.full_like(img, 255), fk * fla, 0)
     if STYLE == 'glitch':                                                                   # RGB split + torn slices
@@ -283,6 +303,18 @@ def frame(t):
             for off, col, al in ((-6 - 10 * dp, ACC, 0.55), (6 + 10 * dp, (0.3, 0.9, 1.0), 0.45), (0, WHITE, 1.0)):
                 seven(c2, txt, cx + off + jr.uniform(-3, 3) * ke, cy + rcore * 0.04, h7, col, al)
             text_c(c2, 'RINGS LEFT', cx, cy - h7 * 0.66, 'Inter Display', max(16, rcore * 0.075), (*ACC, 0.95), spacing=6, bold=True)
+    elif STYLE == 'vinyl':                                  # black type on the white label + music-player bar on top
+        if rcore > 2:
+            lab = str(n_); font_face(c2, 'Anton', 10); w10 = c2.text_extents(lab)[4]; fs = min(rcore * 0.62, 10 * rcore * 1.25 / max(w10, 1)) * pop
+            text_c(c2, lab, cx, cy + fs * 0.36, 'Anton', fs, (0.04, 0.04, 0.05, 0.95))
+            text_c(c2, 'RINGS LEFT', cx, cy + fs * 0.36 + rcore * 0.17, 'Inter Display', max(16, rcore * 0.075), (0.04, 0.04, 0.05, 0.7), spacing=5, bold=True)
+            text_c(c2, 'ESCAPE', cx, cy - fs * 0.64, 'Inter Display', max(16, rcore * 0.08), (0.04, 0.04, 0.05, 0.8), spacing=8, bold=True)
+        pr = min(1.0, t / R.T_END); x0, x1, yb = 150, W - 150, 318; fmt_ = lambda s_: f'{int(s_) // 60}:{int(s_) % 60:02d}'
+        text_c(c2, 'NOW PLAYING', W / 2, 268, 'Inter Display', 26, (1, 1, 1, 0.7), spacing=6, bold=True)
+        c2.set_line_cap(cairo.LINE_CAP_ROUND); c2.new_path(); c2.move_to(x0, yb); c2.line_to(x1, yb); c2.set_line_width(5); c2.set_source_rgba(1, 1, 1, 0.25); c2.stroke()
+        c2.new_path(); c2.move_to(x0, yb); c2.line_to(x0 + (x1 - x0) * pr, yb); c2.set_source_rgba(1, 1, 1, 0.95); c2.stroke()
+        c2.new_path(); c2.arc(x0 + (x1 - x0) * pr, yb, 10, 0, TAU); c2.set_source_rgb(1, 1, 1); c2.fill()
+        text_c(c2, fmt_(t), x0 + 24, yb + 40, 'Inter Display', 24, (1, 1, 1, 0.6)); text_c(c2, fmt_(R.T_END), x1 - 24, yb + 40, 'Inter Display', 24, (1, 1, 1, 0.6))
     else:                                                   # dot-matrix LED display in the core, dot loading bar on top
         text_c(c2, 'ESCAPE THE GRID', 90 + 150, 292, 'Inter Display', 34, (*ACC, 0.95), spacing=4, bold=True)
         nd = 30
