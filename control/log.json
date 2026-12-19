@@ -150,5 +150,55 @@
   "at": "2026-12-19T21:45",
   "ok": true,
   "result": "Code aktualisiert:  create mode 100644 engine/skin_nw.py"
+ },
+ {
+  "id": "2026-12-19-nw-clear-bruv",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "justliftbruv"
+  },
+  "at": "2026-12-19T22:00",
+  "ok": true,
+  "result": "justliftbruv: 4 geplante Posts gelöscht"
+ },
+ {
+  "id": "2026-12-19-nw-fill-bruv-19",
+  "action": "fill_bruv",
+  "args": {
+   "date": "2026-12-19"
+  },
+  "at": "2026-12-19T22:00",
+  "ok": true,
+  "result": "justliftbruv für 19.12.: fehlende Videos werden gerendert und eingeplant (~15–20 Min., Übersicht kommt in Telegram)"
+ },
+ {
+  "id": "2026-12-19-nw-fill-bruv-20",
+  "action": "fill_bruv",
+  "args": {
+   "date": "2026-12-20"
+  },
+  "at": "2026-12-19T22:00",
+  "ok": true,
+  "result": "justliftbruv für 20.12.: fehlende Videos werden gerendert und eingeplant (~15–20 Min., Übersicht kommt in Telegram)"
+ },
+ {
+  "id": "2026-12-19-nw-clear-letballout",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "letballout"
+  },
+  "at": "2026-12-19T22:00",
+  "ok": true,
+  "result": "letballout: 0 geplante Posts gelöscht"
+ },
+ {
+  "id": "2026-12-19-nw-clear-justproductslift",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "justproductslift"
+  },
+  "at": "2026-12-19T22:00",
+  "ok": true,
+  "result": "justproductslift: 0 geplante Posts gelöscht"
  }
 ]
