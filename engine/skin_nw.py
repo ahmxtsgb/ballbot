@@ -61,6 +61,36 @@ def hexagon(ctx, cx, cy, r, rot):
         a = rot + i * TAU / 6; (ctx.move_to if i == 0 else ctx.line_to)(cx + r * math.cos(a), cy + r * math.sin(a))
 
 
+SEG = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'}
+def seven(ctx, txt, cx, cy, h, col, alpha):
+    """7-segment digits (alarm-clock display), unlit segments faintly visible"""
+    w = h * 0.52; gap = h * 0.2; x = cx - (len(txt) * w + (len(txt) - 1) * gap) / 2; y0 = cy - h / 2; lw = h * 0.11; ins = lw * 0.9
+    ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_width(lw)
+    for ch in txt:
+        P_ = {'a': ((x + ins, y0), (x + w - ins, y0)), 'b': ((x + w, y0 + ins), (x + w, y0 + h / 2 - ins)), 'c': ((x + w, y0 + h / 2 + ins), (x + w, y0 + h - ins)),
+              'd': ((x + ins, y0 + h), (x + w - ins, y0 + h)), 'e': ((x, y0 + h / 2 + ins), (x, y0 + h - ins)), 'f': ((x, y0 + ins), (x, y0 + h / 2 - ins)),
+              'g': ((x + ins, y0 + h / 2), (x + w - ins, y0 + h / 2))}
+        for sg, (p, q) in P_.items():
+            ctx.new_path(); ctx.move_to(*p); ctx.line_to(*q); ctx.set_source_rgba(*col, alpha * (1.0 if sg in SEG.get(ch, '') else 0.07)); ctx.stroke()
+        x += w + gap
+
+
+DM = {'0': ['01110', '10001', '10011', '10101', '11001', '10001', '01110'], '1': ['00100', '01100', '00100', '00100', '00100', '00100', '01110'],
+      '2': ['01110', '10001', '00001', '00010', '00100', '01000', '11111'], '3': ['11110', '00001', '00001', '01110', '00001', '00001', '11110'],
+      '4': ['00010', '00110', '01010', '10010', '11111', '00010', '00010'], '5': ['11111', '10000', '11110', '00001', '00001', '10001', '01110'],
+      '6': ['00110', '01000', '10000', '11110', '10001', '10001', '01110'], '7': ['11111', '00001', '00010', '00100', '01000', '01000', '01000'],
+      '8': ['01110', '10001', '10001', '01110', '10001', '10001', '01110'], '9': ['01110', '10001', '10001', '01111', '00001', '00010', '01100']}
+def dotmatrix(ctx, txt, cx, cy, h):
+    """LED dot-matrix digits (5x7 dots each)"""
+    c = h / 7; dw = 5 * c; gap = c * 1.2; x0 = cx - (len(txt) * dw + (len(txt) - 1) * gap) / 2; y0 = cy - h / 2
+    for ch in txt:
+        for ry, row in enumerate(DM.get(ch, DM['0'])):
+            for rx, bit in enumerate(row):
+                ctx.new_path(); ctx.arc(x0 + (rx + 0.5) * c, y0 + (ry + 0.5) * c, c * (0.36 if bit == '1' else 0.24), 0, TAU)
+                ctx.set_source_rgba(*((1, 1, 1) if bit == '1' else ACC), 1.0 if bit == '1' else 0.16); ctx.fill()
+        x0 += dw + gap
+
+
 def frame(t):
     fi = int(round(t * FPS))
     k_, a_, b_ = R.phase_at(t); oa = R.out_amount(t); R.CUR_T[0] = t
@@ -230,26 +260,37 @@ def frame(t):
             for _ in range(int(jr.integers(3, 7))):
                 y0 = int(jr.integers(0, H - 80)); hh = int(jr.integers(8, 70)); dx = int(jr.integers(-90, 90) * max(dp, 0.5))
                 img[y0:y0 + hh] = np.roll(img[y0:y0 + hh], dx, axis=1)
-    # ---- counter inside the core, crisp after the bloom ----
-    if rcore > 2:
-        s3 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); b3 = np.ndarray((H, W, 4), np.uint8, s3.get_data())
-        y0_, y1_ = max(0, int(cy - rcore)), min(H, int(cy + rcore)); b3[y0_:y1_, :, :3] = img[y0_:y1_]; b3[y0_:y1_, :, 3] = 255; s3.mark_dirty()
-        c3 = cairo.Context(s3); lab = f'{cur:,}' if cur else str(max(0, int(round(R.NR - u))))
-        sub = 'STREAK' if cur else 'RINGS LEFT'; popc = 1 + 0.16 * ke + (0.12 if cur else 0) * esc
-        font_face(c3, 'Anton', 10); w10 = c3.text_extents(lab)[4]
-        fs = min(rcore * 0.6, 10 * rcore * 1.3 / max(w10, 1)) * popc
-        jx = jr.uniform(-4, 4) * ke if STYLE == 'glitch' else 0
-        text_c(c3, lab, cx + jx, cy + fs * 0.36, 'Anton', fs, (1, 1, 1, 0.97))
-        text_c(c3, sub, cx, cy - fs * 0.6, 'Inter Display', max(18, fs * 0.17), (*ACC, 0.9) if STYLE != 'halo' else (1, 1, 1, 0.75), spacing=5, bold=True)
-        s3.flush(); img[y0_:y1_] = b3[y0_:y1_, :, :3]
-    # ---- title on top, crisp ----
-    s2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, 460)
-    b2 = np.ndarray((460, W, 4), np.uint8, s2.get_data()); b2[:, :, :3] = img[:460]; b2[:, :, 3] = 255; s2.mark_dirty()
-    c2 = cairo.Context(s2); n_ = 0 if k_ == 'end' else max(0, int(round(R.NR - u))); pop = 1 + 0.10 * esc + 0.06 * ke
-    if STYLE == 'halo': text_c(c2, 'E S C A P E', W / 2, 300, 'Inter Display', int(40 * pop), (1, 1, 1, 0.85), spacing=10)
-    elif STYLE == 'glitch': text_c(c2, 'DO NOT FALL BACK', W / 2 + jr.uniform(-4, 4) * ke, 300, 'Anton', int(64 * pop), (1, 1, 1, 0.97), spacing=3, outline=5)
-    else: text_c(c2, '•  ESCAPE THE GRID  •', W / 2, 300, 'Inter Display', 38, (*ACC, 0.9), spacing=5, bold=True)
-    s2.flush(); img[:460] = b2[:, :, :3]
+    # ---- centre + title: a different layout for every style (no streak counter) ----
+    n_ = 0 if k_ == 'end' else max(0, int(round(R.NR - u))); prog = min(1.0, max(0.0, u / max(1, R.NR))); pop = 1 + 0.10 * esc + 0.06 * ke
+    s2 = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); b2 = np.ndarray((H, W, 4), np.uint8, s2.get_data())
+    b2[:, :, :3] = img; b2[:, :, 3] = 255; s2.mark_dirty(); c2 = cairo.Context(s2)
+    if STYLE == 'halo':                                     # empty core, thin progress ring around it, light title
+        if rcore > 2:
+            c2.set_line_cap(cairo.LINE_CAP_ROUND); c2.new_path(); c2.arc(cx, cy, rcore + 26, -math.pi / 2, -math.pi / 2 + TAU * max(prog, 0.002))
+            c2.set_line_width(3); c2.set_source_rgba(1, 1, 1, 0.85); c2.stroke()
+            ea = -math.pi / 2 + TAU * prog; c2.new_path(); c2.arc(cx + (rcore + 26) * math.cos(ea), cy + (rcore + 26) * math.sin(ea), 6, 0, TAU); c2.set_source_rgb(1, 1, 1); c2.fill()
+        text_c(c2, 'E S C A P E', W / 2, 292, 'Inter Display', 40, (1, 1, 1, 0.9), spacing=8)
+        text_c(c2, f'{n_} rings left', W / 2, 345, 'Inter Display', int(30 * pop), (1, 1, 1, 0.6))
+    elif STYLE == 'glitch':                                 # warning tape on top, 7-segment alarm display in the core
+        c2.save(); c2.rectangle(0, 250, W, 92); c2.clip(); c2.set_source_rgba(1, 1, 1, 0.92); c2.paint()
+        for j in range(-2, 30):
+            x0 = j * 70 - (t * 140) % 140; c2.new_path(); c2.move_to(x0, 250); c2.line_to(x0 + 35, 250); c2.line_to(x0 + 35 - 92, 342); c2.line_to(x0 - 92, 342)
+            c2.close_path(); c2.set_source_rgb(0.02, 0.02, 0.02); c2.fill()
+        c2.restore(); c2.rectangle(150, 262, W - 300, 68); c2.set_source_rgb(0.02, 0.02, 0.02); c2.fill()
+        text_c(c2, 'DO NOT FALL BACK', W / 2 + jr.uniform(-4, 4) * ke, 318, 'Anton', 52, (1, 1, 1, 1), spacing=3)
+        if rcore > 2:
+            h7 = rcore * 0.62 * (1 + 0.06 * ke); txt = f'{n_:03d}'[-3:]
+            for off, col, al in ((-6 - 10 * dp, ACC, 0.55), (6 + 10 * dp, (0.3, 0.9, 1.0), 0.45), (0, WHITE, 1.0)):
+                seven(c2, txt, cx + off + jr.uniform(-3, 3) * ke, cy + rcore * 0.04, h7, col, al)
+            text_c(c2, 'RINGS LEFT', cx, cy - h7 * 0.66, 'Inter Display', max(16, rcore * 0.075), (*ACC, 0.95), spacing=6, bold=True)
+    else:                                                   # dot-matrix LED display in the core, dot loading bar on top
+        text_c(c2, 'ESCAPE THE GRID', 90 + 150, 292, 'Inter Display', 34, (*ACC, 0.95), spacing=4, bold=True)
+        nd = 30
+        for j in range(nd):
+            on = j < int(round(prog * nd)); c2.new_path(); c2.arc(90 + j * (W - 180) / (nd - 1), 330, 7 if on else 5, 0, TAU)
+            c2.set_source_rgba(*(WHITE if on else ACC), 0.95 if on else 0.25); c2.fill()
+        if rcore > 2: dotmatrix(c2, str(n_), cx, cy, rcore * 0.62 * (1 + 0.05 * ke))
+    s2.flush(); img = np.ascontiguousarray(b2[:, :, :3])
     return img
 
 
