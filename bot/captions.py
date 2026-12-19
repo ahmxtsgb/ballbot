@@ -2,10 +2,10 @@
 import random, re
 BALLS = ['{t} but with perfect timing 🎶', '{t} but every drop hits perfectly', 'wait for the drop… {t} 🔥', '{t} but the ball escapes on every beat']
 BALLS_NO = ['perfect timing on every drop 🎶', 'wait for the drop… 🔥', 'this ball escapes on every beat 🎶']
-BRUV = ['can it escape the black hole? 🕳️ {t}', '{t} × black hole 🌌', 'the star escapes on every drop… {t} ✨', 'black hole vs {t} 🕳️']
-BRUV_NO = ['can it escape the black hole? 🕳️', 'the star escapes on every drop ✨', 'black hole but it’s synced to the beat 🌌']
+BRUV = ['can it escape? ✨ {t}', '{t} but it’s pure light 🤍', 'the ball escapes on every drop… {t} ✨', '{t} × neon halo 🤍']
+BRUV_NO = ['can it escape? ✨', 'the ball escapes on every drop 🤍', 'neon halo synced to the beat ✨']
 TAGS = {'balls': (['#escapeball', '#perfecttiming', '#fy'], ['#satisfying', '#oddlysatisfying', '#beatdrop', '#music']),
-        'bruv': (['#blackhole', '#space', '#satisfying', '#fyp'], ['#visualizer', '#beatsync', '#musicvisualizer', '#edit'])}
+        'bruv': (['#neon', '#satisfying', '#aesthetic', '#fyp'], ['#visualizer', '#beatsync', '#musicvisualizer', '#edit'])}
 
 
 def song_tag(title):

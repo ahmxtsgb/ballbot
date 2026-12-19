@@ -18,7 +18,11 @@ ENVKEY = {'triangletho': ('battlebot.env', 'BATTLE_TIMES'), 'cubethat': ('battle
 TEST = {'triangletho': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--now']),
         'cubethat': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--cube', '--now']),
         'ballbot2': ('ballbot2.env', ['/opt/ballbot/venv/bin/python', '/opt/ballbot/shapes/ballbot2.py', '--now'])}
-ZACC = {'triangletho': ('battlebot.env', 'BATTLE_ZERNIO_KEY', 'BATTLE_ACCOUNT_ID'), 'cubethat': ('battlebot.env', 'BATTLE_ZERNIO_KEY', 'CUBE_ACCOUNT_ID')}
+ZACC = {'triangletho': ('battlebot.env', 'BATTLE_ZERNIO_KEY', 'BATTLE_ACCOUNT_ID'), 'cubethat': ('battlebot.env', 'BATTLE_ZERNIO_KEY', 'CUBE_ACCOUNT_ID'),
+        'justliftballs': ('ballbot.env', 'ZERNIO_API_KEY', 'ZERNIO_BALLS_ID', '6b210fc12f7e36fda9ac2595'),
+        'justliftbruv': ('ballbot.env', 'ZERNIO_API_KEY', 'ZERNIO_BRUV_ID', '6aff1338b7eed013b9bcff7d'),
+        'letballout': ('ballbot2.env', 'B2_ZERNIO_KEY', 'B2_NEO_ID', '6b2455da3b352e8cb34868e3'),
+        'justproductslift': ('ballbot2.env', 'B2_ZERNIO_KEY', 'B2_OCEAN_ID', '6b2454e4f7d9d941e59bc7eb')}
 CATCHUP = {'triangletho': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--catchup']),
            'cubethat': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--cube', '--catchup'])}
 LOCKS = ['ballbot/daily.lock', 'battlebot/lock', 'battlebot/cube_lock', 'ballbot2/lock']
@@ -39,6 +43,15 @@ def bot_of(args):
     b = ALIAS.get(str(args.get('bot', '')).lower())
     if not b: raise ValueError(f"unbekannter Bot '{args.get('bot')}' (erlaubt: {', '.join(sorted(set(ALIAS)))})")
     return b
+
+
+def acct_of(args):
+    """one TikTok account (for posts / clear_scheduled): its own name, else the bot's single account"""
+    n = str(args.get('account') or args.get('bot') or '').lower()
+    if n in ZACC: return n
+    b = bot_of(args)
+    if b in ZACC: return b
+    raise ValueError(f"bitte genau einen Account nennen ({', '.join(ZACC)})")
 
 
 def times_of(args):
@@ -78,7 +91,7 @@ def env_of(fname):
 def zernio(b):
     """(request function, account id) for a bot's Zernio key - the key never leaves the server"""
     if b not in ZACC: raise ValueError(f"gibt es nur für {', '.join(ZACC)}")
-    f, kk, ka = ZACC[b]; e = env_of(f); key, acc = e.get(kk, ''), e.get(ka, '')
+    f, kk, ka, *dflt = ZACC[b]; e = env_of(f); key, acc = e.get(kk, ''), e.get(ka, '') or (dflt[0] if dflt else '')
     if not key or not acc: raise ValueError(f'{b}: Zernio-Key oder Account-ID fehlt in {f}')
     def req(method, path, **kw):
         if DRY and method != 'GET': return {'dry': True}
@@ -160,7 +173,7 @@ def do(job):
         return 'Code aktualisiert: ' + out.splitlines()[-1] if out else 'Code aktualisiert'
     if a == 'status': return status()
     if a == 'posts':                                                     # read only: the account's posts incl. Zernio/TikTok error texts
-        b = bot_of(args); req, acc = zernio(b); seen = {}; errs = []
+        b = acct_of(args); req, acc = zernio(b); seen = {}; errs = []
         for params in ({'limit': 100}, {'status': 'failed', 'limit': 50}, {'status': 'scheduled', 'limit': 100}):
             try:
                 for p in req('GET', '/posts', params=params).get('posts', []):
@@ -174,7 +187,7 @@ def do(job):
         for p in out: cnt[str(p.get('status'))] = cnt.get(str(p.get('status')), 0) + 1
         return f"{b}: {len(out)} Posts bei Zernio ({', '.join(f'{k} {v}' for k, v in cnt.items()) or 'keine'}) → control/posts_{b}.json"
     if a == 'clear_scheduled':                                           # delete ONLY not-yet-published posts of exactly this account
-        b = bot_of(args); req, acc = zernio(b); gone = skip = 0
+        b = acct_of(args); req, acc = zernio(b); gone = skip = 0
         for p in req('GET', '/posts', params={'status': 'scheduled', 'limit': 100}).get('posts', []):
             if not mine(p, acc) or p.get('status') not in (None, 'scheduled'): continue
             if len([x for x in p.get('platforms', []) if isinstance(x, dict)]) > 1: skip += 1; continue

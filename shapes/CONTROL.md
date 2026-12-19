@@ -16,8 +16,8 @@ Der Server prüft alle 15 Min. (`control-agent.timer`) und führt NUR diese Akti
 | `pause` / `resume` | `bot` | Bot an/aus (ballbot = wie /pause, sonst Zeitplan aus/an) |
 | `test_post` | `bot` (triangletho, cubethat, ballbot2) | 1 Testvideo jetzt rendern und in ~5 Min. posten |
 | `fill_bruv` | `date` (heute/morgen, YYYY-MM-DD) | Ball-Bot: fehlende justliftbruv-Videos dieses Tages nachplanen |
-| `posts` | `bot` (triangletho/cubethat) | nur lesen: Posts des Accounts bei Zernio inkl. TikTok-Fehlertexten → `control/posts_<bot>.json` |
-| `clear_scheduled` | `bot` (triangletho/cubethat) | löscht NUR noch nicht veröffentlichte Posts genau dieses Accounts |
+| `posts` | `bot` oder `account` (triangletho, cubethat, justliftballs, justliftbruv, letballout, justproductslift) | nur lesen: Posts des Accounts bei Zernio inkl. TikTok-Fehlertexten → `control/posts_<bot>.json` |
+| `clear_scheduled` | `bot` oder `account` (wie bei posts) | löscht NUR noch nicht veröffentlichte Posts genau dieses Accounts |
 | `catchup` | `bot` (triangletho/cubethat) | 1 Video sofort + die restlichen Zeiten von heute rendern und einplanen; Telegram meldet, ob TikTok es angenommen hat |
 | `restart_telegram` | – | Telegram-Bot neu starten |
 | `git_pull` | – | neuen Code sofort holen (wartet, falls gerade gerendert wird); Aufträge danach laufen beim nächsten Durchgang mit dem neuen Code |

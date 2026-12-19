@@ -15,7 +15,7 @@ DATA = os.environ.get('B2_DATA', '/srv/ballbot2'); os.makedirs(os.path.join(DATA
 KEY = os.environ.get('B2_ZERNIO_KEY', '')
 ACC = {'neo': os.environ.get('B2_NEO_ID', ''), 'ocean': os.environ.get('B2_OCEAN_ID', '')}
 NAMES = {'neo': os.environ.get('B2_NEO_NAME', 'letballout'), 'ocean': os.environ.get('B2_OCEAN_NAME', 'ocean')}
-ICON = {'neo': '🌅', 'ocean': '🌊'}
+ICON = {'neo': '💿', 'ocean': '🔵'}
 TIMES = os.environ.get('B2_TIMES', '11:30 15:30 19:30').split()
 LIB = os.environ.get('B2_LIBRARY', '/srv/ballbot/state.json')
 TZN = 'Europe/Berlin'; TZ = ZoneInfo(TZN); BASE = 'https://zernio.com/api/v1'; DRY = os.environ.get('B2_DRY') == '1'
@@ -112,13 +112,11 @@ def preview(src):
                     '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst], check=True); return dst
 
 
-CAP = {'neo': ['{t} but the ball breaks out on every drop 🌅', 'wait for the streak… {t} 🔥', '{t} × synthwave 🌆 how big is the streak?',
-               'can it break out? {t} 🎶'],
-       'ocean': ['{t} but it’s underwater 🌊', 'the pearl can’t hold it… {t} 🫧', '{t} × deep ocean 🌊 watch the streak',
-                 'breaking out of the deep 🌊 {t}']}
-CAP_NO = {'neo': ['wait for the streak… 🔥', 'perfect drops only 🌅'], 'ocean': ['breaking out of the deep 🌊', 'watch the streak 🫧']}
-TAGS = {'neo': ['#synthwave', '#satisfying', '#beatdrop', '#fyp', '#musicvisualizer'],
-        'ocean': ['#ocean', '#satisfying', '#oddlysatisfying', '#foryou', '#beatsync']}
+CAP = {'neo': ['{t} but it’s a spinning record 💿', 'wait for the drop… {t} 🎶', '{t} on vinyl 💿 can the ball escape?', 'now playing: {t} 🎧'],
+       'ocean': ['{t} but every ring is made of dots ⚪', 'escape the grid… {t} 🔵', '{t} × dot matrix 🎶', 'can it escape the grid? {t}']}
+CAP_NO = {'neo': ['wait for the drop… 🎶', 'now playing… can it escape? 💿'], 'ocean': ['escape the grid 🔵', 'every ring is made of dots ⚪']}
+TAGS = {'neo': ['#vinyl', '#satisfying', '#beatdrop', '#fyp', '#musicvisualizer'],
+        'ocean': ['#neon', '#satisfying', '#oddlysatisfying', '#foryou', '#beatsync']}
 
 
 def caption(v, s, rnd):

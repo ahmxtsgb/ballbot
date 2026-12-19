@@ -6,8 +6,12 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from analyze import analyze
 from director import Song, choose_window, choose_window_long, build
 PY = sys.executable; R30 = os.path.join(HERE, 'render30.py')
-VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'), 'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space'),
-            'neo': dict(a0=-1.7, dgn=-0.07, theme=None, skin='neo'), 'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='ocean'),
+VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'),
+            'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='nw', style='halo'),      # justliftbruv  (since 19.12.: neon-white HALO)
+            'neo': dict(a0=-1.7, dgn=-0.07, theme=None, skin='nw', style='vinyl'),      # letballout    (since 19.12.: neon-white VINYL)
+            'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='nw', style='dots'),      # justproductslift (since 19.12.: neon-white DOTS)
+            'bruv_space': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space'), 'neo_synth': dict(a0=-1.7, dgn=-0.07, theme=None, skin='neo'),
+            'ocean_deep': dict(a0=-0.6, dgn=0.06, theme=None, skin='ocean'),             # old looks, kept for a quick switch back
             'nw_halo': dict(a0=-0.9, dgn=0.03, theme=None, skin='nw', style='halo'),          # neon-white looks (skin_nw.py)
             'nw_vinyl': dict(a0=-2.0, dgn=-0.10, theme=None, skin='nw', style='vinyl'),
             'nw_dots': dict(a0=-1.4, dgn=0.0, theme=None, skin='nw', style='dots')}
@@ -30,6 +34,25 @@ def ball_look(cfg, song, theme_idx):
     if r.random() < 0.4: cfg['stars'] = r.choice([45, 60, 80])
     cfg['look'] = look + (' +stars' if cfg.get('stars') else '')
     return cfg
+
+
+NW_TINTS = {'chill': [(0.62, 0.82, 1.0), (1.0, 0.70, 0.82), (0.78, 0.70, 1.0)], 'mid': [(1.0, 1.0, 1.0), (1.0, 0.86, 0.60), (0.66, 1.0, 0.86)],
+            'hype': [(0.40, 0.75, 1.0), (1.0, 0.62, 0.36), (1.0, 0.50, 0.78)]}
+DOT_ACC = {'chill': [(0.60, 0.78, 1.0), (0.78, 0.66, 1.0)], 'mid': [(0.45, 0.88, 1.0), (0.50, 1.0, 0.75), (1.0, 1.0, 1.0)],
+           'hype': [(1.0, 0.30, 0.75), (0.65, 1.0, 0.25), (1.0, 0.55, 0.15), (0.25, 0.85, 1.0)]}
+VINYL_GROOVE = [(1.0, 1.0, 1.0), (1.0, 0.88, 0.62), (1.0, 0.78, 0.72), (0.80, 0.90, 1.0)]
+VINYL_LABEL = [(0.09, 0.09, 0.10), (0.05, 0.05, 0.06), (0.07, 0.08, 0.12), (0.12, 0.11, 0.11)]
+
+
+def nw_look(cfg, song, style, tempo, theme_idx):
+    """neon-white looks: a few variants per account, matched to the song's tempo (calm songs soft tints, fast songs vivid + more effects)"""
+    import random, datetime
+    r = random.Random(f'{os.path.basename(song)}|{style}|{theme_idx}|{datetime.date.today()}')
+    bpm = tempo / 2 if tempo > 165 else tempo; mood = 'chill' if bpm < 100 else 'hype' if bpm > 125 else 'mid'; v = dict(mood=mood)
+    if style == 'halo': v.update(acc=r.choice(NW_TINTS[mood]), dust=r.random() < 0.75, prog_dots=r.random() < 0.4)
+    elif style == 'dots': v.update(acc=r.choice(DOT_ACC[mood]), poly=r.choice([6, 6, 8, 3]), lasers={'chill': 10, 'mid': 16, 'hype': 24}[mood])
+    elif style == 'vinyl': v.update(acc=r.choice(VINYL_GROOVE), label=r.choice(VINYL_LABEL), sheen={'chill': 0.45, 'mid': 0.7, 'hype': 1.1}[mood])
+    cfg['nw_var'] = v; return cfg
 
 
 def cut(src, out, w0, dur, music=None):
@@ -125,7 +148,7 @@ def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixe
                 if os.path.exists(src): shutil.copy(src, vd)
         cfg = dict(base); cfg.update(json.loads(json.dumps(tl)))
         cfg['lw'] = 1.5 if V.get('skin') in ('space', 'neo', 'ocean', 'nw') else 1.8; cfg['ball_draw'] = 1.3
-        if V.get('style'): cfg['nw_style'] = V['style']
+        if V.get('style'): cfg['nw_style'] = V['style']; nw_look(cfg, song, V['style'], S.tempo, theme_idx)
         cfg['a0'] = round(V['a0'] + a0_shift, 3); cfg['gn'] = round(tl['gn'] + V['dgn'], 3)
         cfg['THEMES'] = [[0.0, V['theme'] or THEMES[theme_idx % len(THEMES)]]]
         if vn == 'balls': ball_look(cfg, song, theme_idx)

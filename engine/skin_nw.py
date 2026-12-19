@@ -15,6 +15,8 @@ STYLE = R.CFG.get('nw_style', 'halo')
 WHITE = (1.0, 1.0, 1.0)
 ACC = {'halo': (0.78, 0.90, 1.0), 'glitch': (1.0, 0.22, 0.30), 'dots': (0.55, 0.88, 1.0), 'vinyl': (0.92, 0.92, 1.0)}[STYLE]      # the only (tiny) accent
 def lerp(a, b, x): return tuple(a[i] + (b[i] - a[i]) * x for i in range(3))
+NWV = R.CFG.get('nw_var', {}); ACC = tuple(NWV.get('acc', ACC))                       # per-song variant
+GLOW = lerp(WHITE, ACC, 0.55); POLY = int(NWV.get('poly', 6)); LASERS = int(NWV.get('lasers', 16)); LABEL = tuple(NWV.get('label', (0.09, 0.09, 0.10)))
 
 
 # ---------------- static layers ----------------
@@ -57,10 +59,10 @@ def text_c(ctx, s, x, y, fam, size, rgba, spacing=0.0, bold=False, outline=0):
     ctx.set_source_rgba(*rgba); ctx.show_text(s)
 
 
-def hexagon(ctx, cx, cy, r, rot):
-    ctx.new_path()
-    for i in range(7):
-        a = rot + i * TAU / 6; (ctx.move_to if i == 0 else ctx.line_to)(cx + r * math.cos(a), cy + r * math.sin(a))
+def hexagon(ctx, cx, cy, r, rot, n=None):
+    n = n or POLY; ctx.new_path()
+    for i in range(n + 1):
+        a = rot + i * TAU / n; (ctx.move_to if i == 0 else ctx.line_to)(cx + r * math.cos(a), cy + r * math.sin(a))
 
 
 SEG = {'0': 'abcdef', '1': 'bc', '2': 'abged', '3': 'abgcd', '4': 'fgbc', '5': 'afgcd', '6': 'afgedc', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'}
@@ -107,7 +109,7 @@ def frame(t):
     elif STYLE == 'glitch':                                                                # stress: jitter on every kick and drop
         amp = 9 * ke + 26 * dp; sx += amp * jr.uniform(-1, 1); sy += amp * jr.uniform(-1, 1)
     cx, cy = CX + sx, CY + sy
-    SHEEN = t * 0.7 + 2.5 * dp                                                             # vinyl light reflex angle
+    SHEEN = t * NWV.get('sheen', 0.7) + 2.5 * dp                                                             # vinyl light reflex angle
     def S_(gx, gy, s=None): s = sc if s is None else s; return cx + gx * s, cy + gy * s
     ai = np.searchsorted(ACC_T, t) - 1; acc_age = t - ACC_T[ai] if ai >= 0 else 9.0
 
@@ -115,11 +117,11 @@ def frame(t):
     buf = np.ndarray((H, W, 4), np.uint8, surf.get_data()); buf[:, :, :3] = BG; buf[:, :, 3] = 255; surf.mark_dirty()
     ctx = cairo.Context(surf); end_age = t - R.E_T if k_ == 'end' else -1.0
 
-    if STYLE == 'halo':                                                                     # floating dust drifting outwards
+    if STYLE == 'halo' and NWV.get('dust', True):                                           # floating dust drifting outwards
         for (an, r0, v, sz, al) in DUST:
             f = (r0 + v * t) % 1.0; rr_ = 120 + 1150 * f ** 1.3
             ctx.new_path(); ctx.arc(cx + rr_ * math.cos(an + 0.05 * t), cy + rr_ * math.sin(an + 0.05 * t), sz, 0, TAU)
-            ctx.set_source_rgba(1, 1, 1, al * min(1.0, f * 6) * (1 - f) * (0.6 + 0.6 * be)); ctx.fill()
+            ctx.set_source_rgba(*GLOW, al * min(1.0, f * 6) * (1 - f) * (0.6 + 0.6 * be)); ctx.fill()
 
     # ---- core ----
     shrink = max(0.0, 1.0 - end_age / 0.45) if end_age >= 0 else 1.0
@@ -131,7 +133,7 @@ def frame(t):
         fl = 0.55 + 0.6 * esc + 0.35 * be + 0.4 * dp
         ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_source_rgb(0.01, 0.01, 0.015); ctx.fill()
         if STYLE == 'halo':
-            g = cairo.RadialGradient(cx, cy, rcore * 0.98, cx, cy, rcore * 1.55); g.add_color_stop_rgba(0, 1, 1, 1, min(1, 0.32 * fl)); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+            g = cairo.RadialGradient(cx, cy, rcore * 0.98, cx, cy, rcore * 1.55); g.add_color_stop_rgba(0, *GLOW, min(1, 0.32 * fl)); g.add_color_stop_rgba(1, *GLOW, 0)
             ctx.new_path(); ctx.arc(cx, cy, rcore * 1.55, 0, TAU); ctx.arc_negative(cx, cy, rcore, TAU, 0); ctx.set_source(g); ctx.fill()
             ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_line_width(5 + 4 * be); ctx.set_source_rgba(1, 1, 1, min(1, 0.7 * fl)); ctx.stroke()
         elif STYLE == 'glitch':
@@ -143,11 +145,11 @@ def frame(t):
             for off, col in ((4 + 10 * dp, ACC), (0, WHITE)):
                 ctx.new_path(); ctx.arc(cx + off, cy, rcore, 0, TAU); ctx.set_line_width(6); ctx.set_source_rgba(*col, min(1, 0.85 * fl)); ctx.stroke()
         elif STYLE == 'vinyl':                                                               # white record label
-            g = cairo.RadialGradient(cx - rcore * 0.3, cy - rcore * 0.3, rcore * 0.1, cx, cy, rcore)
-            g.add_color_stop_rgb(0, 0.98, 0.98, 0.99); g.add_color_stop_rgb(1, 0.80, 0.80, 0.84)
+            g = cairo.RadialGradient(cx - rcore * 0.3, cy - rcore * 0.3, rcore * 0.1, cx, cy, rcore)              # dark grey / black label
+            g.add_color_stop_rgb(0, *[min(1, c + 0.08) for c in LABEL]); g.add_color_stop_rgb(1, *LABEL)
             ctx.new_path(); ctx.arc(cx, cy, rcore, 0, TAU); ctx.set_source(g); ctx.fill()
             for rr_, lw_ in ((0.93, 2.0), (0.88, 1.2)):
-                ctx.new_path(); ctx.arc(cx, cy, rcore * rr_, 0, TAU); ctx.set_line_width(lw_); ctx.set_source_rgba(0, 0, 0, 0.2); ctx.stroke()
+                ctx.new_path(); ctx.arc(cx, cy, rcore * rr_, 0, TAU); ctx.set_line_width(lw_); ctx.set_source_rgba(1, 1, 1, 0.16); ctx.stroke()
             ctx.new_path(); ctx.arc(cx, cy, rcore + 4, 0, TAU); ctx.set_line_width(5); ctx.set_source_rgba(1, 1, 1, min(1, 0.6 * fl)); ctx.stroke()
         else:
             ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_dash([0.01, 16], t * 30)
@@ -179,8 +181,8 @@ def frame(t):
                 ctx.new_path(); ctx.arc(cx, cy, rc + (900 if big else 520) * f ** 0.6, 0, TAU)
                 ctx.set_line_width((14 if big else 8) * (1 - f) + 2); ctx.set_source_rgba(1, 1, 1, (0.85 if big else 0.55) * (1 - f) ** 1.4); ctx.stroke(); ctx.set_dash([], 0)
                 if big:
-                    for j in range(16):
-                        an = j * TAU / 16 + t0
+                    for j in range(LASERS):
+                        an = j * TAU / LASERS + t0
                         ctx.new_path(); ctx.move_to(cx + rc * math.cos(an), cy + rc * math.sin(an))
                         ctx.line_to(cx + (rc + 1500 * f ** 0.5) * math.cos(an), cy + (rc + 1500 * f ** 0.5) * math.sin(an))
                         ctx.set_line_width(5 * (1 - f) + 1); ctx.set_source_rgba(*ACC, 0.8 * (1 - f)); ctx.stroke()
@@ -204,7 +206,7 @@ def frame(t):
                 ctx.set_line_cap(cairo.LINE_CAP_BUTT); ctx.set_dash([], 0); ctx.set_line_width(wd * (0.75 if q % 3 == 0 else 0.42)); span = a1 - a0; nch = 18
                 for c_ in range(nch):
                     s0_ = a0 + span * c_ / nch; s1_ = a0 + span * (c_ + 1) / nch; sh = max(0.0, math.cos(2 * ((s0_ + s1_) / 2 - SHEEN))) ** 10
-                    ctx.new_path(); ctx.arc(cx, cy, rs, s0_, s1_ + 0.004); ctx.set_source_rgba(1, 1, 1, al * (0.42 + 0.58 * sh)); ctx.stroke()
+                    ctx.new_path(); ctx.arc(cx, cy, rs, s0_, s1_ + 0.004); ctx.set_source_rgba(*lerp(ACC, WHITE, sh), al * (0.42 + 0.58 * sh)); ctx.stroke()
             elif STYLE == 'glitch':
                 jit = 3.5 * ke * jr.uniform(-1, 1) if d_ < 40 else 0.0
                 if q % 2:                                                         # every 2nd ring dashed, long dashes (TikTok-safe)
@@ -214,7 +216,7 @@ def frame(t):
                 ctx.new_path(); ctx.arc(cx, cy, rs + jit, a0, a1); ctx.set_source_rgba(1, 1, 1, al * (1.0 if q % 2 else 0.7)); ctx.stroke()
             else:
                 sp = max(wd * 3.3, TAU * rs / 105.0); ctx.set_dash([0.01, sp], (q * 7.0) % sp); ctx.set_line_width(wd * 1.45)   # fewer, bigger dots: TikTok-safe
-                ctx.new_path(); ctx.arc(cx, cy, rs, a0, a1); ctx.set_source_rgba(*lerp(WHITE, ACC, 0.35 * (q % 3 == 0)), al); ctx.stroke()
+                ctx.new_path(); ctx.arc(cx, cy, rs, a0, a1); ctx.set_source_rgba(*lerp(WHITE, ACC, 0.5 if q % 3 == 0 else 0.1), al); ctx.stroke()
         ctx.set_dash([], 0.0)
 
     # ---- ball ----
@@ -287,7 +289,8 @@ def frame(t):
     if STYLE == 'halo':                                     # empty core, thin progress ring around it, light title
         if rcore > 2:
             c2.set_line_cap(cairo.LINE_CAP_ROUND); c2.new_path(); c2.arc(cx, cy, rcore + 26, -math.pi / 2, -math.pi / 2 + TAU * max(prog, 0.002))
-            c2.set_line_width(3); c2.set_source_rgba(1, 1, 1, 0.85); c2.stroke()
+            if NWV.get('prog_dots'): c2.set_dash([0.01, 14], 0)
+            c2.set_line_width(5 if NWV.get('prog_dots') else 3); c2.set_source_rgba(*GLOW, 0.9); c2.stroke(); c2.set_dash([], 0)
             ea = -math.pi / 2 + TAU * prog; c2.new_path(); c2.arc(cx + (rcore + 26) * math.cos(ea), cy + (rcore + 26) * math.sin(ea), 6, 0, TAU); c2.set_source_rgb(1, 1, 1); c2.fill()
         text_c(c2, 'E S C A P E', W / 2, 292, 'Inter Display', 40, (1, 1, 1, 0.9), spacing=8)
         text_c(c2, f'{n_} rings left', W / 2, 345, 'Inter Display', int(30 * pop), (1, 1, 1, 0.6))
@@ -306,9 +309,9 @@ def frame(t):
     elif STYLE == 'vinyl':                                  # black type on the white label + music-player bar on top
         if rcore > 2:
             lab = str(n_); font_face(c2, 'Anton', 10); w10 = c2.text_extents(lab)[4]; fs = min(rcore * 0.62, 10 * rcore * 1.25 / max(w10, 1)) * pop
-            text_c(c2, lab, cx, cy + fs * 0.36, 'Anton', fs, (0.04, 0.04, 0.05, 0.95))
-            text_c(c2, 'RINGS LEFT', cx, cy + fs * 0.36 + rcore * 0.17, 'Inter Display', max(16, rcore * 0.075), (0.04, 0.04, 0.05, 0.7), spacing=5, bold=True)
-            text_c(c2, 'ESCAPE', cx, cy - fs * 0.64, 'Inter Display', max(16, rcore * 0.08), (0.04, 0.04, 0.05, 0.8), spacing=8, bold=True)
+            text_c(c2, lab, cx, cy + fs * 0.36, 'Anton', fs, (1, 1, 1, 0.97))
+            text_c(c2, 'RINGS LEFT', cx, cy + fs * 0.36 + rcore * 0.17, 'Inter Display', max(16, rcore * 0.075), (*ACC, 0.7), spacing=5, bold=True)
+            text_c(c2, 'ESCAPE', cx, cy - fs * 0.64, 'Inter Display', max(16, rcore * 0.08), (1, 1, 1, 0.75), spacing=8, bold=True)
         pr = min(1.0, t / R.T_END); x0, x1, yb = 150, W - 150, 318; fmt_ = lambda s_: f'{int(s_) // 60}:{int(s_) % 60:02d}'
         text_c(c2, 'NOW PLAYING', W / 2, 268, 'Inter Display', 26, (1, 1, 1, 0.7), spacing=6, bold=True)
         c2.set_line_cap(cairo.LINE_CAP_ROUND); c2.new_path(); c2.move_to(x0, yb); c2.line_to(x1, yb); c2.set_line_width(5); c2.set_source_rgba(1, 1, 1, 0.25); c2.stroke()

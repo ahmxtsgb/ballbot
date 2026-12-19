@@ -20,6 +20,10 @@ for i, sid in enumerate(ids):
     s = song_by_id(st, sid)
     if s.get('title') and any(s['title'] in str(p.get('content', '')) for p in have):
         print('schon geplant:', label(s), flush=True); lines.append(f'✅ schon geplant: {esc(label(s))}'); continue
+    hh, mm = map(int, st['times'][i % len(st['times'])].split(':'))
+    when = dt.datetime.combine(day, dt.time(hh, mm)) + dt.timedelta(minutes=rnd.randint(*st['offset_min']))
+    if when < now().replace(tzinfo=None) + dt.timedelta(minutes=12):            # never post an old slot right away
+        print('⏭ schon vorbei:', label(s), flush=True); lines.append(f'⏭ {when:%H:%M} schon vorbei: {esc(label(s))}'); continue
     print('Rendere', label(s), '…', flush=True)
     try:
         res = None
@@ -27,8 +31,6 @@ for i, sid in enumerate(ids):
             res = run_song.run(s['file'], P('work', tag, 'fill', sid, str(k)), ('bruv',), theme_idx=st['pal_i'] + i, do_render=True, a0_shift=0.41 * k)
             if res['variants']['bruv'].get('ok') and res['variants']['bruv'].get('video'): break
         if not res['variants']['bruv'].get('video'): raise RuntimeError('Timing-Prüfung nicht bestanden')
-        hh, mm = map(int, st['times'][i % len(st['times'])].split(':'))
-        when = dt.datetime.combine(day, dt.time(hh, mm)) + dt.timedelta(minutes=rnd.randint(*st['offset_min']))
         cap = captions.make('bruv', s.get('title'), s.get('artist'), seed=f'{tag}-{i}-bruv')
         final = os.path.join(out_dir, f'{i + 1}_{NAMES["bruv"]}_{sid}.mp4'); for_tiktok(res['variants']['bruv']['video'], final, 'bruv')
         zernio.schedule(ACCOUNTS['bruv'], zernio.upload(final), cap, when, TZNAME, hashlib.sha1(f'{tag}|{i}|bruv|{sid}'.encode()).hexdigest())
