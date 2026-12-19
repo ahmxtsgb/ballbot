@@ -126,5 +126,57 @@
   "args": {},
   "reason": "Länder-Battles auf den Server holen",
   "approved": "Nutzer am 19.12. 00:16: 'ja ab jetzt so' (auf: triangletho auf Länder-Battles umstellen, geplante Geld-Videos löschen, neu einplanen)"
+ },
+ {
+  "id": "2026-12-19-nw-pull-1",
+  "action": "git_pull",
+  "args": {},
+  "reason": "Neon-Weiß-Designs (HALO/VINYL/DOTS + Varianten) und erweiterten Steuer-Agent auf den Server holen",
+  "approved": "Nutzer am 19.12. 21:29: '... diese ganzen neuen sachen ab jetzt sofort gelten mach das update drauf ab jetzt alles was hoch kommt soll das sein ... von mir aus lösch alle geplanten aber ab jetzt so los'"
+ },
+ {
+  "id": "2026-12-19-nw-clear-bruv",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "justliftbruv"
+  },
+  "reason": "alte Black-Hole-Videos von justliftbruv aus dem Plan nehmen",
+  "approved": "Nutzer am 19.12. 21:29: '... diese ganzen neuen sachen ab jetzt sofort gelten mach das update drauf ab jetzt alles was hoch kommt soll das sein ... von mir aus lösch alle geplanten aber ab jetzt so los'"
+ },
+ {
+  "id": "2026-12-19-nw-fill-bruv-19",
+  "action": "fill_bruv",
+  "args": {
+   "date": "2026-12-19"
+  },
+  "reason": "justliftbruv heute (Slot 22:30+) neu im HALO-Look rendern und einplanen",
+  "approved": "Nutzer am 19.12. 21:29: '... diese ganzen neuen sachen ab jetzt sofort gelten mach das update drauf ab jetzt alles was hoch kommt soll das sein ... von mir aus lösch alle geplanten aber ab jetzt so los'"
+ },
+ {
+  "id": "2026-12-19-nw-fill-bruv-20",
+  "action": "fill_bruv",
+  "args": {
+   "date": "2026-12-20"
+  },
+  "reason": "justliftbruv morgen komplett neu im HALO-Look rendern und einplanen",
+  "approved": "Nutzer am 19.12. 21:29: '... diese ganzen neuen sachen ab jetzt sofort gelten mach das update drauf ab jetzt alles was hoch kommt soll das sein ... von mir aus lösch alle geplanten aber ab jetzt so los'"
+ },
+ {
+  "id": "2026-12-19-nw-clear-letballout",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "letballout"
+  },
+  "reason": "falls noch alte Synthwave-Videos geplant sind: löschen (ab 01:00 kommt VINYL)",
+  "approved": "Nutzer am 19.12. 21:29: '... diese ganzen neuen sachen ab jetzt sofort gelten mach das update drauf ab jetzt alles was hoch kommt soll das sein ... von mir aus lösch alle geplanten aber ab jetzt so los'"
+ },
+ {
+  "id": "2026-12-19-nw-clear-justproductslift",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "justproductslift"
+  },
+  "reason": "falls noch alte Ocean-Videos geplant sind: löschen (ab 01:00 kommt DOTS)",
+  "approved": "Nutzer am 19.12. 21:29: '... diese ganzen neuen sachen ab jetzt sofort gelten mach das update drauf ab jetzt alles was hoch kommt soll das sein ... von mir aus lösch alle geplanten aber ab jetzt so los'"
  }
 ]
