@@ -173,13 +173,13 @@ def tag(name): return '#' + ''.join(c for c in name.lower() if c.isalnum())
 
 
 def caption_duel(res, rnd):
-    m, a = res['m'], res['a']
-    hook = rnd.choice([f'1 ball ×{m} vs an army +{a} – who wins? 👀', 'strength or numbers? pick your side before the end 👇',
-                       f'×{m} vs +{a} … guess the winner 🏆', 'would you bet on the ball or the swarm? 👇',
-                       'exponential vs linear – who reaches the bottom first? ⚡', 'wait for the ending 😳 who did you pick?'])
+    a, b = res['left'], res['right']
+    hooks = [f'{a} vs {b} – who wins? 👀', f'{a} or {b}? pick your side before the end 👇', f'{a} vs {b} … guess the winner 🏆',
+             'which one grows faster? 📈 wait for the ending', 'would you bet on the left or the right? 👇']
+    if res.get('comeback'): hooks.append('the start fools everyone 😳 watch till the end')
     tags = ['#whowins', '#satisfying', rnd.choice(['#oddlysatisfying', '#simulation']), rnd.choice(['#fyp', '#foryou', '#viral']),
-            rnd.choice(['#math', '#exponential', '#physics'])]
-    return hook + '\n' + ' '.join(tags)
+            rnd.choice(['#math', '#exponential', '#mathtok'])]
+    return rnd.choice(hooks) + '\n' + ' '.join(tags)
 
 
 def caption_cube(cmp, rnd):
@@ -259,7 +259,7 @@ def run(mode='nightly'):
             t0 = time.time()
             if CUBE and FORMAT == 'duel':
                 res = duel.make(raw, seed, song=song); cap = caption_duel(res, rnd)
-                title = f"×{res['m']} vs +{res['a']} · {res['color']} → {'Kugel' if res['winner'] == 'ball' else 'Schwarm'} gewinnt"
+                title = f"{res['left']} vs {res['right']} · {res['color']} → {res['winner']} gewinnt" + (' (Comeback)' if res.get('comeback') else '')
             elif CUBE:
                 cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
                 res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song, variety=True); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
