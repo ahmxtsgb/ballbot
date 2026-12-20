@@ -200,5 +200,20 @@
   "at": "2026-12-19T22:00",
   "ok": true,
   "result": "justproductslift: 0 geplante Posts gelöscht"
+ },
+ {
+  "id": "2026-12-20-times-1",
+  "action": "set_times",
+  "args": {
+   "bot": "ballbot",
+   "times": [
+    "17:30",
+    "20:30",
+    "23:15"
+   ]
+  },
+  "at": "2026-12-20T07:15",
+  "ok": true,
+  "result": "ballbot: Post-Zeiten jetzt 17:30, 20:30, 23:15 (gilt ab dem nächsten Lauf)"
  }
 ]
