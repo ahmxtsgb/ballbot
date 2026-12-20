@@ -178,5 +178,19 @@
   },
   "reason": "falls noch alte Ocean-Videos geplant sind: löschen (ab 01:00 kommt DOTS)",
   "approved": "Nutzer am 19.12. 21:29: '... diese ganzen neuen sachen ab jetzt sofort gelten mach das update drauf ab jetzt alles was hoch kommt soll das sein ... von mir aus lösch alle geplanten aber ab jetzt so los'"
+ },
+ {
+  "id": "2026-12-20-times-1",
+  "action": "set_times",
+  "args": {
+   "bot": "ballbot",
+   "times": [
+    "17:30",
+    "20:30",
+    "23:15"
+   ]
+  },
+  "reason": "Analyse 19.12. B1: 14:00 schwächster Slot, Hits liefen 18:30-0:00 (justliftbruv folgt +30-60 Min.)",
+  "approved": "Nutzer am 20.12.: 'B3 und B5 B1 auch weil mir fällt auf die videos gehen eher nachts viral dort, B4'"
  }
 ]
