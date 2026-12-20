@@ -8,6 +8,10 @@ from . import zernio, captions, songid, monitor
 
 LONG = {'bruv': 61.0}          # /minute an: justliftbruv makes 1-minute videos (60 s music + 1 s silence) from its own 1-minute library
 WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+PART0 = {'balls': 35, 'bruv': 15}   # B4: series number of the next video (≈ number of ball videos each account already has)
+HOOKS = {'balls': ['WAIT FOR THE DROP', 'EVERY DROP HITS', 'WATCH THE TIMING'], 'bruv': ['CAN IT ESCAPE?', 'WAIT FOR THE DROP', 'WATCH THE TIMING']}
+END = ['COMMENT THE', 'NEXT SONG']
+OV_Y = {'balls': 0, 'bruv': 135}    # justliftbruv's HALO look has its 'ESCAPE / rings left' header up there -> texts a bit lower
 
 
 def pick(st, k, lib='en'):
@@ -26,6 +30,49 @@ def pick(st, k, lib='en'):
     return out
 
 
+def bruv_pick(st, k, exclude=()):
+    """B3 (20.12.): justliftbruv gets its own order through the main library, about half a library away from justliftballs,
+    and never a song justliftballs gets on the same day (same song + similar video 30-60 min later looked like a reupload)."""
+    valid = [s['id'] for s in lib_songs(st, 'en') if s.get('fails', 0) < 2]
+    if not valid: return []
+    if 'bruv_queue' not in st:                                         # first run: start half a library away from justliftballs
+        nxt = (st['priority'] + st['queue'] + [None])[0]
+        k0 = ((valid.index(nxt) if nxt in valid else 0) + len(valid) // 2) % len(valid)
+        st['bruv_queue'], st['bruv_done'], st['bruv_cycle'] = valid[k0:] + valid[:k0], [], 1
+    q = [x for x in st['bruv_queue'] if x in valid]                    # removed songs out, new songs (e.g. trend songs) in front
+    q[:0] = [x for x in valid if x not in q and x not in st['bruv_done']]; st['bruv_queue'] = q
+    out, skipped, refilled = [], [], False
+    while len(out) < k:
+        if not st['bruv_queue']:
+            if refilled: break
+            st['bruv_queue'], st['bruv_done'], refilled = list(valid), [], True; st['bruv_cycle'] += 1
+        sid = st['bruv_queue'].pop(0)
+        (skipped if sid in exclude or sid in out else out).append(sid)
+    st['bruv_queue'] = [x for x in dict.fromkeys(skipped + st['bruv_queue']) if x not in out]
+    return out
+
+
+def overlay_filter(ov, dur):
+    """B4 (20.12.): series + hook. First ~2.5 s: 'PART 35' + hook at the top (inside TikTok's visible area),
+    last ~2.6 s: 'COMMENT THE NEXT SONG'. Texts go through small files (no escaping trouble)."""
+    font = os.path.join(ROOT, 'fonts', 'Anton-Regular.ttf'); d = ov['dir']; y0 = ov.get('y0', 0); os.makedirs(d, exist_ok=True); parts = []
+    def txt(name, s, size, y, t0, t1, fin=0.0):
+        f = os.path.join(d, name + '.txt'); open(f, 'w').write(s)
+        a = (f"if(lt(t,{t0 + fin:.2f}),(t-{t0:.2f})/{max(fin, 0.01):.2f},if(gt(t,{t1 - 0.35:.2f}),({t1:.2f}-t)/0.35,1))")
+        parts.append(f"drawtext=fontfile='{font}':textfile='{f}':fontsize={size}:fontcolor=white:borderw={max(4, size // 14)}:bordercolor=black@0.75"
+                     f":shadowcolor=black@0.5:shadowx=0:shadowy=4:x=(w-text_w)/2:y={y}:enable='between(t,{t0:.2f},{t1:.2f})':alpha='{a}'")
+    if ov.get('part'): txt('part', f"PART {ov['part']}", 58, 250 + y0, 0.0, 2.6)
+    if ov.get('hook'): txt('hook', ov['hook'], 104, 318 + y0, 0.0, 2.6)
+    if ov.get('end') and dur > 8:
+        for j, line in enumerate(ov['end']): txt(f'end{j}', line, 84 if j == 0 else 110, 300 + y0 + 106 * j, dur - 2.6, dur - 0.05, fin=0.25)
+    return ','.join(parts)
+
+
+def duration(path):
+    r = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path], capture_output=True, text=True)
+    return float(r.stdout.strip() or 0)
+
+
 def preview(src):
     dst = src[:-4] + '_preview.mp4'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', 'scale=540:-2,setsar=1', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '30',
@@ -33,10 +80,11 @@ def preview(src):
     return dst
 
 
-def for_tiktok(src, dst, variant='balls'):
+def for_tiktok(src, dst, variant='balls', overlay=None):
     """TikTok's API reportedly rejects/degrades videos above ~10 Mbit/s. Both versions stay under 9 Mbit/s.
     Test 17.12.: justliftballs gets 60 fps, justliftbruv 30 fps with blended frames - we measure which one TikTok plays in HD."""
     vf = "tmix=frames=2:weights='1 1',fps=30,format=yuv420p,setsar=1"    # TikTok plays API uploads at 30 fps anyway
+    if overlay: vf = vf.replace(',format=', ',' + overlay_filter(overlay, duration(src)) + ',format=')
     fps = '30'
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vf', vf, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20',
                     '-maxrate', '7500k', '-bufsize', '7500k', '-profile:v', 'high', '-level', '4.2', '-r', fps, '-g', str(2 * int(fps)),
@@ -62,8 +110,11 @@ def run(test=False):
         n = 1 if test else len(st['times'])
         long_on = st['bruv_long']
         for v in ('balls', 'bruv'):
-            if v == 'bruv' and not long_on:                      # normal mode: same songs as justliftballs
-                if 'balls' in jobs: jobs['bruv'] = dict(jobs['balls'], shared=True)
+            if v == 'bruv' and not long_on:                      # normal mode: main library, but its own order (B3)
+                if not lib_songs(st, 'en'): continue
+                ids = (st['priority'] + st['queue'] + [s['id'] for s in lib_songs(st, 'en')])[1:2] if test else \
+                    bruv_pick(st, n + 2, exclude=set(jobs.get('balls', {}).get('picks', [])))
+                if ids: jobs['bruv'] = dict(lib='en', picks=ids, cycle=st.get('bruv_cycle', 1), qkey='bruv_queue')
                 continue
             lib = LIB_OF[v]; q, pr, cy = LIBS[lib]
             if not lib_songs(st, lib): continue
@@ -71,6 +122,7 @@ def run(test=False):
             jobs[v] = dict(lib=lib, picks=ids, cycle=st[cy])
         if not jobs: send('⚠️ Ich habe noch keine Songs. Schick mir welche (oder einen Google-Drive-Link).'); return
         pal0, times, offs = st['pal_i'], list(st['times']), st['offset_min']
+        part0 = dict(PART0, **st.get('part', {}))
         songs = {sid: dict(song_by_id(st, sid)) for j in jobs.values() for sid in j['picks']}
     day = (now() + dt.timedelta(days=1)).date()
     tag = day.isoformat() + ('-test' if test else '')
@@ -84,7 +136,7 @@ def run(test=False):
             if len(done) >= n: break
             s = songs[sid]; t0 = time.time()
             try:
-                res = run_song.run(s['file'], os.path.join(day_dir, v, sid), (v,), theme_idx=pal0 + len(done), do_render=True, total=None if job.get('shared') else LONG.get(v),
+                res = run_song.run(s['file'], os.path.join(day_dir, v, sid), (v,), theme_idx=pal0 + len(done), do_render=True, total=LONG.get(v) if job['lib'] == 'de' else None,
                                    a0_shift=0.37 * ((job['cycle'] - 1) % 5), avoid_w0=s.get('last_w0') if job['cycle'] > 1 else None)
                 if not (res['variants'][v].get('ok') and res['variants'][v].get('video')): raise RuntimeError('Timing-Prüfung nicht bestanden')
                 if not s.get('idtried'):
@@ -96,8 +148,10 @@ def run(test=False):
         for i, (sid, res) in enumerate(done):
             s = songs[sid]; hh, mm = map(int, times[i % len(times)].split(':'))
             when = dt.datetime.combine(day, dt.time(hh, mm)) + (dt.timedelta(minutes=rnd.randint(*offs)) if v == 'bruv' else dt.timedelta(0))
-            cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}')
-            final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4'); for_tiktok(res['variants'][v]['video'], final, v)
+            part = part0[v] + i; hook = random.Random(f'{tag}-{i}-{v}-hook').choice(HOOKS[v])
+            cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}', part=part)
+            final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4')
+            for_tiktok(res['variants'][v]['video'], final, v, overlay=dict(part=part, hook=hook, end=END, y0=OV_Y.get(v, 0), dir=os.path.join(day_dir, v, sid, 'ov')))
             status = '🧪'
             if not test:
                 try:
@@ -123,8 +177,9 @@ def run(test=False):
                 if s: s['fails'] = 2 if 'zu kurz' in _ else s.get('fails', 0) + 1
             gone = {d[0] for dn in used.values() for d in dn} | {f[0] for f in failed}
             for v, job in jobs.items():
-                if job.get('shared'): continue
-                st[LIBS[job['lib']][0]][:0] = [sid for sid in job['picks'] if sid not in gone]
+                st[job.get('qkey') or LIBS[job['lib']][0]][:0] = [sid for sid in job['picks'] if sid not in gone and sid not in [d[0] for d in used.get(v, [])]]
+                if job.get('qkey') == 'bruv_queue': st['bruv_done'] += [d[0] for d in used.get(v, [])]
+            st['part'] = {v: part0[v] + len(used.get(v, [])) for v in part0}
             st['pal_i'] = pal0 + max([len(d) for d in used.values()] or [0])
             st['last_run'] = now().isoformat(timespec='minutes')
             st['history'] = (st['history'] + [dict(day=day.isoformat(), songs={v: [d[0] for d in dn] for v, dn in used.items()},

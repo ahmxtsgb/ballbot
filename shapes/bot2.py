@@ -19,6 +19,8 @@ FORMAT = os.environ.get('CUBE_FORMAT', 'duel') if CUBE else os.environ.get('BATT
 KEY = os.environ.get('BATTLE_ZERNIO_KEY', '')
 ACC = os.environ.get('CUBE_ACCOUNT_ID' if CUBE else 'BATTLE_ACCOUNT_ID', '')
 TIMES = os.environ.get('CUBE_TIMES' if CUBE else 'BATTLE_TIMES', '12:00 16:30 20:30' if CUBE else '13:00 17:30 21:30').split()
+MIX = not CUBE and FORMAT == 'countries' and os.environ.get('BATTLE_MIX', '1') == '1'   # B5 (20.12.): 2 country battles + 1 rivalry per day
+NEXT_CTA = ['which battle next? 👇', 'which battle should be next? 👇', 'comment the next battle 👇']
 NAME, ICON, PFX = ('cubethat', '🟪', 'cube_') if CUBE else ('triangletho', '🔺', '')
 SONGS = os.environ.get('BATTLE_SONGS', '/srv/ballbot/songs')
 TZN = 'Europe/Berlin'; TZ = ZoneInfo(TZN); BASE = 'https://zernio.com/api/v1'; DRY = os.environ.get('BATTLE_DRY') == '1'
@@ -190,11 +192,12 @@ def caption_cube(cmp, rnd):
 
 
 def caption(mu, rnd):
-    a, b = mu['a'].title().replace("Mcdonald'S", "McDonald's"), mu['b'].title().replace("Mcdonald'S", "McDonald's")
+    nice = lambda x: x.title().replace("Mcdonald'S", "McDonald's").replace('Iphone', 'iPhone').replace('Ipad', 'iPad')
+    a, b = nice(mu['a']), nice(mu['b'])
     hook = rnd.choice([f'{a} vs {b} – who wins? 👀', f'{a} or {b}? comment your pick 👇', f'who is winning: {a} or {b}? 🏆',
                        f'{a} vs {b} 💸 guess the winner before the end', f'team {a} or team {b}? 👇'])
     tags = [tag(mu['a']), tag(mu['b']), '#whowins', rnd.choice(['#satisfying', '#oddlysatisfying']), rnd.choice(['#fyp', '#foryou', '#viral']), '#marblerace']
-    return hook + '\n' + ' '.join(t for t in tags if len(t) > 2)
+    return hook + ('\n' + rnd.choice(NEXT_CTA) if MIX else '') + '\n' + ' '.join(t for t in tags if len(t) > 2)
 
 
 def flag_emoji(code): return ''.join(chr(0x1F1E6 + ord(ch) - 97) for ch in code) if len(code) == 2 else ''
@@ -207,7 +210,7 @@ def caption_country(mu, rnd):
                        f'{A} vs {Bn} … guess the winner before the end', f'team {a} or team {b}? 👇'])
     tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#countries', '#whowins', rnd.choice(['#satisfying', '#oddlysatisfying']),
             rnd.choice(['#fyp', '#foryou', '#viral'])]
-    return hook + '\n' + ' '.join(t for t in tags if len(t) > 2)
+    return hook + '\n' + rnd.choice(NEXT_CTA) + '\n' + ' '.join(t for t in tags if len(t) > 2)
 
 
 # ---------------- state
@@ -230,6 +233,17 @@ def next_matches(st, n, M):
     return out
 
 
+def next_rivalries(st, n, R):
+    """B5: own shuffled round through matchups.json (brands/tech/football rivalries), independent of the country order"""
+    out = []
+    while len(out) < n:
+        if st.get('r_pos', 0) >= len(st.get('r_order', [])) or st.get('r_len') != len(R):
+            st['r_round'] = st.get('r_round', 0) + 1; order = list(range(len(R))); random.Random(1000 + st['r_round']).shuffle(order)
+            st['r_order'], st['r_pos'], st['r_len'] = order, 0, len(R)
+        out.append(st['r_order'][st['r_pos']]); st['r_pos'] += 1
+    return out
+
+
 def run(mode='nightly'):
     import battle, merge, duel, country
     lk = open(os.path.join(DATA, PFX + 'lock'), 'w')
@@ -244,14 +258,20 @@ def run(mode='nightly'):
     n = len(slots)
     if mode in ('nightly', 'catchup'): check_failed()
     if CUBE: idx = [st.setdefault('count', 0) + i for i in range(n)]; st['count'] += n if mode != 'test' else 0
-    else: idx = next_matches(st, n, M) if mode != 'test' else [random.randrange(len(M))]
+    R = json.load(open(os.path.join(HERE, 'matchups.json'))) if MIX else []
+    riv = {i for i, x in enumerate(slots) if MIX and len(TIMES) > 1 and x == TIMES[1]} if mode != 'test' else set()   # middle slot (17:30) = rivalry
+    if CUBE: pass
+    elif mode == 'test': idx = [random.randrange(len(M))]
+    else:
+        cs = next_matches(st, n - len(riv), M) if n > len(riv) else []; rv = next_rivalries(st, len(riv), R) if riv else []
+        idx = [('r', rv.pop(0)) if i in riv else cs.pop(0) for i in range(n)]
     songs = sorted(glob.glob(os.path.join(SONGS, '*.mp3')))
     tagd = day.isoformat() + ('-' + mode if mode != 'nightly' else '')
     od = os.path.join(DATA, 'out', PFX + tagd); os.makedirs(od, exist_ok=True); lines = []; checks = []
     tg(f'{ICON} {NAME}: ich mache jetzt {n} Video(s) …')
     for i, mi in enumerate(idx):
         seed = int(hashlib.sha1(f'{tagd}-{i}-{st["round"]}'.encode()).hexdigest()[:8], 16) % 100000
-        rnd = random.Random(seed + (77 if CUBE else 0)); mu = M[mi % len(M)]
+        rnd = random.Random(seed + (77 if CUBE else 0)); rivalry = isinstance(mi, tuple); mu = R[mi[1] % len(R)] if rivalry else M[mi % len(M)]
         if rnd.random() < 0.5: mu = {k: mu[{'a': 'b', 'b': 'a', 'ea': 'eb', 'eb': 'ea', 'ca': 'cb', 'cb': 'ca'}[k]] for k in mu}   # random side
         song = rnd.choice(songs) if songs else None
         raw = os.path.join(od, f'{i + 1}_raw.mp4'); fin = os.path.join(od, f'{i + 1}_{NAME}.mp4')
@@ -264,7 +284,7 @@ def run(mode='nightly'):
                 cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
                 res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song, variety=True); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
             else:
-                if FORMAT == 'countries': res = country.make(raw, seed, mu=mu, song=song); cap = caption_country(mu, rnd)
+                if FORMAT == 'countries' and not rivalry: res = country.make(raw, seed, mu=mu, song=song); cap = caption_country(mu, rnd)
                 else: res = battle.make(raw, seed, mu=mu, song=song); cap = caption(mu, rnd)
                 title = f"{mu['a']} vs {mu['b']} → {res['winner']} gewinnt"
             for_tiktok(raw, fin); os.remove(raw)
@@ -273,7 +293,7 @@ def run(mode='nightly'):
                 hh, mm = map(int, slots[i].split(':')); when = dt.datetime.combine(day, dt.time(hh, mm))
             status = '🧪'
             if mode != 'test':
-                r = schedule(upload(fin), cap, when, hashlib.sha1(f'{tagd}|{i}|{mi}'.encode()).hexdigest()); status = '✅'
+                r = schedule(upload(fin), cap, when, hashlib.sha1((f'{tagd}|{i}|r{mi[1]}' if rivalry else f'{tagd}|{i}|{mi}').encode()).hexdigest()); status = '✅'
                 if slots[i] == 'now': checks.append((when, pid_of(r), title))
             lines.append(f"{status} {when:%H:%M}  {title}")
             log.info('%s in %.0fs: %s', fin, time.time() - t0, res)
@@ -281,7 +301,7 @@ def run(mode='nightly'):
         except Exception as e:
             log.exception('video %d', i); lines.append(f"❌ Video {i + 1}: {str(e)[:150]}")
     if mode != 'test':
-        st['history'] = (st.get('history', []) + [dict(day=tagd, matches=idx)])[-300:]; save(st)
+        st['history'] = (st.get('history', []) + [dict(day=tagd, matches=[f'r{m[1]}' if isinstance(m, tuple) else m for m in idx])])[-300:]; save(st)
     left = (len(st['order']) - st['pos'] if st.get('order') else len(M)) if not CUBE else None
     tg(f'{ICON} {NAME} ' + ('Test fertig' if mode == 'test' else f'für {day:%d.%m.} geplant') + ':\n' + '\n'.join(lines)
        + (f'\n\nNoch {left} neue Battles in dieser Runde (danach mischt er neu, mit neuen Rennen).' if left is not None else ''))

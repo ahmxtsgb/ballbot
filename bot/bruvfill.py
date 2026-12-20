@@ -1,4 +1,4 @@
-# One-off: plan justliftbruv for a day with the songs justliftballs got for it.   python -m bot.bruvfill [YYYY-MM-DD]  (default: tomorrow)
+# One-off: plan the missing justliftbruv videos of a day (its own songs of that run, older runs: the justliftballs songs).   python -m bot.bruvfill [YYYY-MM-DD]  (default: tomorrow)
 import os, sys, fcntl, random, hashlib, datetime as dt
 from .common import P, TZNAME, ACCOUNTS, NAMES, load, song_by_id, now, label, send, esc
 from . import zernio, captions
@@ -13,7 +13,7 @@ try:                                                                     # skip 
             if ACCOUNTS['bruv'] in str(p.get('platforms')) and str(p.get('scheduledFor', '')).startswith(tag[:8])]
 except Exception: have = []
 h = next((x for x in reversed(st['history']) if x['day'] == tag), None)
-ids = (h['songs'].get('balls') if isinstance(h and h['songs'], dict) else (h or {}).get('songs')) or []
+ids = ((h['songs'].get('bruv') or h['songs'].get('balls')) if isinstance(h and h['songs'], dict) else (h or {}).get('songs')) or []   # own songs since B3
 if not ids: sys.exit('Kein Lauf für morgen gefunden.')
 rnd = random.Random(tag + 'fill'); out_dir = P('out', tag); os.makedirs(out_dir, exist_ok=True); lines = []
 for i, sid in enumerate(ids):
