@@ -206,5 +206,21 @@
   "args": {},
   "reason": "SONAR für justproductslift aktivieren; neue Songs hinten anhängen; jeder Account spielt erst alle Songs einmal",
   "approved": "Nutzer am 21.12. 15:15: 'ja ist okay das design passt ... zum schluss anhängen ... nie schon genutzte sounds nutzen erst wenn alles andere schon mal benutzt wurde das gilt für jeden acc einzelne'"
+ },
+ {
+  "id": "2026-12-21-bruv-stop-clear",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "justliftbruv"
+  },
+  "reason": "justliftbruv stoppen: alle geplanten Posts löschen",
+  "approved": "Nutzer am 21.12. 18:24: 'auf justlivtbruv ab sofort stoppen die posts da kommt bald was neues'"
+ },
+ {
+  "id": "2026-12-21-bruv-stop-pull",
+  "action": "git_pull",
+  "args": {},
+  "reason": "justliftbruv-Pause auf den Server (19:00-Lauf plant dort nichts mehr)",
+  "approved": "Nutzer am 21.12. 18:24: 'auf justlivtbruv ab sofort stoppen die posts da kommt bald was neues'"
  }
 ]
