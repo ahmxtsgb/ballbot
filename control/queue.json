@@ -199,5 +199,12 @@
   "args": {},
   "reason": "Telegram-Bot: Sound-Links (TikTok/YouTube/SoundCloud) selbst herunterladen; SONAR-Look vorbereiten (inaktiv); Zahlen-Fix im 30-fps-Export",
   "approved": "Nutzer am 21.12. 14:56: 'kannst du was porgrammieren der das automatisch macht also ich schick link er geht auf die website und lädt es runter'"
+ },
+ {
+  "id": "2026-12-21-order-pull-1",
+  "action": "git_pull",
+  "args": {},
+  "reason": "SONAR für justproductslift aktivieren; neue Songs hinten anhängen; jeder Account spielt erst alle Songs einmal",
+  "approved": "Nutzer am 21.12. 15:15: 'ja ist okay das design passt ... zum schluss anhängen ... nie schon genutzte sounds nutzen erst wenn alles andere schon mal benutzt wurde das gilt für jeden acc einzelne'"
  }
 ]
