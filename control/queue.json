@@ -192,5 +192,12 @@
   },
   "reason": "Analyse 19.12. B1: 14:00 schwächster Slot, Hits liefen 18:30-0:00 (justliftbruv folgt +30-60 Min.)",
   "approved": "Nutzer am 20.12.: 'B3 und B5 B1 auch weil mir fällt auf die videos gehen eher nachts viral dort, B4'"
+ },
+ {
+  "id": "2026-12-21-linkdl-pull-1",
+  "action": "git_pull",
+  "args": {},
+  "reason": "Telegram-Bot: Sound-Links (TikTok/YouTube/SoundCloud) selbst herunterladen; SONAR-Look vorbereiten (inaktiv); Zahlen-Fix im 30-fps-Export",
+  "approved": "Nutzer am 21.12. 14:56: 'kannst du was porgrammieren der das automatisch macht also ich schick link er geht auf die website und lädt es runter'"
  }
 ]
