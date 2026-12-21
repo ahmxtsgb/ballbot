@@ -136,8 +136,8 @@ def save(st):
 
 
 def migrate_order(st, lib):
-    """21.12.: position pointer -> own queue. Keeps the old order (library reversed), new songs go to the END, and nothing is
-    repeated at the switch: rebuilds what this round already used from the history (pos per day) + each song's 'added' time."""
+    """21.12.: position pointer -> queue. Keeps the old order (library reversed), new songs go to the END, and nothing is repeated at
+    the switch: rebuilds what this round already used from the history (pos per day) + each song's 'added' time. Returns (queue, done)."""
     def rev_at(day): lim = day[:10] + 'T01:30:00'; return [x['id'] for x in lib if (x.get('added') or '') <= lim][::-1]
     used, prev = [], 0
     try:
@@ -151,17 +151,45 @@ def migrate_order(st, lib):
         log.warning('order migration: %s', e); used = []
     now_rev = [x['id'] for x in lib][::-1]; pos = min(int(st.get('pos', 0)), len(now_rev))
     done = [x for x in dict.fromkeys(used or now_rev[:pos]) if x in now_rev]
-    st['queue'] = [x for x in now_rev[pos:] if x not in done] + [x for x in now_rev[:pos][::-1] if x not in done]
-    st['done'] = done; log.info('order migration: %d used this round, %d still to come', len(done), len(st['queue']))
+    queue = [x for x in now_rev[pos:] if x not in done] + [x for x in now_rev[:pos][::-1] if x not in done]
+    log.info('order migration: %d used this round, %d still to come', len(done), len(queue)); return queue, done
 
 
-def take_song(st, ids):
-    """next song: own queue (old order); a new round (all songs used once) starts again in the old order"""
-    keep = set(ids); st['queue'] = [x for x in st['queue'] if x in keep]
-    st['queue'] += [x for x in ids if x not in st['queue'] and x not in st['done']]          # new songs: at the end, oldest first
-    if not st['queue']:
-        st['queue'], st['done'] = ids[::-1], []; st['round'] += 1
-    return st['queue'].pop(0) if st['queue'] else None
+def base_order(v, ids):
+    """order of a new round: letballout the old order (library reversed), justproductslift the same order but started half-way"""
+    r = ids[::-1]; h = len(r) // 2
+    return r if v == 'neo' else r[h:] + r[:h]
+
+
+def orders(st, lib):
+    """21.12.: letballout and justproductslift each get their own order -> different songs every day. Both keep what this round
+    already used (it was shared until now); justproductslift starts half-way through the songs that are still to come."""
+    if 'orders' not in st:
+        q, d = (st.pop('queue'), st.pop('done')) if 'queue' in st else migrate_order(st, lib); h = len(q) // 2
+        st['orders'] = {'neo': dict(queue=list(q), done=list(d), round=st.get('round', 1)),
+                        'ocean': dict(queue=q[h:] + q[:h], done=list(d), round=st.get('round', 1))}
+    return st['orders']
+
+
+def take_song(o, v, ids, exclude=()):
+    """next song of one account: own queue (new songs at the end, oldest first), never twice in a round (only when every song was
+    used once a new round starts), and if at all possible none that another account posts the same day"""
+    keep = set(ids); o['queue'] = [x for x in o['queue'] if x in keep]
+    o['queue'] += [x for x in ids if x not in o['queue'] and x not in o['done']]
+    if not o['queue']: o['queue'], o['done'] = base_order(v, ids), []; o['round'] += 1
+    for i, x in enumerate(o['queue']):
+        if x not in exclude: return o['queue'].pop(i)
+    return o['queue'].pop(0) if o['queue'] else None                         # only "today elsewhere" songs left: better than a repeat
+
+
+def today_elsewhere(day):
+    """songs justliftballs / justliftbruv post on that day (the ball bot plans them the evening before)"""
+    out = set()
+    try:
+        for h in json.load(open(LIB)).get('history', []):
+            if str(h.get('day', ''))[:10] == day: out |= {x for ss in (h.get('songs') or {}).values() for x in ss}
+    except Exception as e: log.warning('ball bot history: %s', e)
+    return out
 
 
 def run(mode='nightly'):
@@ -172,42 +200,43 @@ def run(mode='nightly'):
     lib = [s for s in json.load(open(LIB)).get('songs', []) if os.path.exists(s.get('file', ''))]
     if not lib: tg('🌅🌊 Ball-Bot 2: keine Songs gefunden.'); return
     byid = {s['id']: s for s in lib}; ids = [s['id'] for s in lib]
-    st = load(); n = 1 if mode == 'now' else len(TIMES); day = dt.datetime.now(TZ).date()
-    if 'queue' not in st: migrate_order(st, lib)
-    used_today = []
+    st = load(); n = 1 if mode == 'now' else len(TIMES); day = dt.datetime.now(TZ).date(); O = orders(st, lib)
+    excl = today_elsewhere(day.isoformat()); used = {'neo': [], 'ocean': []}
     tagd = day.isoformat() + ('-now' if mode == 'now' else ''); od = os.path.join(DATA, 'out', tagd); os.makedirs(od, exist_ok=True)
-    tg(f"🌅🌊 Ball-Bot 2: ich mache jetzt {n} Song(s) × 2 Videos (dauert ca. {10 * n} Min.) …")
-    lines, done, tries = [], 0, 0
-    while done < n and tries < n + 4:
-        sid = take_song(st, ids); tries += 1
-        if sid is None: break
-        s = byid[sid]
-        if st['fails'].get(sid, 0) >= 2: st['done'].append(sid); continue
-        seed = int(hashlib.sha1(f"{tagd}-{s['id']}".encode()).hexdigest()[:8], 16); rnd = random.Random(seed)
-        try:
-            res = run_song.run(s['file'], os.path.join(od, s['id']), ('neo', 'ocean'), theme_idx=seed % 3, do_render=True,
-                               a0_shift=0.37 * ((st['round'] - 1) % 5))
-            bad = [v for v in ('neo', 'ocean') if not (res['variants'][v].get('ok') and res['variants'][v].get('video'))]
-            if bad: raise RuntimeError('Timing-Prüfung nicht bestanden')
-        except Exception as e:
-            log.exception('song %s', s['id']); st['fails'][s['id']] = st['fails'].get(s['id'], 0) + 1
-            (st['queue'] if st['fails'][s['id']] < 2 else st['done']).append(s['id'])          # 1st failure: try again at the end
-            lines.append(f"⚠️ übersprungen: {s.get('title') or s.get('orig')}"); continue
-        if mode == 'now': base = (dt.datetime.now(TZ) + dt.timedelta(minutes=5)).replace(tzinfo=None, second=0, microsecond=0)
-        else:
-            hh, mm = map(int, TIMES[done % len(TIMES)].split(':')); base = dt.datetime.combine(day, dt.time(hh, mm))
-        for v in ('neo', 'ocean'):
-            when = base + (dt.timedelta(minutes=(2 if mode == 'now' else rnd.randint(30, 60))) if v == 'ocean' else dt.timedelta(0))
+    tg(f"🌅🌊 Ball-Bot 2: ich mache jetzt {n} Video(s) für {NAMES['neo']} und {n} für {NAMES['ocean']}, jeweils andere Songs (dauert ca. {10 * n} Min.) …")
+    lines = []
+    for v in ('neo', 'ocean'):
+        o = O[v]; done = tries = 0
+        while done < n and tries < n + 4:
+            sid = take_song(o, v, ids, excl); tries += 1
+            if sid is None: break
+            s = byid[sid]
+            if st['fails'].get(sid, 0) >= 2: o['done'].append(sid); continue
+            seed = int(hashlib.sha1(f"{tagd}-{v}-{sid}".encode()).hexdigest()[:8], 16); rnd = random.Random(seed)
+            try:
+                res = run_song.run(s['file'], os.path.join(od, f'{v}_{sid}'), (v,), theme_idx=seed % 3, do_render=True,
+                                   a0_shift=0.37 * ((o['round'] - 1) % 5))
+                if not (res['variants'][v].get('ok') and res['variants'][v].get('video')): raise RuntimeError('Timing-Prüfung nicht bestanden')
+            except Exception:
+                log.exception('song %s', sid); st['fails'][sid] = st['fails'].get(sid, 0) + 1
+                (o['queue'] if st['fails'][sid] < 2 else o['done']).append(sid)        # 1st failure: try again at the end
+                lines.append(f"⚠️ {NAMES[v]} übersprungen: {s.get('title') or s.get('orig')}"); continue
+            if mode == 'now': when = (dt.datetime.now(TZ) + dt.timedelta(minutes=5 if v == 'neo' else 7)).replace(tzinfo=None, second=0, microsecond=0)
+            else:
+                hh, mm = map(int, TIMES[done % len(TIMES)].split(':'))
+                when = dt.datetime.combine(day, dt.time(hh, mm)) + (dt.timedelta(minutes=rnd.randint(30, 60)) if v == 'ocean' else dt.timedelta(0))
             fin = os.path.join(od, f"{done + 1}_{NAMES[v]}.mp4"); cap = caption(v, s, rnd)
             try:
                 for_tiktok(res['variants'][v]['video'], fin)
-                schedule(ACC[v], upload(fin), cap, when, hashlib.sha1(f"{tagd}|{done}|{v}|{s['id']}".encode()).hexdigest())
+                schedule(ACC[v], upload(fin), cap, when, hashlib.sha1(f"{tagd}|{done}|{v}|{sid}".encode()).hexdigest())
                 lines.append(f"✅ {NAMES[v]} {when:%H:%M}  {s.get('title') or s.get('orig')}")
                 tg(f"{ICON[v]} {NAMES[v]} · {when:%H:%M}\n{cap}", preview(fin))
             except Exception as e:
                 log.exception('post'); lines.append(f"❌ {NAMES[v]}: {str(e)[:150]}")
-        done += 1; st['done'].append(s['id']); used_today.append(s['id'])
-    st['history'] = (st['history'] + [dict(day=tagd, songs=used_today)])[-300:]; save(st)
+                o['queue'].insert(0, sid); break                                      # not posted: stays first in line
+            done += 1; o['done'].append(sid); used[v].append(sid); excl.add(sid)     # the other account takes a different song
+    st['round'] = max(O['neo']['round'], O['ocean']['round'])
+    st['history'] = (st['history'] + [dict(day=tagd, songs=used)])[-300:]; save(st)
     tg('🌅🌊 Ball-Bot 2 ' + (f'für {day:%d.%m.} geplant' if mode != 'now' else 'Test') + ':\n' + '\n'.join(lines))
     for d in glob.glob(os.path.join(DATA, 'out', '*')):
         if os.path.getmtime(d) < time.time() - 4 * 86400: subprocess.run(['rm', '-rf', d])

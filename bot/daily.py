@@ -178,6 +178,7 @@ def run(test=False):
             gone = {d[0] for dn in used.values() for d in dn} | {f[0] for f in failed}
             for v, job in jobs.items():
                 st[job.get('qkey') or LIBS[job['lib']][0]][:0] = [sid for sid in job['picks'] if sid not in gone and sid not in [d[0] for d in used.get(v, [])]]
+                qk_ = job.get('qkey') or LIBS[job['lib']][0]; st[qk_] = list(dict.fromkeys(st[qk_]))    # never twice in the queue (round change while picking)
                 if job.get('qkey') == 'bruv_queue': st['bruv_done'] += [d[0] for d in used.get(v, [])]
             st['part'] = {v: part0[v] + len(used.get(v, [])) for v in part0}
             st['pal_i'] = pal0 + max([len(d) for d in used.values()] or [0])
