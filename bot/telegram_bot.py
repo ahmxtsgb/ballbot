@@ -2,10 +2,11 @@
 import os, sys, re, time, json, shutil, tempfile, threading, subprocess
 import requests
 from .common import P, ROOT, TG_TOKEN, AUDIO_EXT, LIBS, LIBNAME, lib_songs, log, load, state, send, tg, label, esc, now
-from . import library
+from . import library, linkdl
 
 HELP = ('🎛 <b>Befehle</b>\n'
         'Schick mir Songs (MP3 & Co.), eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link – die gehen auf beide Accounts.\n'
+        '🎵 <b>TikTok-, YouTube- oder SoundCloud-Link</b> schicken: ich lade den Sound selbst runter (wie ssstik) und er kommt als Nächstes dran.\n'
         '⏱ <b>1-Minuten-Sounds</b> für justliftbruv: genauso, aber mit /min davor, z. B. „/min https://drive…“.\n\n'
         '/status – Überblick\n/naechste – die nächsten Songs\n/skip – nächsten englischen Song nach hinten · /skip de – nächsten deutschen\n'
         '/zeiten 14:00 18:30 22:30 – Post-Zeiten (justliftbruv postet 30–60 Min. später)\n'
@@ -72,15 +73,19 @@ class Bot:
                 st = load(); send(f"✅ {self.pending} neue(r) Song(s) gespeichert – {LIBNAME[self.plib]}: {len(lib_songs(st, self.plib))} Songs.", st['owner_chat']); self.pending = 0
 
     def import_link(self, url, chat, lib='en'):
-        send(f'⬇️ Lade den Link herunter … ({LIBNAME[lib]})', chat)
+        media = linkdl.is_media(url)
+        send(f'⬇️ Lade den Sound herunter … ({LIBNAME[lib]})' if media else f'⬇️ Lade den Link herunter … ({LIBNAME[lib]})', chat)
         try:
             tmp, files = library.download_link(url)
             try:
-                with state() as st: n = library.import_files(st, files, lib); tot = len(lib_songs(st, lib))
+                with state() as st: n = library.import_files(st, files, lib, priority=media); tot = len(lib_songs(st, lib))
             finally: shutil.rmtree(tmp, ignore_errors=True)
-            send(f'✅ {n} Song(s) aus dem Link übernommen – {LIBNAME[lib]}: {tot} Songs.' if n else '🤔 Im Link waren keine (neuen) Audio-Dateien.', chat)
+            if media and n: send(f'✅ „{esc(os.path.splitext(os.path.basename(files[0]))[0])}“ ist drin und kommt als Nächstes dran – {LIBNAME[lib]}: {tot} Songs.', chat)
+            elif n: send(f'✅ {n} Song(s) aus dem Link übernommen – {LIBNAME[lib]}: {tot} Songs.', chat)
+            else: send('🤔 Den Sound habe ich schon.' if media else '🤔 Im Link waren keine (neuen) Audio-Dateien.', chat)
         except Exception as e:
-            log.exception('link'); send(f'⚠️ Download hat nicht geklappt: {esc(e)}\nIst der Link auf „Jeder mit dem Link“ freigegeben?', chat)
+            log.exception('link')
+            send(f'⚠️ Download hat nicht geklappt: {esc(e)}' + ('' if media else '\nIst der Link auf „Jeder mit dem Link“ freigegeben?'), chat)
 
     def on_text(self, text, chat):
         url = re.search(r'https?://\S+', text)
@@ -125,7 +130,7 @@ class Bot:
 
     def run(self):
         offf = P('tg_offset'); off = int(open(offf).read()) if os.path.exists(offf) else 0
-        log.info('bot started')
+        log.info('bot started'); threading.Thread(target=linkdl.ensure, daemon=True).start()     # yt-dlp ready before the first link
         while True:
             try:
                 r = requests.get(f'https://api.telegram.org/bot{TG_TOKEN}/getUpdates', params={'offset': off, 'timeout': 10}, timeout=40).json()

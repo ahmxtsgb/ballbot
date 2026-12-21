@@ -52,6 +52,10 @@ def import_zip(st, zpath, priority=False, lib='en'):
 def download_link(url):
     """Downloads a shared link into a temp dir, returns the list of files."""
     tmp = tempfile.mkdtemp(dir=P('work'))
+    from . import linkdl
+    if linkdl.is_media(url):                     # TikTok / YouTube / SoundCloud ...: fetch the sound itself (like ssstik.io)
+        try: return tmp, linkdl.fetch(url, tmp)
+        except Exception: shutil.rmtree(tmp, ignore_errors=True); raise
     if 'drive.google.com' in url or 'docs.google.com' in url:
         import gdown, time
         last = None
@@ -79,9 +83,9 @@ def download_link(url):
     return tmp, files
 
 
-def import_files(st, files, lib='en'):
+def import_files(st, files, lib='en', priority=False):
     n = 0
     for f in files:
         if f.lower().endswith('.zip'): n += import_zip(st, f, lib=lib)
-        elif f.lower().endswith(AUDIO_EXT): n += add_file(st, f, os.path.basename(f), lib=lib)
+        elif f.lower().endswith(AUDIO_EXT): n += add_file(st, f, os.path.basename(f), priority=priority, lib=lib)
     return n
