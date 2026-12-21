@@ -9,7 +9,7 @@ PY = sys.executable; R30 = os.path.join(HERE, 'render30.py')
 VARIANTS = {'balls': dict(a0=-1.1, dgn=0.0, theme='pastel'),
             'bruv': dict(a0=-2.3, dgn=-0.15, theme=None, skin='nw', style='halo'),      # justliftbruv  (since 19.12.: neon-white HALO)
             'neo': dict(a0=-1.7, dgn=-0.07, theme=None, skin='nw', style='vinyl'),      # letballout    (since 19.12.: neon-white VINYL)
-            'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='nw', style='dots'),      # justproductslift (since 19.12.: neon-white DOTS)
+            'ocean': dict(a0=-0.6, dgn=0.06, theme=None, skin='nw', style='sonar'),     # justproductslift (since 21.12.: neon-white SONAR; 19.-21.12. DOTS)
             'bruv_space': dict(a0=-2.3, dgn=-0.15, theme=None, skin='space'), 'neo_synth': dict(a0=-1.7, dgn=-0.07, theme=None, skin='neo'),
             'ocean_deep': dict(a0=-0.6, dgn=0.06, theme=None, skin='ocean'),
             'nw_sonar': dict(a0=-0.6, dgn=0.06, theme=None, skin='nw', style='sonar'),             # old looks, kept for a quick switch back

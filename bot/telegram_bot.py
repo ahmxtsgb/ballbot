@@ -5,8 +5,9 @@ from .common import P, ROOT, TG_TOKEN, AUDIO_EXT, LIBS, LIBNAME, lib_songs, log,
 from . import library, linkdl
 
 HELP = ('🎛 <b>Befehle</b>\n'
-        'Schick mir Songs (MP3 & Co.), eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link – die gehen auf beide Accounts.\n'
-        '🎵 <b>TikTok-, YouTube- oder SoundCloud-Link</b> schicken: ich lade den Sound selbst runter (wie ssstik) und er kommt als Nächstes dran.\n'
+        'Schick mir Songs (MP3 & Co.), eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link – die gehen auf alle Ball-Accounts.\n'
+        'Neue Songs kommen hinten in die Reihe: jeder Account spielt erst alle Songs einmal, bevor er einen wiederholt.\n'
+        '🎵 <b>TikTok-, YouTube- oder SoundCloud-Link</b> schicken: ich lade den Sound selbst runter (wie ssstik) und hänge ihn hinten an.\n'
         '⏱ <b>1-Minuten-Sounds</b> für justliftbruv: genauso, aber mit /min davor, z. B. „/min https://drive…“.\n\n'
         '/status – Überblick\n/naechste – die nächsten Songs\n/skip – nächsten englischen Song nach hinten · /skip de – nächsten deutschen\n'
         '/zeiten 14:00 18:30 22:30 – Post-Zeiten (justliftbruv postet 30–60 Min. später)\n'
@@ -61,7 +62,7 @@ class Bot:
             download(f['file_id'], dst)
             with state() as st:
                 if name.lower().endswith('.zip'): n = library.import_zip(st, dst, lib=lib)
-                elif name.lower().endswith(AUDIO_EXT): n = library.add_file(st, dst, name, priority=True, lib=lib)
+                elif name.lower().endswith(AUDIO_EXT): n = library.add_file(st, dst, name, priority=False, lib=lib)
                 else: n = -1
         finally: shutil.rmtree(tmp, ignore_errors=True)
         if n < 0: return send('🤔 Das ist keine Audio-Datei.', chat)
@@ -78,9 +79,9 @@ class Bot:
         try:
             tmp, files = library.download_link(url)
             try:
-                with state() as st: n = library.import_files(st, files, lib, priority=media); tot = len(lib_songs(st, lib))
+                with state() as st: n = library.import_files(st, files, lib); tot = len(lib_songs(st, lib))
             finally: shutil.rmtree(tmp, ignore_errors=True)
-            if media and n: send(f'✅ „{esc(os.path.splitext(os.path.basename(files[0]))[0])}“ ist drin und kommt als Nächstes dran – {LIBNAME[lib]}: {tot} Songs.', chat)
+            if media and n: send(f'✅ „{esc(os.path.splitext(os.path.basename(files[0]))[0])}“ ist drin (hinten angehängt) – {LIBNAME[lib]}: {tot} Songs.', chat)
             elif n: send(f'✅ {n} Song(s) aus dem Link übernommen – {LIBNAME[lib]}: {tot} Songs.', chat)
             else: send('🤔 Den Sound habe ich schon.' if media else '🤔 Im Link waren keine (neuen) Audio-Dateien.', chat)
         except Exception as e:

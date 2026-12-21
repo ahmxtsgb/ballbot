@@ -39,8 +39,8 @@ def bruv_pick(st, k, exclude=()):
         nxt = (st['priority'] + st['queue'] + [None])[0]
         k0 = ((valid.index(nxt) if nxt in valid else 0) + len(valid) // 2) % len(valid)
         st['bruv_queue'], st['bruv_done'], st['bruv_cycle'] = valid[k0:] + valid[:k0], [], 1
-    q = [x for x in st['bruv_queue'] if x in valid]                    # removed songs out, new songs (e.g. trend songs) in front
-    q[:0] = [x for x in valid if x not in q and x not in st['bruv_done']]; st['bruv_queue'] = q
+    q = [x for x in st['bruv_queue'] if x in valid]                    # removed songs out, new songs at the END (21.12.: old order stays)
+    q += [x for x in valid if x not in q and x not in st['bruv_done']]; st['bruv_queue'] = q
     out, skipped, refilled = [], [], False
     while len(out) < k:
         if not st['bruv_queue']:

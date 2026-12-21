@@ -28,7 +28,7 @@ ACCOUNTS = [  # name, key, account id, bot, format
     ('triangletho', E2.get('BATTLE_ZERNIO_KEY'), E2.get('BATTLE_ACCOUNT_ID'), 'triangletho', 'COUNTRY BATTLE: 2 flag balls race, x2 orbs double POWER (since 19.12.; before: 1vs1 money battle)'),
     ('cubethat', E2.get('BATTLE_ZERNIO_KEY'), E2.get('CUBE_ACCOUNT_ID'), 'cubethat', 'STRENGTH vs NUMBERS duel (1 ball xN vs swarm +N, since 18.12.; before: $2 -> $4 billion merge)'),
     (E3.get('B2_NEO_NAME', 'letballout'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_NEO_ID'), 'ballbot2', 'ball escape, NEON-WHITE VINYL look since 19.12. (record grooves, dark label; before: synthwave + streak)'),
-    (E3.get('B2_OCEAN_NAME', 'ocean'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_OCEAN_ID'), 'ballbot2', 'ball escape, NEON-WHITE DOTS look since 19.12. (dot rings, LED counter; before: deep ocean + streak)'),
+    (E3.get('B2_OCEAN_NAME', 'ocean'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_OCEAN_ID'), 'ballbot2', 'ball escape, NEON-WHITE SONAR look since 21.12. (sweep beam, depth in metres; 19.-21.12. DOTS, before: deep ocean + streak)'),
 ]
 
 
