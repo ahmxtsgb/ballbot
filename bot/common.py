@@ -14,6 +14,7 @@ ACCOUNTS = {'balls': os.environ.get('ZERNIO_BALLS_ID', '6b210fc12f7e36fda9ac2595
             'bruv': os.environ.get('ZERNIO_BRUV_ID', '6aff1338b7eed013b9bcff7d')}
 NAMES = {'balls': 'justliftballs', 'bruv': 'justliftbruv'}
 AUDIO_EXT = ('.mp3', '.m4a', '.wav', '.ogg', '.oga', '.opus', '.aac', '.flac', '.webm')
+ACCOUNTS_OFF = {'bruv'}     # 21.12. 18:24: justliftbruv paused by the user ("da kommt bald was neues"): nothing is rendered or planned for it
 DEFAULTS = dict(songs=[], queue=[], priority=[], cycle=1, paused=False, times=['14:00', '18:30', '22:30'], offset_min=[30, 60],
                 owner_chat=None, history=[], pal_i=0, next_id=1, last_run=None, warned=[],
                 de_queue=[], de_priority=[], de_cycle=1, bruv_long=False)

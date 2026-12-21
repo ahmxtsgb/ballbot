@@ -1,10 +1,11 @@
 # One-off: plan the missing justliftbruv videos of a day (its own songs of that run, older runs: the justliftballs songs).   python -m bot.bruvfill [YYYY-MM-DD]  (default: tomorrow)
 import os, sys, fcntl, random, hashlib, datetime as dt
-from .common import P, TZNAME, ACCOUNTS, NAMES, load, song_by_id, now, label, send, esc
+from .common import P, TZNAME, ACCOUNTS, ACCOUNTS_OFF, NAMES, load, song_by_id, now, label, send, esc
 from . import zernio, captions
 from .daily import run_song, for_tiktok, preview
 from .common import send_video
 
+if 'bruv' in ACCOUNTS_OFF: send('⏸ justliftbruv ist pausiert – ich plane dort nichts.'); raise SystemExit(0)
 lk = open(P('daily.lock'), 'w'); print('Warte, bis der 19:00-Lauf fertig ist …', flush=True); fcntl.flock(lk, fcntl.LOCK_EX)
 st = load(); arg = [a for a in sys.argv[1:] if len(a) == 10 and a[4] == '-']
 day = dt.date.fromisoformat(arg[0]) if arg else (now() + dt.timedelta(days=1)).date(); tag = day.isoformat()

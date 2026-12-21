@@ -1,7 +1,7 @@
 # Nightly job: English songs -> justliftballs look, German songs -> black-hole look on justliftbruv -> scheduled on TikTok via Zernio
 # for tomorrow -> previews + summary in Telegram -> reach check.   python -m bot.daily [--test]
 import os, sys, shutil, random, hashlib, subprocess, fcntl, time, datetime as dt
-from .common import P, ROOT, DRY, TZNAME, ACCOUNTS, NAMES, LIBS, LIB_OF, LIBNAME, lib_songs, log, now, load, state, song_by_id, label, send, send_video, esc
+from .common import P, ROOT, DRY, TZNAME, ACCOUNTS, ACCOUNTS_OFF, NAMES, LIBS, LIB_OF, LIBNAME, lib_songs, log, now, load, state, song_by_id, label, send, send_video, esc
 sys.path.insert(0, os.path.join(ROOT, 'engine'))
 import run_song
 from . import zernio, captions, songid, monitor
@@ -110,6 +110,7 @@ def run(test=False):
         n = 1 if test else len(st['times'])
         long_on = st['bruv_long']
         for v in ('balls', 'bruv'):
+            if v in ACCOUNTS_OFF: continue                      # paused account: no render, no post
             if v == 'bruv' and not long_on:                      # normal mode: main library, but its own order (B3)
                 if not lib_songs(st, 'en'): continue
                 ids = (st['priority'] + st['queue'] + [s['id'] for s in lib_songs(st, 'en')])[1:2] if test else \
