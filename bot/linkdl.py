@@ -81,6 +81,31 @@ def _video_ids(o, out):
     return out
 
 
+def _by_id(o, i):
+    """the dict whose 'id' is i (e.g. the sound object on a sound page)"""
+    if isinstance(o, dict):
+        if str(o.get('id')) == i: return o
+        o = list(o.values())
+    if isinstance(o, list):
+        for v in o:
+            r = _by_id(v, i)
+            if r is not None: return r
+    return None
+
+
+def _id_lists(o, out):
+    """video ids that TikTok sometimes keeps as plain lists of ids (itemList: ['74…', …])"""
+    if isinstance(o, list) and o and all(isinstance(x, str) and x.isdigit() and 17 <= len(x) <= 20 for x in o): out += o
+    elif isinstance(o, dict):
+        for v in o.values(): _id_lists(v, out)
+    elif isinstance(o, list):
+        for v in o: _id_lists(v, out)
+    return out
+
+
+def _peek(r): return f"{getattr(r, 'status_code', '?')} {re.sub(r'\s+', ' ', (getattr(r, 'text', '') or '')[:70])}"
+
+
 def page_json(html):
     out = []
     for m in re.finditer(r'<script[^>]*type="application/json"[^>]*>(.*?)</script>', html, re.S):
@@ -127,7 +152,12 @@ def tiktok(url, out_dir, trace):
     if mu:
         f = _save(s, _play(mu), out_dir, _name(mu), trace, 'Seite')
         if f: trace.append('✓ Seite'); return [f]
-    else: trace.append(f"Seite: keine Sound-Daten ({len(data)} JSON-Blöcke)")
+    else:
+        so = next((x for x in (_by_id(d, music_id) for d in data) if x is not None), None) if music_id else None
+        if so is not None:
+            urls = {k: (str(v)[:40] or 'leer') for k, v in so.items() if 'url' in k.lower() or 'play' in k.lower()}
+            trace.append(f"Seite: Sound ohne Audio ({', '.join(f'{k}={v}' for k, v in urls.items()) or 'keine Audio-Felder'}; {so.get('title', '')[:40]})")
+        else: trace.append(f"Seite: keine Sound-Daten ({len(data)} JSON-Blöcke)")
     if video_id:                                                                            # 2. embed page (videos)
         try:
             mu = music_from_html(_get(s, f'https://www.tiktok.com/embed/v2/{video_id}').text)
@@ -138,25 +168,31 @@ def tiktok(url, out_dir, trace):
         except Exception as e: trace.append(f'Embed: {str(e)[:80]}')
     if music_id:                                                                            # 3. TikTok web API for sounds
         try:
-            j = _get(s, 'https://www.tiktok.com/api/music/detail/', params=dict(musicId=music_id, aid='1988', app_name='tiktok_web',
-                                                                              device_platform='web_pc', app_language='en')).json()
+            rr = _get(s, 'https://www.tiktok.com/api/music/detail/', params=dict(musicId=music_id, aid='1988', app_name='tiktok_web',
+                                                                               device_platform='web_pc', app_language='en')); j = rr.json()
             mu = _find_music(j)
             if mu:
                 f = _save(s, _play(mu), out_dir, _name(mu), trace, 'API')
                 if f: trace.append('✓ API'); return [f]
             else: trace.append(f"API: {str(j.get('statusMsg') or j.get('status_msg') or j.get('statusCode') or 'kein Sound')[:60]}")
-        except Exception as e: trace.append(f'API: {str(e)[:80]}')
-    try:                                                                                    # 4. tikwm.com (what sites like ssstik do)
-        api = 'https://www.tikwm.com/api/music/info' if music_id else 'https://www.tikwm.com/api/'
-        j = s.get(api, params={'url': final if (music_id or video_id) else url}, headers={'User-Agent': UA}, timeout=30).json(); d = j.get('data') or {}
-        mi = d if music_id else (d.get('music_info') or {}); p = mi.get('play') or (None if music_id else d.get('music'))
-        if j.get('code') == 0 and isinstance(p, str) and p:
-            p = p if p.startswith('http') else 'https://www.tikwm.com' + p
-            f = _save(s, p, out_dir, f"{mi.get('author') or ''} - {mi.get('title') or d.get('title') or 'sound'}", trace, 'tikwm')
-            if f: trace.append('✓ tikwm'); return [f]
-        else: trace.append(f"tikwm: {str(j.get('msg') or 'kein Audio')[:60]}")
-    except Exception as e: trace.append(f'tikwm: {str(e)[:80]}')
-    vids = [video_id] if video_id else list(dict.fromkeys(_video_ids(data, [])))[:3]       # 5. yt-dlp on a video (with that sound)
+        except Exception as e: trace.append(f'API: {str(e)[:50]} / {_peek(locals().get("rr"))}')
+    api = 'https://www.tikwm.com/api/music/info' if music_id else 'https://www.tikwm.com/api/'           # 4. tikwm.com (like ssstik)
+    for how in ('get', 'post'):
+        rr = None
+        try:
+            q = {'url': final if (music_id or video_id) else url, 'hd': '1'}
+            rr = s.get(api, params=q, headers={'User-Agent': UA}, timeout=30) if how == 'get' else s.post(api, data=q, headers={'User-Agent': UA}, timeout=30)
+            j = rr.json(); d = j.get('data') or {}
+            mi = d if music_id else (d.get('music_info') or {}); p = mi.get('play') or (None if music_id else d.get('music'))
+            if j.get('code') == 0 and isinstance(p, str) and p:
+                p = p if p.startswith('http') else 'https://www.tikwm.com' + p
+                f = _save(s, p, out_dir, f"{mi.get('author') or ''} - {mi.get('title') or d.get('title') or 'sound'}", trace, 'tikwm')
+                if f: trace.append(f'✓ tikwm ({how})'); return [f]
+            else: trace.append(f"tikwm {how}: {str(j.get('msg') or 'kein Audio')[:60]}")
+        except Exception as e: trace.append(f'tikwm {how}: {str(e)[:40]} / {_peek(rr)}')
+    vids = [video_id] if video_id else list(dict.fromkeys(_video_ids(data, []) + _id_lists(data, []) +                      # 5. yt-dlp on a video
+                                                          re.findall(r'/video/(\d{17,20})', html)))[:4]                         #    that uses the sound
+    trace.append(f'Videos mit dem Sound: {len(vids)}')
     if not vids: trace.append('yt-dlp: kein Video zum Sound gefunden')
     for vid in vids:
         r = ytdlp_audio(f'https://www.tiktok.com/@_/video/{vid}', out_dir); f = found(out_dir)
