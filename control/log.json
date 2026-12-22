@@ -249,5 +249,21 @@
   "at": "2026-12-21T18:30",
   "ok": true,
   "result": "Code aktualisiert:  4 files changed, 6 insertions(+), 3 deletions(-)"
+ },
+ {
+  "id": "2026-12-22-linkdl-status-1",
+  "action": "status",
+  "args": {},
+  "at": "2026-12-22T16:45",
+  "ok": true,
+  "result": "Server-Status in control/status.json"
+ },
+ {
+  "id": "2026-12-22-linkdl-pull-2",
+  "action": "git_pull",
+  "args": {},
+  "at": "2026-12-22T16:45",
+  "ok": true,
+  "result": "Code aktualisiert:  2 files changed, 149 insertions(+), 35 deletions(-)"
  }
 ]
