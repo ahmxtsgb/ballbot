@@ -222,5 +222,12 @@
   "args": {},
   "reason": "justliftbruv-Pause auf den Server (19:00-Lauf plant dort nichts mehr)",
   "approved": "Nutzer am 21.12. 18:24: 'auf justlivtbruv ab sofort stoppen die posts da kommt bald was neues'"
+ },
+ {
+  "id": "2026-12-22-linkdl-status-1",
+  "action": "status",
+  "args": {},
+  "reason": "Log vom fehlgeschlagenen TikTok-Sound-Download ansehen",
+  "approved": "Nutzer am 22.12. 16:37 (Screenshot: Download hat nicht geklappt: No working app info is available): 'fix das sofort'"
  }
 ]
