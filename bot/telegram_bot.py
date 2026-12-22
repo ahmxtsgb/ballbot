@@ -7,7 +7,7 @@ from . import library, linkdl
 HELP = ('🎛 <b>Befehle</b>\n'
         'Schick mir Songs (MP3 & Co.), eine ZIP bis 20 MB oder einen Google-Drive-/Dropbox-Link – die gehen auf alle Ball-Accounts.\n'
         'Neue Songs kommen hinten in die Reihe: jeder Account spielt erst alle Songs einmal, bevor er einen wiederholt.\n'
-        '🎵 <b>TikTok-, YouTube- oder SoundCloud-Link</b> schicken: ich lade den Sound selbst runter (wie ssstik) und hänge ihn hinten an.\n'
+        '🎵 <b>SoundCloud-/YouTube-Link</b> schicken: ich lade den Sound selbst runter und hänge ihn hinten an. TikTok sperrt unseren Server – TikTok-Sounds bitte als MP3 schicken (z. B. über ssstik).\n'
         '⏱ <b>1-Minuten-Sounds</b> für justliftbruv: genauso, aber mit /min davor, z. B. „/min https://drive…“.\n\n'
         '/status – Überblick\n/naechste – die nächsten Songs\n/skip – nächsten englischen Song nach hinten · /skip de – nächsten deutschen\n'
         '/zeiten 14:00 18:30 22:30 – Post-Zeiten (justliftbruv postet 30–60 Min. später)\n'

@@ -1,7 +1,8 @@
 # Sound from a TikTok / YouTube / SoundCloud / Instagram ... link -> audio file (what ssstik.io does, without the website).
 # TikTok (video AND sound links) tries several ways one after the other and keeps a short trace of what failed:
 #   1. the page itself (TikTok puts the original sound's playUrl into the page data)   2. TikTok's embed page (videos)
-#   3. TikTok's web API for sounds   4. tikwm.com (a public TikTok download API, like ssstik)   5. yt-dlp on a video (with that sound)
+#   3. TikTok's web API for sounds   4. yt-dlp on a video (with that sound)
+# If TikTok blocks this server ("Your IP address is blocked"), that is accepted: the user sends the MP3 instead (no workaround).
 # yt-dlp is never used on a sound page directly: it needs TikTok's app API there, which TikTok blocked ("No working app info").
 # yt-dlp installs itself into the bot's venv on first use and updates itself when a download fails (sites change often).
 import os, re, sys, json, subprocess
@@ -176,20 +177,6 @@ def tiktok(url, out_dir, trace):
                 if f: trace.append('✓ API'); return [f]
             else: trace.append(f"API: {str(j.get('statusMsg') or j.get('status_msg') or j.get('statusCode') or 'kein Sound')[:60]}")
         except Exception as e: trace.append(f'API: {str(e)[:50]} / {_peek(locals().get("rr"))}')
-    api = 'https://www.tikwm.com/api/music/info' if music_id else 'https://www.tikwm.com/api/'           # 4. tikwm.com (like ssstik)
-    for how in ('get', 'post'):
-        rr = None
-        try:
-            q = {'url': final if (music_id or video_id) else url, 'hd': '1'}
-            rr = s.get(api, params=q, headers={'User-Agent': UA}, timeout=30) if how == 'get' else s.post(api, data=q, headers={'User-Agent': UA}, timeout=30)
-            j = rr.json(); d = j.get('data') or {}
-            mi = d if music_id else (d.get('music_info') or {}); p = mi.get('play') or (None if music_id else d.get('music'))
-            if j.get('code') == 0 and isinstance(p, str) and p:
-                p = p if p.startswith('http') else 'https://www.tikwm.com' + p
-                f = _save(s, p, out_dir, f"{mi.get('author') or ''} - {mi.get('title') or d.get('title') or 'sound'}", trace, 'tikwm')
-                if f: trace.append(f'✓ tikwm ({how})'); return [f]
-            else: trace.append(f"tikwm {how}: {str(j.get('msg') or 'kein Audio')[:60]}")
-        except Exception as e: trace.append(f'tikwm {how}: {str(e)[:40]} / {_peek(rr)}')
     vids = [video_id] if video_id else list(dict.fromkeys(_video_ids(data, []) + _id_lists(data, []) +                      # 5. yt-dlp on a video
                                                           re.findall(r'/video/(\d{17,20})', html)))[:4]                         #    that uses the sound
     trace.append(f'Videos mit dem Sound: {len(vids)}')
@@ -198,7 +185,15 @@ def tiktok(url, out_dir, trace):
         r = ytdlp_audio(f'https://www.tiktok.com/@_/video/{vid}', out_dir); f = found(out_dir)
         if f: trace.append('✓ yt-dlp'); return f
         trace.append(f'yt-dlp: {_why(r.stderr)[:90]}')
+        if 'IP address is blocked' in (r.stderr or ''): raise Blocked()                     # TikTok blocks this server: accept that
     return []
+
+
+class Blocked(Exception): pass
+
+
+BLOCKED = ('TikTok sperrt Downloads von unserem Server. Lad den Sound bitte mit ssstik auf dem Handy runter und schick mir die MP3 '
+           '(teilen → Telegram → hier rein), dann hänge ich ihn hinten an.')
 
 
 def ytdlp_audio(url, out_dir):
@@ -226,14 +221,12 @@ def fetch(url, out_dir, trace=None):
     trace = [] if trace is None else trace
     if 'spotify.com' in host(url): raise RuntimeError('Spotify-Links gehen leider nicht (Kopierschutz). Schick mir den TikTok-, YouTube- oder SoundCloud-Link zum Song.')
     if 'tiktok.com' in host(url):
-        for attempt in range(2):
-            try: f = tiktok(url, out_dir, trace)
-            except Exception as e: f = []; trace.append(f'Fehler: {str(e)[:100]}')
-            if f: log.info('tiktok ok: %s | %s', os.path.basename(f[0]), ' · '.join(trace)); return f
-            if attempt == 0: ensure(update=True); trace.append('— 2. Versuch mit frischem yt-dlp —')
+        try: f = tiktok(url, out_dir, trace)
+        except Blocked: log.warning('tiktok blocked: %s', ' · '.join(trace)); raise RuntimeError(BLOCKED)
+        except Exception as e: f = []; trace.append(f'Fehler: {str(e)[:100]}')
+        if f: log.info('tiktok ok: %s | %s', os.path.basename(f[0]), ' · '.join(trace)); return f
         log.warning('tiktok failed: %s', ' · '.join(trace))
-        raise RuntimeError('TikTok hat den Sound nicht rausgegeben. Schick mir bitte den Link zu einem Video mit dem Sound oder die MP3. '
-                           f"[{' · '.join(t for t in trace if not t.startswith('Client'))[:400]}]")
+        raise RuntimeError('TikTok hat den Sound nicht rausgegeben. Schick mir bitte die MP3 (z. B. mit ssstik runtergeladen), dann hänge ich sie hinten an.')
     r = None
     for attempt in range(2):
         r = ytdlp_audio(url, out_dir)
