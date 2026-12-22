@@ -172,6 +172,13 @@ def do(job):
         out = run(['git', '-C', '/opt/ballbot', 'pull', '--ff-only']); run(['systemctl', 'restart', 'ballbot-bot.service'])
         return 'Code aktualisiert: ' + out.splitlines()[-1] if out else 'Code aktualisiert'
     if a == 'status': return status()
+    if a == 'test_link':                                                 # read only: try a sound link exactly like the Telegram bot, report every step
+        url = str(args.get('url', ''))
+        if not re.match(r'^https?://', url): raise ValueError('url: https://…')
+        if DRY: return f'(dry) test_link {url}'
+        e = dict(os.environ); e.update(env_of('ballbot.env'))
+        r = subprocess.run(['/opt/ballbot/venv/bin/python', '-m', 'bot.linkdl', url], cwd='/opt/ballbot', env=e, capture_output=True, text=True, timeout=900)
+        return ((r.stdout or '').strip().splitlines() or [''])[-1][:2500] or (r.stderr or '')[-1200:]
     if a == 'posts':                                                     # read only: the account's posts incl. Zernio/TikTok error texts
         b = acct_of(args); req, acc = zernio(b); seen = {}; errs = []
         for params in ({'limit': 100}, {'status': 'failed', 'limit': 50}, {'status': 'scheduled', 'limit': 100}):
@@ -199,7 +206,7 @@ def do(job):
         env, cmd = CATCHUP[b]; unit = 'claude-catchup-' + re.sub(r'[^a-zA-Z0-9-]', '-', str(job.get('id')))[:40]
         run(['systemd-run', '--unit', unit, '--collect', f'--property=EnvironmentFile={os.path.join(ETC, env)}'] + cmd)
         return f'{b}: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)'
-    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, fill_bruv, restart_telegram, git_pull, status, "
+    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, fill_bruv, restart_telegram, git_pull, status, test_link, "
                      f"posts, clear_scheduled, catchup)")
 
 
