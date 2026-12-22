@@ -229,5 +229,21 @@
   "args": {},
   "reason": "Log vom fehlgeschlagenen TikTok-Sound-Download ansehen",
   "approved": "Nutzer am 22.12. 16:37 (Screenshot: Download hat nicht geklappt: No working app info is available): 'fix das sofort'"
+ },
+ {
+  "id": "2026-12-22-linkdl-pull-2",
+  "action": "git_pull",
+  "args": {},
+  "reason": "reparierter TikTok-Sound-Download auf den Server",
+  "approved": "Nutzer am 22.12. 16:37 (Screenshot: TikTok-Link → Download hat nicht geklappt: No working app info is available): 'fix das sofort'"
+ },
+ {
+  "id": "2026-12-22-linkdl-test-1",
+  "action": "test_link",
+  "args": {
+   "url": "https://vm.tiktok.com/ZG9aGmrwLwbR8-h6eSJ/"
+  },
+  "reason": "den Link vom Nutzer testen (nur lesen, nichts wird gespeichert)",
+  "approved": "Nutzer am 22.12. 16:37 (Screenshot: TikTok-Link → Download hat nicht geklappt: No working app info is available): 'fix das sofort'"
  }
 ]
