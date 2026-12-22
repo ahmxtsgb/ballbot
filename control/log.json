@@ -283,5 +283,25 @@
   "at": "2026-12-22T17:15",
   "ok": true,
   "result": "Code aktualisiert:  1 file changed, 51 insertions(+), 15 deletions(-)"
+ },
+ {
+  "id": "2026-12-22-linkdl-test-2",
+  "action": "test_link",
+  "args": {
+   "url": "https://vm.tiktok.com/ZG9aGmrwLwbR8-h6eSJ/"
+  },
+  "at": "2026-12-22T17:31",
+  "ok": true,
+  "result": "{\"result\": [\"FEHLER: TikTok hat den Sound nicht rausgegeben. Schick mir bitte den Link zu einem Video mit dem Sound oder die MP3. [Ziel: Sound 7647536724906952705 (392355 Zeichen) · Seite: keine Sound-Daten (8 JSON-Blöcke) · API: Expecting value: line 1 column 1 (char 0) / 200  · tikwm get: Expecting value: line 1 colum\"], \"trace\": [\"Client: chrome\", \"Ziel: Sound 7647536724906952705 (392355 Zeichen)\", \"Seite: keine Sound-Daten (8 JSON-Blöcke)\", \"API: Expecting value: line 1 column 1 (char 0) / 200 \", \"tikwm get: Expecting value: line 1 column 1 (char 0 / 403 <!DOCTYPE html><html lang=\\\"en-US\\\"><head><title>Just a moment...</title\", \"tikwm post: Expecting value: line 1 column 1 (char 0 / 403 <!DOCTYPE html><html lang=\\\"en-US\\\"><head><title>Just a moment...</title\", \"Videos mit dem Sound: 4\", \"yt-dlp: [TikTok] 7076288989640055298: Your IP address is blocked from accessing this post\", \"yt-dlp: [TikTok] 7078299661441702406: Your IP address is blocked from accessing this post\", \"yt-dlp: [TikTok] 7078299661806606854: Your IP address is blocked from accessing this post\", \"yt-dlp: [TikTok] 7078299662016322054: Your IP address is blocked from accessing this post\", \"— 2. Versuch mit frischem yt-dlp —\", \"Client: chrome\", \"Ziel: Sound 7647536724906952705 (396919 Zeichen)\", \"Seite: keine Sound-Daten (8 JSON-Blöcke)\", \"API: Expecting value: line 1 column 1 (char 0) / 200 \", \"tikwm get: Expecting value: line 1 column 1 (char 0 / 403 <!DOCTYPE html><html lang=\\\"en-US\\\"><head><title>Just a moment...</title\", \"tikwm post: Expecting value: line 1 column 1 (char 0 / 403 <!DOCTYPE html><html lang=\\\"en-US\\\"><head><title>Just a moment...</title\", \"Videos mit dem Sound: 4\", \"yt-dlp: [TikTok] 7076288989640055298: Your IP address is blocked from accessing this post\", \"yt-dlp: [TikTok] 7078299661441702406: Your IP address is blocked from accessing this post\", \"yt-dlp: [TikTok] 7078299661806606854: Your IP address is blocked from accessing this post\", \"yt-dlp: [TikTok] 7078299662016322054: Your IP address is blocked from accessing this post\"]}"
+ },
+ {
+  "id": "2026-12-22-linkdl-test-3",
+  "action": "test_link",
+  "args": {
+   "url": "https://www.tiktok.com/@cubethat0/video/7720642466998717729"
+  },
+  "at": "2026-12-22T17:31",
+  "ok": true,
+  "result": "{\"result\": [\"FEHLER: TikTok hat den Sound nicht rausgegeben. Schick mir bitte den Link zu einem Video mit dem Sound oder die MP3. [Ziel: Video 7720642466998717729 (410188 Zeichen) · Seite: keine Sound-Daten (8 JSON-Blöcke) · Embed: keine Sound-Daten · tikwm get: Url parsing is failed! Please check url. · tikwm post: Url\"], \"trace\": [\"Client: chrome\", \"Ziel: Video 7720642466998717729 (410188 Zeichen)\", \"Seite: keine Sound-Daten (8 JSON-Blöcke)\", \"Embed: keine Sound-Daten\", \"tikwm get: Url parsing is failed! Please check url.\", \"tikwm post: Url parsing is failed! Please check url.\", \"Videos mit dem Sound: 1\", \"yt-dlp: [TikTok] 7720642466998717729: Your IP address is blocked from accessing this post\", \"— 2. Versuch mit frischem yt-dlp —\", \"Client: chrome\", \"Ziel: Video 7720642466998717729 (411428 Zeichen)\", \"Seite: keine Sound-Daten (8 JSON-Blöcke)\", \"Embed: keine Sound-Daten\", \"tikwm get: Url parsing is failed! Please check url.\", \"tikwm post: Url parsing is failed! Please check url.\", \"Videos mit dem Sound: 1\", \"yt-dlp: [TikTok] 7720642466998717729: Your IP address is blocked from accessing this post\"]}"
  }
 ]
