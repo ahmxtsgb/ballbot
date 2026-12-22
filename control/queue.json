@@ -245,5 +245,30 @@
   },
   "reason": "den Link vom Nutzer testen (nur lesen, nichts wird gespeichert)",
   "approved": "Nutzer am 22.12. 16:37 (Screenshot: TikTok-Link → Download hat nicht geklappt: No working app info is available): 'fix das sofort'"
+ },
+ {
+  "id": "2026-12-22-linkdl-pull-3",
+  "action": "git_pull",
+  "args": {},
+  "reason": "TikTok-Sound-Download: Weg über Videos mit dem Sound",
+  "approved": "Nutzer am 22.12. 16:37 (TikTok-Link → Download hat nicht geklappt): 'fix das sofort'"
+ },
+ {
+  "id": "2026-12-22-linkdl-test-2",
+  "action": "test_link",
+  "args": {
+   "url": "https://vm.tiktok.com/ZG9aGmrwLwbR8-h6eSJ/"
+  },
+  "reason": "Sound-Link vom Nutzer erneut testen (nur lesen)",
+  "approved": "Nutzer am 22.12. 16:37 (TikTok-Link → Download hat nicht geklappt): 'fix das sofort'"
+ },
+ {
+  "id": "2026-12-22-linkdl-test-3",
+  "action": "test_link",
+  "args": {
+   "url": "https://www.tiktok.com/@cubethat0/video/7720642466998717729"
+  },
+  "reason": "Video-Link testen (eigenes cubethat-Video, nur lesen)",
+  "approved": "Nutzer am 22.12. 16:37 (TikTok-Link → Download hat nicht geklappt): 'fix das sofort'"
  }
 ]
