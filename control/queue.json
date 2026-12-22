@@ -270,5 +270,12 @@
   },
   "reason": "Video-Link testen (eigenes cubethat-Video, nur lesen)",
   "approved": "Nutzer am 22.12. 16:37 (TikTok-Link → Download hat nicht geklappt): 'fix das sofort'"
+ },
+ {
+  "id": "2026-12-22-linkdl-pull-4",
+  "action": "git_pull",
+  "args": {},
+  "reason": "TikTok-Sperre: klare Meldung im Bot statt Fehlertext, kein Drittanbieter-Umweg",
+  "approved": "Nutzer am 22.12. 16:37 (TikTok-Link → Download hat nicht geklappt): 'fix das sofort'"
  }
 ]
