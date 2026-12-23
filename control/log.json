@@ -319,5 +319,25 @@
   "at": "2026-12-23T12:45",
   "ok": true,
   "result": "Code aktualisiert:  5 files changed, 80 insertions(+), 22 deletions(-)"
+ },
+ {
+  "id": "2026-12-23-balls-clear",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "justliftballs"
+  },
+  "at": "2026-12-23T13:00",
+  "ok": true,
+  "result": "justliftballs: 3 geplante Posts gelöscht"
+ },
+ {
+  "id": "2026-12-23-balls-fill",
+  "action": "fill_balls",
+  "args": {
+   "date": "2026-12-23"
+  },
+  "at": "2026-12-23T13:00",
+  "ok": true,
+  "result": "justliftballs für 23.12.: Videos werden neu gerendert und eingeplant (~15 Min., Übersicht kommt in Telegram)"
  }
 ]
