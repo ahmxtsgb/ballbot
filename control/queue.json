@@ -277,5 +277,30 @@
   "args": {},
   "reason": "TikTok-Sperre: klare Meldung im Bot statt Fehlertext, kein Drittanbieter-Umweg",
   "approved": "Nutzer am 22.12. 16:37 (TikTok-Link → Download hat nicht geklappt): 'fix das sofort'"
+ },
+ {
+  "id": "2026-12-23-balls-pull",
+  "action": "git_pull",
+  "args": {},
+  "reason": "neuer justliftballs-Look (ohne Schrift, Timing betont) auf den Server",
+  "approved": "Nutzer am 23.12. 12:25: 'mach ab sofort egal ab jetzt alle videos die bei justliftballs hochkommen besser nimm auch die schrift runter ... dieses perfect timing soll noch mehr zu vorschein kommen'"
+ },
+ {
+  "id": "2026-12-23-balls-clear",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "justliftballs"
+  },
+  "reason": "die 3 heutigen Videos im alten Look (mit Schrift) aus dem Plan nehmen",
+  "approved": "Nutzer am 23.12. 12:25: 'mach ab sofort egal ab jetzt alle videos die bei justliftballs hochkommen besser nimm auch die schrift runter ... dieses perfect timing soll noch mehr zu vorschein kommen'"
+ },
+ {
+  "id": "2026-12-23-balls-fill",
+  "action": "fill_balls",
+  "args": {
+   "date": "2026-12-23"
+  },
+  "reason": "dieselben 3 Songs von heute im neuen Look rendern und zu den gleichen Zeiten einplanen",
+  "approved": "Nutzer am 23.12. 12:25: 'mach ab sofort egal ab jetzt alle videos die bei justliftballs hochkommen besser nimm auch die schrift runter ... dieses perfect timing soll noch mehr zu vorschein kommen'"
  }
 ]
