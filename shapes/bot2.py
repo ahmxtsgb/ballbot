@@ -19,8 +19,11 @@ FORMAT = os.environ.get('CUBE_FORMAT', 'duel') if CUBE else os.environ.get('BATT
 KEY = os.environ.get('BATTLE_ZERNIO_KEY', '')
 ACC = os.environ.get('CUBE_ACCOUNT_ID' if CUBE else 'BATTLE_ACCOUNT_ID', '')
 TIMES = os.environ.get('CUBE_TIMES' if CUBE else 'BATTLE_TIMES', '12:00 16:30 20:30' if CUBE else '13:00 17:30 21:30').split()
-MIX = not CUBE and FORMAT == 'countries' and os.environ.get('BATTLE_MIX', '1') == '1'   # B5 (20.12.): 2 country battles + 1 rivalry per day
-NEXT_CTA = ['which battle next? 👇', 'which battle should be next? 👇', 'comment the next battle 👇']
+MIX = not CUBE and FORMAT == 'countries' and os.environ.get('BATTLE_MIX', '1') == '1'   # B5 (23.12.): 2 rivalries + 1 country battle per day
+STYLE = os.environ.get('BATTLE_STYLE', 'parkour')    # triangletho since 23.12.: parkour race, no music (old looks: 'classic')
+SHORT_UNTIL = os.environ.get('SHORT_UNTIL', '2026-12-26')   # B3 (23.12.): cubethat's first slot = 14 s short version until this day
+SHORT_LEN = float(os.environ.get('SHORT_LEN', '14'))
+NEXT_CTA = ['which battle next? 👇', 'comment if you guessed right 👇', 'comment the next battle 👇', 'did you guess right? 👇']
 NAME, ICON, PFX = ('cubethat', '🟪', 'cube_') if CUBE else ('triangletho', '🔺', '')
 SONGS = os.environ.get('BATTLE_SONGS', '/srv/ballbot/songs')
 TZN = 'Europe/Berlin'; TZ = ZoneInfo(TZN); BASE = 'https://zernio.com/api/v1'; DRY = os.environ.get('BATTLE_DRY') == '1'
@@ -174,14 +177,24 @@ def verify(checks):
 def tag(name): return '#' + ''.join(c for c in name.lower() if c.isalnum())
 
 
-def caption_duel(res, rnd):
+def pick_hook(st, key, hooks, rnd, avoid=2):
+    """B4 (23.12.): never the same caption template as one of the last posts of this account (cubethat had the same text 3x in a row)"""
+    hist = st.setdefault('cap_hist', {}).setdefault(key, [])
+    free = [i for i in range(len(hooks)) if i not in hist[-avoid:]] or list(range(len(hooks)))
+    i = rnd.choice(free); hist.append(i); del hist[:-10]; return hooks[i]
+
+
+def caption_duel(res, rnd, st=None):
     a, b = res['left'], res['right']
     hooks = [f'{a} vs {b} – who wins? 👀', f'{a} or {b}? pick your side before the end 👇', f'{a} vs {b} … guess the winner 🏆',
-             'which one grows faster? 📈 wait for the ending', 'would you bet on the left or the right? 👇']
+             'which one grows faster? 📈 wait for the ending', 'would you bet on the left or the right? 👇',
+             f'{a} or {b}: which one would you pick? 🤔', f'pick one before it starts: {a} or {b}? 👇', f'everyone picks {a}… big mistake? 😳',
+             f'{a} vs {b} – comment your guess before the end 👇', 'math battle: which side wins? ⚡ comment before the end']
     if res.get('comeback'): hooks.append('the start fools everyone 😳 watch till the end')
+    hook = pick_hook(st, 'duel', hooks, rnd) if st is not None else rnd.choice(hooks)
     tags = ['#whowins', '#satisfying', rnd.choice(['#oddlysatisfying', '#simulation']), rnd.choice(['#fyp', '#foryou', '#viral']),
             rnd.choice(['#math', '#exponential', '#mathtok'])]
-    return rnd.choice(hooks) + '\n' + ' '.join(tags)
+    return hook + '\n' + ' '.join(tags)
 
 
 def caption_cube(cmp, rnd):
@@ -191,9 +204,21 @@ def caption_cube(cmp, rnd):
     return hook + '\n' + ' '.join(tags)
 
 
-def caption(mu, rnd):
+RACE_HOOKS = ['{A} vs {B} parkour race – who wins? 👀', 'pick one before it starts: {a} or {b}? 👇', '{a} or {b}? comment your pick before the finish 👇',
+              'who wins this race: {A} or {B}? 🏁', 'team {a} or team {b}? 👇', '{A} vs {B} … guess the winner before the finish 🏁',
+              '{a} vs {b}: only one makes it first 😳', 'which one are you rooting for: {a} or {b}? 👇', '{A} vs {B} – did you guess right? 👇',
+              'this {a} vs {b} race got close 😳 pick one 👇']
+
+
+def caption(mu, rnd, st=None):
     nice = lambda x: x.title().replace("Mcdonald'S", "McDonald's").replace('Iphone', 'iPhone').replace('Ipad', 'iPad')
     a, b = nice(mu['a']), nice(mu['b'])
+    if STYLE == 'parkour':
+        hook = (pick_hook(st, 'race', RACE_HOOKS, rnd) if st is not None else rnd.choice(RACE_HOOKS)).format(a=a, b=b, A=a, B=b)
+        tags = [tag(mu['a']), tag(mu['b']), '#whowins', rnd.choice(['#parkour', '#marblerace']), rnd.choice(['#satisfying', '#oddlysatisfying']),
+                rnd.choice(['#fyp', '#foryou', '#viral'])]
+        cta = pick_hook(st, 'cta', NEXT_CTA, rnd, 1) if st is not None else rnd.choice(NEXT_CTA)
+        return hook + '\n' + cta + '\n' + ' '.join(t for t in tags if len(t) > 2)
     hook = rnd.choice([f'{a} vs {b} – who wins? 👀', f'{a} or {b}? comment your pick 👇', f'who is winning: {a} or {b}? 🏆',
                        f'{a} vs {b} 💸 guess the winner before the end', f'team {a} or team {b}? 👇'])
     tags = [tag(mu['a']), tag(mu['b']), '#whowins', rnd.choice(['#satisfying', '#oddlysatisfying']), rnd.choice(['#fyp', '#foryou', '#viral']), '#marblerace']
@@ -203,9 +228,14 @@ def caption(mu, rnd):
 def flag_emoji(code): return ''.join(chr(0x1F1E6 + ord(ch) - 97) for ch in code) if len(code) == 2 else ''
 
 
-def caption_country(mu, rnd):
+def caption_country(mu, rnd, st=None):
     nice = lambda s: s if s in ('USA', 'UAE') else s.title()
     a, b = nice(mu['a']), nice(mu['b']); A = f"{flag_emoji(mu['ca'])} {a}".strip(); Bn = f"{b} {flag_emoji(mu['cb'])}".strip()
+    if STYLE == 'parkour':
+        hook = (pick_hook(st, 'race', RACE_HOOKS, rnd) if st is not None else rnd.choice(RACE_HOOKS)).format(a=a, b=b, A=A, B=Bn)
+        tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#whowins', rnd.choice(['#parkour', '#marblerace']), rnd.choice(['#fyp', '#foryou', '#viral'])]
+        cta = pick_hook(st, 'cta', NEXT_CTA, rnd, 1) if st is not None else rnd.choice(NEXT_CTA)
+        return hook + '\n' + cta + '\n' + ' '.join(t for t in tags if len(t) > 2)
     hook = rnd.choice([f'{A} vs {Bn} – who wins? 👀', f'{a} or {b}? comment your country 👇', f'country battle: {A} vs {Bn} 🏆',
                        f'{A} vs {Bn} … guess the winner before the end', f'team {a} or team {b}? 👇'])
     tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#countries', '#whowins', rnd.choice(['#satisfying', '#oddlysatisfying']),
@@ -245,7 +275,7 @@ def next_rivalries(st, n, R):
 
 
 def run(mode='nightly'):
-    import battle, merge, duel, country
+    import battle, merge, duel, country, parkour
     lk = open(os.path.join(DATA, PFX + 'lock'), 'w')
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: print('läuft schon'); return
@@ -259,7 +289,7 @@ def run(mode='nightly'):
     if mode in ('nightly', 'catchup'): check_failed()
     if CUBE: idx = [st.setdefault('count', 0) + i for i in range(n)]; st['count'] += n if mode != 'test' else 0
     R = json.load(open(os.path.join(HERE, 'matchups.json'))) if MIX else []
-    riv = {i for i, x in enumerate(slots) if MIX and len(TIMES) > 1 and x == TIMES[1]} if mode != 'test' else set()   # middle slot (17:30) = rivalry
+    riv = {i for i, x in enumerate(slots) if MIX and len(TIMES) > 1 and x != TIMES[1]} if mode != 'test' else set()   # B5: 13:00 + 21:30 = rivalry, 17:30 = country
     if CUBE: pass
     elif mode == 'test': idx = [random.randrange(len(M))]
     else:
@@ -278,13 +308,18 @@ def run(mode='nightly'):
         try:
             t0 = time.time()
             if CUBE and FORMAT == 'duel':
-                res = duel.make(raw, seed, song=song); cap = caption_duel(res, rnd)
+                short = mode == 'nightly' and i == 0 and day.isoformat() <= SHORT_UNTIL                 # B3: 3-day test with a short version
+                res = duel.make(raw, seed, song=song, length=SHORT_LEN if short else None); cap = caption_duel(res, rnd, st)
                 title = f"{res['left']} vs {res['right']} · {res['color']} → {res['winner']} gewinnt" + (' (Comeback)' if res.get('comeback') else '')
+                if short: title += f' · ⏱ {SHORT_LEN:.0f}-s-Kurzversion (Test B3)'
             elif CUBE:
                 cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
                 res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song, variety=True); cap = caption_cube(cmp, rnd); title = cmp[-1][1]
             else:
-                if FORMAT == 'countries' and not rivalry: res = country.make(raw, seed, mu=mu, song=song); cap = caption_country(mu, rnd)
+                if STYLE == 'parkour':                   # 23.12.: new parkour race, no music (song is ignored)
+                    res = parkour.make(raw, seed, mu=mu)
+                    cap = caption_country(mu, rnd, st) if (FORMAT == 'countries' and not rivalry) else caption(mu, rnd, st)
+                elif FORMAT == 'countries' and not rivalry: res = country.make(raw, seed, mu=mu, song=song); cap = caption_country(mu, rnd)
                 else: res = battle.make(raw, seed, mu=mu, song=song); cap = caption(mu, rnd)
                 title = f"{mu['a']} vs {mu['b']} → {res['winner']} gewinnt"
             for_tiktok(raw, fin); os.remove(raw)

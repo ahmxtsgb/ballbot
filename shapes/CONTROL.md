@@ -38,6 +38,6 @@ Format (an die Liste anhängen, `id` eindeutig, NIE alte Einträge ändern):
 |---|---|---|---|---|
 | ballbot | justliftballs + justliftbruv | 19:00 (für morgen) | 14:00/18:30/22:30 (+30–60 Min.) | `bot/`, `engine/` |
 | ballbot2 | letballout (Synthwave) + justproductslift (Ocean) | 01:00 | 11:30/15:30/19:30 (+30–60 Min.) | `shapes/ballbot2.py`, `engine/skin_neo.py`, `engine/skin_ocean.py` |
-| triangletho | Battles | 04:00 | 13:00/17:30/21:30 | `shapes/bot2.py`, `shapes/battle.py`, `shapes/matchups.json` |
+| triangletho | Parkour-Rennen ohne Musik (seit 23.12.; 13:00+21:30 Marken-Duelle, 17:30 Länder) | 04:00 | 13:00/17:30/21:30 | `shapes/bot2.py`, `shapes/parkour.py`, `shapes/matchups.json` (alter Look: `BATTLE_STYLE=classic`) |
 | cubethat | $2 → $4 billion | 05:00 | 12:00/16:30/20:30 | `shapes/bot2.py --cube`, `shapes/merge.py`, `shapes/compare.json` |
 Statistik: `shapes/stats_push.py` (20:40) → `latest.json`, `snapshots/`. Analyse alle 3 Tage (geplante Aufgabe) → `analyses/`.

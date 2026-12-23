@@ -17,6 +17,9 @@ ACC = {'neo': os.environ.get('B2_NEO_ID', ''), 'ocean': os.environ.get('B2_OCEAN
 NAMES = {'neo': os.environ.get('B2_NEO_NAME', 'letballout'), 'ocean': os.environ.get('B2_OCEAN_NAME', 'ocean')}
 ICON = {'neo': '💿', 'ocean': '🌊'}
 TIMES = os.environ.get('B2_TIMES', '11:30 15:30 19:30').split()
+KNOWN_GAP = int(os.environ.get('B2_KNOWN_GAP', '10'))     # B1 (23.12.): every 2nd post a known song justliftballs played >= 10 days ago
+SHORT_UNTIL = os.environ.get('SHORT_UNTIL', '2026-12-26')  # B3 (23.12.): first slot = ~14 s short version until this day
+SHORT_LEN = float(os.environ.get('SHORT_LEN', '14'))
 LIB = os.environ.get('B2_LIBRARY', '/srv/ballbot/state.json')
 TZN = 'Europe/Berlin'; TZ = ZoneInfo(TZN); BASE = 'https://zernio.com/api/v1'; DRY = os.environ.get('B2_DRY') == '1'
 TG = os.environ.get('TELEGRAM_TOKEN', '')
@@ -112,16 +115,29 @@ def preview(src):
                     '-c:a', 'aac', '-b:a', '96k', '-movflags', '+faststart', dst], check=True); return dst
 
 
-CAP = {'neo': ['{t} but it’s a spinning record 💿', 'wait for the drop… {t} 🎶', '{t} on vinyl 💿 can the ball escape?', 'now playing: {t} 🎧'],
-       'ocean': ['{t} but it’s a deep-sea sonar 🌊', 'escape the deep… {t} 🔊', 'can it reach the surface? {t} 🌊', '{t} × sonar 🌊']}
-CAP_NO = {'neo': ['wait for the drop… 🎶', 'now playing… can it escape? 💿'], 'ocean': ['escape the deep 🌊', 'can it reach the surface? 🔊']}
+CAP = {'neo': ['{t} but it’s a spinning record 💿', 'wait for the drop… {t} 🎶', '{t} on vinyl 💿 can the ball escape?', 'now playing: {t} 🎧',
+               '{t} 💿 did the drop hit?', 'can it escape before {t} ends? 💿', '{t} but every drop breaks a ring 🎶', 'put your headphones on: {t} 🎧'],
+       'ocean': ['{t} but it’s a deep-sea sonar 🌊', 'escape the deep… {t} 🔊', 'can it reach the surface? {t} 🌊', '{t} × sonar 🌊',
+                 '{t} 🌊 did the drop hit?', 'every drop = one ring up 🔊 {t}', 'diving with {t} 🌊 can it escape?', 'headphones on: {t} 🔊']}
+CAP_NO = {'neo': ['wait for the drop… 🎶', 'now playing… can it escape? 💿', 'did this drop hit? 💿', 'which song should be next? 👇',
+                  'can it escape on every beat? 🎶', 'headphones on 🎧 wait for the drop'],
+          'ocean': ['escape the deep 🌊', 'can it reach the surface? 🔊', 'did this drop hit? 🌊', 'which song should be next? 👇',
+                    'every drop = one ring up 🔊', 'headphones on 🎧 escape the deep']}
 TAGS = {'neo': ['#vinyl', '#satisfying', '#beatdrop', '#fyp', '#musicvisualizer'],
         'ocean': ['#ocean', '#satisfying', '#oddlysatisfying', '#foryou', '#beatsync']}
 
 
-def caption(v, s, rnd):
+def pick_cap(st, key, lst, rnd, avoid=2):
+    """B4 (23.12.): never the same caption template as one of the last posts of this account"""
+    hist = st.setdefault('cap_hist', {}).setdefault(key, [])
+    free = [i for i in range(len(lst)) if i not in hist[-avoid:]] or list(range(len(lst)))
+    i = rnd.choice(free); hist.append(i); del hist[:-10]; return lst[i]
+
+
+def caption(v, s, rnd, st=None):
     t = s.get('title')
-    txt = rnd.choice(CAP[v]).format(t=t) if t else rnd.choice(CAP_NO[v])
+    if st is not None: txt = pick_cap(st, v + ('_t' if t else '_n'), CAP[v] if t else CAP_NO[v], rnd).format(t=t)
+    else: txt = rnd.choice(CAP[v]).format(t=t) if t else rnd.choice(CAP_NO[v])
     tag = '#' + ''.join(c for c in (t or '').lower() if c.isalnum())[:28]
     return txt + '\n' + ' '.join(rnd.sample(TAGS[v], 4) + ([tag] if len(tag) > 3 else []))
 
@@ -182,6 +198,17 @@ def take_song(o, v, ids, exclude=()):
     return o['queue'].pop(0) if o['queue'] else None                         # only "today elsewhere" songs left: better than a repeat
 
 
+def known_song(lib, v, st, day, exclude=()):
+    """B1: a song with a real title that justliftballs (or justliftbruv) played at least KNOWN_GAP days ago and this account did not
+    play in the last 30 days; songs this account never had first, then the one the ball bot played longest ago"""
+    lim = (day - dt.timedelta(days=KNOWN_GAP)).isoformat(); mine = st.setdefault('known_used', {}).setdefault(v, {})
+    old = (day - dt.timedelta(days=30)).isoformat()
+    c = [s for s in lib if s.get('title') and s.get('lib', 'en') == 'en' and s.get('last_used') and s['last_used'] <= lim and s['id'] not in exclude
+         and mine.get(s['id'], '0') <= old and st['fails'].get(s['id'], 0) < 2]
+    c.sort(key=lambda s: (s['id'] in mine, s.get('last_used')))
+    return c[0] if c else None
+
+
 def today_elsewhere(day):
     """songs justliftballs / justliftbruv post on that day (the ball bot plans them the evening before)"""
     out = set()
@@ -208,14 +235,22 @@ def run(mode='nightly'):
     for v in ('neo', 'ocean'):
         o = O[v]; done = tries = 0
         while done < n and tries < n + 4:
-            sid = take_song(o, v, ids, excl); tries += 1
+            kn = st.setdefault('kn_ctr', {}).get(v, 0) % 2 == 1 and mode != 'now'                 # B1: every 2nd post a known song
+            ks = known_song(lib, v, st, day, excl) if kn else None
+            if ks: sid = ks['id']; o['queue'] = [x for x in o['queue'] if x != sid]
+            else: sid = take_song(o, v, ids, excl)
+            tries += 1
             if sid is None: break
-            s = byid[sid]
+            s = byid[sid]; want_short = mode != 'now' and done == 0 and day.isoformat() <= SHORT_UNTIL   # B3: first slot short (3 days)
             if st['fails'].get(sid, 0) >= 2: o['done'].append(sid); continue
             seed = int(hashlib.sha1(f"{tagd}-{v}-{sid}".encode()).hexdigest()[:8], 16); rnd = random.Random(seed)
             try:
                 res = run_song.run(s['file'], os.path.join(od, f'{v}_{sid}'), (v,), theme_idx=seed % 3, do_render=True,
-                                   a0_shift=0.37 * ((o['round'] - 1) % 5))
+                                   a0_shift=0.37 * ((o['round'] - 1) % 5), short=SHORT_LEN if want_short else None)
+                if want_short and not (res['variants'][v].get('ok') and res['variants'][v].get('video')):     # short didn't work -> normal length
+                    log.warning('short version failed for %s, normal length instead', sid); want_short = False
+                    res = run_song.run(s['file'], os.path.join(od, f'{v}_{sid}_n'), (v,), theme_idx=seed % 3, do_render=True,
+                                       a0_shift=0.37 * ((o['round'] - 1) % 5))
                 if not (res['variants'][v].get('ok') and res['variants'][v].get('video')): raise RuntimeError('Timing-Prüfung nicht bestanden')
             except Exception:
                 log.exception('song %s', sid); st['fails'][sid] = st['fails'].get(sid, 0) + 1
@@ -225,16 +260,19 @@ def run(mode='nightly'):
             else:
                 hh, mm = map(int, TIMES[done % len(TIMES)].split(':'))
                 when = dt.datetime.combine(day, dt.time(hh, mm)) + (dt.timedelta(minutes=rnd.randint(30, 60)) if v == 'ocean' else dt.timedelta(0))
-            fin = os.path.join(od, f"{done + 1}_{NAMES[v]}.mp4"); cap = caption(v, s, rnd)
+            fin = os.path.join(od, f"{done + 1}_{NAMES[v]}.mp4"); cap = caption(v, s, rnd, st)
             try:
                 for_tiktok(res['variants'][v]['video'], fin)
                 schedule(ACC[v], upload(fin), cap, when, hashlib.sha1(f"{tagd}|{done}|{v}|{sid}".encode()).hexdigest())
-                lines.append(f"✅ {NAMES[v]} {when:%H:%M}  {s.get('title') or s.get('orig')}")
+                lines.append(f"✅ {NAMES[v]} {when:%H:%M}  {s.get('title') or s.get('orig')}" + (' ⭐ bekannter Song' if ks else '')
+                             + (f' ⏱ ~{res.get("length", 0):.0f} s Kurzversion' if want_short else ''))
                 tg(f"{ICON[v]} {NAMES[v]} · {when:%H:%M}\n{cap}", preview(fin))
             except Exception as e:
                 log.exception('post'); lines.append(f"❌ {NAMES[v]}: {str(e)[:150]}")
                 o['queue'].insert(0, sid); break                                      # not posted: stays first in line
             done += 1; o['done'].append(sid); used[v].append(sid); excl.add(sid)     # the other account takes a different song
+            st['kn_ctr'][v] = st['kn_ctr'].get(v, 0) + 1
+            if ks: st['known_used'][v][sid] = day.isoformat()
     st['round'] = max(O['neo']['round'], O['ocean']['round'])
     st['history'] = (st['history'] + [dict(day=tagd, songs=used)])[-300:]; save(st)
     tg('🌅🌊 Ball-Bot 2 ' + (f'für {day:%d.%m.} geplant' if mode != 'now' else 'Test') + ':\n' + '\n'.join(lines))

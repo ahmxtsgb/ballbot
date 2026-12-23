@@ -101,7 +101,27 @@ def choose_window_long(S, avoid=None, music=60.0):
     return best[1], best[2], best[3], best[4]
 
 
-def choose_window(S, fixed=None, avoid=None):
+def choose_window_short(S, short, avoid=None):
+    """B3 (23.12.): short version (~short s): a strong first drop right at the start, the final escape on a strong beat ~1.3 s before the end"""
+    best = None
+    for d1 in [x for x in S.bt if x >= 1.1 and S.sc(x) > -0.2]:
+        if d1 < 2.6: w0 = 0.0
+        else:
+            lb = S.beats_in(d1 - 2.4, d1 - 1.4)
+            w0 = max(0.0, (min(lb, key=lambda b: abs(d1 - b - 1.9)) if lb else d1 - 1.9) - 0.06)
+        for ET in S.beats_in(w0 + short - 2.7, w0 + short - 1.1):
+            if ET + 1.3 > S.dur: break
+            r = pick_drops(S, w0, ET, allow_hook=False)
+            if r is None or abs(r[0][0] - d1) > 0.01: continue
+            v = window_score(S, w0, ET, r[0], target=short) + 0.5 * S.onset(ET) - (2.5 if avoid is not None and abs(w0 - avoid) < 8.0 else 0.0)
+            if best is None or v > best[0]: best = (v, w0, ET, r[0], r[1])
+    return None if best is None else best[1:]
+
+
+def choose_window(S, fixed=None, avoid=None, short=None):
+    if short and not fixed:
+        r = choose_window_short(S, short, avoid)
+        if r: return r
     if fixed:
         w0, w1 = fixed; ET = best_end(S, w1 - 2.6, w1 - 1.1) or w1 - 1.3
         r = pick_drops(S, w0, ET, allow_hook=(w0 < 0.01)); return w0, ET, r[0], r[1]

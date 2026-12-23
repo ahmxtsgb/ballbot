@@ -12,6 +12,55 @@ PART0 = {'balls': 35, 'bruv': 15}   # B4: series number of the next video (≈ n
 HOOKS = {'balls': ['WAIT FOR THE DROP', 'EVERY DROP HITS', 'WATCH THE TIMING'], 'bruv': ['CAN IT ESCAPE?', 'WAIT FOR THE DROP', 'WATCH THE TIMING']}
 END = ['COMMENT THE', 'NEXT SONG']
 OV_Y = {'balls': 0, 'bruv': 135}    # justliftbruv's HALO look has its 'ESCAPE / rings left' header up there -> texts a bit lower
+HIT_VIEWS, HIT_GAP = 50000, 10      # B2 (23.12.): a song whose justliftballs video got >= 50k views comes back after >= 10 days (new palette)
+LOOKAHEAD = 15                      # B2: find out the titles of the next 15 songs before picking (Shazam), so named songs can go first
+
+
+def prefetch_titles(k=LOOKAHEAD):
+    """B2: identify the next songs in the queue that were never identified (outside the state lock: Shazam can take a while)"""
+    with state() as st:
+        cand = [dict(song_by_id(st, sid)) for sid in (st['priority'] + st['queue'])[:60] if song_by_id(st, sid)]
+    cand = [s for s in cand if not s.get('idtried') and s.get('lib', 'en') == 'en'][:k]
+    found = {}
+    for s in cand:
+        try: found[s['id']] = songid.identify(s['file'], s.get('orig'))
+        except Exception as e: log.warning('prefetch %s: %s', s['id'], e)
+    if found:
+        with state() as st:
+            for sid, (t, a) in found.items():
+                x = song_by_id(st, sid)
+                if x: x.update(title=t, artist=a, idtried=True)
+        log.info('prefetch titles: %s', {k: v[0] for k, v in found.items()})
+
+
+def find_hits(songs):
+    """B2: songs whose justliftballs video reached HIT_VIEWS (title found in the caption), from Zernio's analytics of the last 60 days"""
+    if DRY: return {}
+    try: posts = zernio.analytics(ACCOUNTS['balls'], (now() - dt.timedelta(days=60)).date().isoformat(), now().date().isoformat())
+    except Exception as e: log.warning('hits: %s', e); return {}
+    out = {}
+    for s in songs:
+        t = (s.get('title') or '').lower().strip()
+        if len(t) < 4: continue
+        v = max([int((p.get('analytics') or {}).get('views') or 0) for p in posts if t in (p.get('content') or '').lower()] or [0])
+        if v >= HIT_VIEWS: out[s['id']] = v
+    return out
+
+
+def known_first(st, k, hits, day):
+    """B2 (23.12.): songs with a real title before unnamed sounds. At most ONE unnamed sound per day, in the first slot (17:30);
+    a former hit (>= HIT_VIEWS, last played >= HIT_GAP days ago) goes into the middle slot (20:30). Only reorders the queue."""
+    q = st['queue']; named = [x for x in q if (song_by_id(st, x) or {}).get('title')]; unnamed = [x for x in q if x not in named]
+    lim = (day - dt.timedelta(days=HIT_GAP)).isoformat(); hit = None
+    for sid, v in sorted(hits.items(), key=lambda kv: -kv[1]):
+        x = song_by_id(st, sid) or {}
+        if (x.get('last_used') or '9999') <= lim and x.get('fails', 0) < 2 and sid not in q[:k + 2]: hit = sid; break
+    plan = [unnamed[0]] if (unnamed and named) else []
+    if hit: plan.append(hit)
+    plan += [x for x in named if x not in plan]; plan = plan[:k + 2]
+    if len(plan) < k + 2: plan += [x for x in unnamed if x not in plan][:k + 2 - len(plan)]
+    st['queue'] = plan + [x for x in q if x not in plan]
+    return hit
 
 
 def pick(st, k, lib='en'):
@@ -104,7 +153,11 @@ def run(test=False):
     lk = open(P('daily.lock'), 'w')
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError: send('⏳ Es läuft gerade schon ein Durchgang.'); return
-    jobs = {}
+    jobs = {}; hit = None; day = (now() + dt.timedelta(days=1)).date()
+    if not test:
+        try: prefetch_titles()
+        except Exception: log.exception('prefetch failed')
+    hits = find_hits(load()['songs']) if not test else {}
     with state() as st:
         if st['paused'] and not test: send('⏸ Pausiert – für morgen wird nichts geplant. /weiter schaltet es wieder ein.'); return
         n = 1 if test else len(st['times'])
@@ -119,13 +172,13 @@ def run(test=False):
                 continue
             lib = LIB_OF[v]; q, pr, cy = LIBS[lib]
             if not lib_songs(st, lib): continue
+            if v == 'balls' and lib == 'en' and not test: hit = known_first(st, n, hits, day)        # B2
             ids = (st[pr] + st[q] + [s['id'] for s in lib_songs(st, lib)])[:1] if test else pick(st, n + 2, lib)
             jobs[v] = dict(lib=lib, picks=ids, cycle=st[cy])
         if not jobs: send('⚠️ Ich habe noch keine Songs. Schick mir welche (oder einen Google-Drive-Link).'); return
         pal0, times, offs = st['pal_i'], list(st['times']), st['offset_min']
         part0 = dict(PART0, **st.get('part', {}))
         songs = {sid: dict(song_by_id(st, sid)) for j in jobs.values() for sid in j['picks']}
-    day = (now() + dt.timedelta(days=1)).date()
     tag = day.isoformat() + ('-test' if test else '')
     day_dir = P('work', tag); out_dir = P('out', tag); os.makedirs(out_dir, exist_ok=True)
     send(f"🎬 {'Test: ' if test else ''}Ich mache jetzt {n * len(jobs)} Video(s) für {WD[day.weekday()]} {day:%d.%m.} – dauert ca. {4 * n * len(jobs) + (5 * n if long_on and 'bruv' in jobs else 0)} Min."
@@ -161,7 +214,7 @@ def run(test=False):
                     status = '✅'
                 except Exception as e:
                     status = '❌'; post_err.append(f'{NAMES[v]} {when:%H:%M}: {esc(str(e)[:160])}'); log.exception('post failed')
-            lines.append(f'{status} {when:%H:%M} {esc(label(s))}')
+            lines.append(f'{status} {when:%H:%M} {esc(label(s))}' + (' 🔁 Hit kommt wieder' if sid == hit else '') + ('' if s.get('title') else ' (ohne Songnamen)'))
             try: send_video(preview(final), f"{'🧪 TEST · ' if test else ''}{NAMES[v]} · {WD[day.weekday()]} {when:%H:%M}\n{cap}")
             except Exception: log.exception('preview failed')
         blocks.append(f'<b>{NAMES[v]}</b>\n' + ('\n'.join(lines) or '– nichts –') + (f'\n⚠️ Nur {len(done)} von {n} geschafft.' if len(done) < n else ''))

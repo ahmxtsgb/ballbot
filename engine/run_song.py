@@ -130,14 +130,14 @@ def render(wd, out, skin=None):
                     '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], cwd=wd, check=True)
 
 
-def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixed=None, a0_shift=0.0, avoid_w0=None, total=None):
-    """total=61: 1-minute video (60 s music + silent end), exact length."""
+def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixed=None, a0_shift=0.0, avoid_w0=None, total=None, short=None):
+    """total=61: 1-minute video (60 s music + silent end), exact length. short=14: ~14 s short version (B3 test, 23.12.)."""
     os.makedirs(wd, exist_ok=True)
     A = analyze(song, cache=os.path.join(wd, 'full_feat.npz')); S = Song(A)
     if total:
         w0, ET, drops, hook = choose_window_long(S, avoid=avoid_w0, music=total - 1.0)
         music = min(total - 1.0, S.dur - w0)
-    else: w0, ET, drops, hook = choose_window(S, fixed=fixed, avoid=avoid_w0); music = None
+    else: w0, ET, drops, hook = choose_window(S, fixed=fixed, avoid=avoid_w0, short=short); music = None
     tl, w0 = build(S, w0, ET, drops, hook, total=total)
     base = json.load(open(os.path.join(HERE, 'base_cfg.json')))
     res = dict(song=os.path.basename(song), music=music, w0=round(w0, 3), length=tl['T_END'], tempo=round(S.tempo, 1),

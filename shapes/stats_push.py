@@ -23,12 +23,12 @@ def envfile(p):
 
 E1, E2, E3 = envfile(f'{ETC}/ballbot.env'), envfile(f'{ETC}/battlebot.env'), envfile(f'{ETC}/ballbot2.env')
 ACCOUNTS = [  # name, key, account id, bot, format
-    ('justliftballs', E1.get('ZERNIO_API_KEY'), E1.get('ZERNIO_BALLS_ID', '6b210fc12f7e36fda9ac2595'), 'ballbot', 'ball escape, pastel rings'),
+    ('justliftballs', E1.get('ZERNIO_API_KEY'), E1.get('ZERNIO_BALLS_ID', '6b210fc12f7e36fda9ac2595'), 'ballbot', 'ball escape, pastel rings. Since 24.12. (B2): named songs before unnamed sounds (max 1 unnamed/day at 17:30), former hits (>=50k views) return after >=10 days at 20:30'),
     ('justliftbruv', E1.get('ZERNIO_API_KEY'), E1.get('ZERNIO_BRUV_ID', '6aff1338b7eed013b9bcff7d'), 'ballbot', 'PAUSED since 21.12. 18:24 by the user (something new is coming) - no new posts. Before: ball escape, NEON-WHITE HALO look since 19.12. (song-matched tints; before: black hole look)'),
-    ('triangletho', E2.get('BATTLE_ZERNIO_KEY'), E2.get('BATTLE_ACCOUNT_ID'), 'triangletho', 'COUNTRY BATTLE: 2 flag balls race, x2 orbs double POWER (since 19.12.; before: 1vs1 money battle)'),
-    ('cubethat', E2.get('BATTLE_ZERNIO_KEY'), E2.get('CUBE_ACCOUNT_ID'), 'cubethat', 'STRENGTH vs NUMBERS duel (1 ball xN vs swarm +N, since 18.12.; before: $2 -> $4 billion merge)'),
-    (E3.get('B2_NEO_NAME', 'letballout'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_NEO_ID'), 'ballbot2', 'ball escape, NEON-WHITE VINYL look since 19.12. (record grooves, dark label; before: synthwave + streak)'),
-    (E3.get('B2_OCEAN_NAME', 'ocean'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_OCEAN_ID'), 'ballbot2', 'ball escape, NEON-WHITE SONAR look since 21.12. (sweep beam, depth in metres; 19.-21.12. DOTS, before: deep ocean + streak)'),
+    ('triangletho', E2.get('BATTLE_ZERNIO_KEY'), E2.get('BATTLE_ACCOUNT_ID'), 'triangletho', 'PARKOUR RACE since 23.12. (bright toy-arena look, NO music - only sound effects; spinners/plinko/moving floors/bounce pads/hammers/conveyors; first across the finish wins; 13:00+21:30 brand rivalries, 17:30 country battle; hook PICK ONE BEFORE IT STARTS). 19.-22.12.: neon country battles with x2 POWER orbs'),
+    ('cubethat', E2.get('BATTLE_ZERNIO_KEY'), E2.get('CUBE_ACCOUNT_ID'), 'cubethat', 'STRENGTH vs NUMBERS duel (1 ball xN vs swarm +N, since 18.12.; before: $2 -> $4 billion merge). B3 test 24.-26.12.: 12:00 slot = 14 s short version'),
+    (E3.get('B2_NEO_NAME', 'letballout'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_NEO_ID'), 'ballbot2', 'ball escape, NEON-WHITE VINYL look since 19.12. (record grooves, dark label; before: synthwave + streak). Since 24.12.: every 2nd post a known song justliftballs played >=10 days ago (starts once songs are old enough, ~26.12.); B3 test 24.-26.12.: 11:30 slot = ~14 s short version'),
+    (E3.get('B2_OCEAN_NAME', 'ocean'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_OCEAN_ID'), 'ballbot2', 'ball escape, NEON-WHITE SONAR look since 21.12. (sweep beam, depth in metres; 19.-21.12. DOTS, before: deep ocean + streak). Since 24.12.: every 2nd post a known song (as letballout); B3 test 24.-26.12.: first slot = ~14 s short version'),
 ]
 
 
