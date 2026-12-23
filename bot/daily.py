@@ -8,6 +8,7 @@ from . import zernio, captions, songid, monitor
 
 LONG = {'bruv': 61.0}          # /minute an: justliftbruv makes 1-minute videos (60 s music + 1 s silence) from its own 1-minute library
 WD = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So']
+NO_TEXT = {'balls'}   # 23.12.: justliftballs shows no text at all (no PART/hook/end card) – design and timing only
 PART0 = {'balls': 35, 'bruv': 15}   # B4: series number of the next video (≈ number of ball videos each account already has)
 HOOKS = {'balls': ['WAIT FOR THE DROP', 'EVERY DROP HITS', 'WATCH THE TIMING'], 'bruv': ['CAN IT ESCAPE?', 'WAIT FOR THE DROP', 'WATCH THE TIMING']}
 END = ['COMMENT THE', 'NEXT SONG']
@@ -205,7 +206,7 @@ def run(test=False):
             part = part0[v] + i; hook = random.Random(f'{tag}-{i}-{v}-hook').choice(HOOKS[v])
             cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}', part=part)
             final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4')
-            for_tiktok(res['variants'][v]['video'], final, v, overlay=dict(part=part, hook=hook, end=END, y0=OV_Y.get(v, 0), dir=os.path.join(day_dir, v, sid, 'ov')))
+            for_tiktok(res['variants'][v]['video'], final, v, overlay=None if v in NO_TEXT else dict(part=part, hook=hook, end=END, y0=OV_Y.get(v, 0), dir=os.path.join(day_dir, v, sid, 'ov')))
             status = '🧪'
             if not test:
                 try:

@@ -23,14 +23,27 @@ BALL_PALS = ['p_sunset', 'p_ocean', 'p_lavender', 'p_mint', 'p_candy', 'p_peach'
 BG_TINT = {'p_sunset': (14, 6, 10), 'p_ocean': (4, 10, 16), 'p_lavender': (10, 6, 16), 'p_mint': (4, 12, 12), 'p_candy': (12, 5, 14), 'p_peach': (14, 9, 6)}
 
 
+TIMING = {'chill': dict(impact=0.6, beatpulse=0.12, zoom=0.03, zoom_all=False, roll=0.0, chroma=0, flash=0.55),
+          'mid': dict(impact=0.8, beatpulse=0.2, zoom=0.045, zoom_all=True, roll=0.35, chroma=2, flash=0.65),
+          'hype': dict(impact=1.0, beatpulse=0.28, zoom=0.06, zoom_all=True, roll=0.6, chroma=4, flash=0.7)}
+
+
+def ball_timing(cfg, tempo):
+    """justliftballs (23.12.): no text, the perfect timing shows more – lean-in before every drop, snap + white wave through the tunnel
+    + lens ring exactly on the beat, the tunnel breathes on every beat. Calm songs calm, fast songs more (his rule since 8.12.)"""
+    bpm = tempo / 2 if tempo > 165 else tempo; m = 'chill' if bpm < 100 else 'hype' if bpm > 125 else 'mid'
+    cfg.update(TIMING[m]); cfg['timing'] = m; return cfg
+
+
 def ball_look(cfg, song, theme_idx):
     """justliftballs variety: mostly the classic pastel rainbow, sometimes a new pastel palette, sometimes a palette that
     blends into the rainbow exactly at the big drop; plus a slight background tint and beat-flashing stars (per song, repeatable)"""
     import random, datetime
     r = random.Random(f'{os.path.basename(song)}|{theme_idx}|{datetime.date.today()}'); u = r.random(); pal = r.choice(BALL_PALS)   # same song later -> new look
-    if u < 0.45: look = 'classic'
-    elif u < 0.72: look = pal; cfg['THEMES'] = [[0.0, pal]]
-    else: look = pal + '>drop'; cfg['THEMES'] = [[0.0, pal], [round(float(cfg['BEST']), 3), 'pastel']]
+    if u < 0.35: look = 'classic'
+    elif u < 0.6: look = pal; cfg['THEMES'] = [[0.0, pal]]
+    else: look = pal + '>drop'; cfg['THEMES'] = [[0.0, pal], [round(float(cfg['BEST']), 3), 'pastel']]    # colour switch exactly on the drop
+    cfg['lw'] = round(r.uniform(1.6, 2.1), 2); cfg['RS'] = round(r.uniform(330, 368), 1)      # slight layout variety: line width, core size
     if look != 'classic' and r.random() < 0.7: cfg['bg'] = list(BG_TINT[pal])
     if r.random() < 0.4: cfg['stars'] = r.choice([45, 60, 80])
     cfg['look'] = look + (' +stars' if cfg.get('stars') else '')
@@ -155,7 +168,7 @@ def run(song, wd, variants=('balls', 'bruv'), theme_idx=0, do_render=False, fixe
         if V.get('style'): cfg['nw_style'] = V['style']; nw_look(cfg, song, V['style'], S.tempo, theme_idx)
         cfg['a0'] = round(V['a0'] + a0_shift, 3); cfg['gn'] = round(tl['gn'] + V['dgn'], 3)
         cfg['THEMES'] = [[0.0, V['theme'] or THEMES[theme_idx % len(THEMES)]]]
-        if vn == 'balls': ball_look(cfg, song, theme_idx)
+        if vn == 'balls': ball_look(cfg, song, theme_idx); ball_timing(cfg, S.tempo)
         cfg['space_pal'] = ['ember', 'aqua', 'rose'][theme_idx % 3]; cfg['neo_pal'] = ['sunset', 'ice', 'lime'][theme_idx % 3]; cfg['ocean_pal'] = ['deep', 'reef', 'arctic'][theme_idx % 3]
         log = []; cfg, st, ok = fit(vd, cfg, log)
         info = dict(ok=ok, log=log, streaks=[(round(a, 2), b, round(c, 2)) for a, b, c in (st or [])])

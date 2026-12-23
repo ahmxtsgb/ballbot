@@ -17,6 +17,8 @@ BN = 13 / RS; GN = CFG['gn']; DT = 1 / 1200
 HALF = 0.40                                  # half width of every gap (rad) -> wide arm
 D_END = HALF + 0.05 + BN
 CFG = json.load(open('cfg.json'))
+RS = float(CFG.get('RS', RS))                # slight layout variety (core size) per video
+IMP = float(CFG.get('impact', 0.0)); BPULSE = float(CFG.get('beatpulse', 0.0))   # 'perfect timing' emphasis (justliftballs)
 T_END = CFG['T_END']
 PHASES = [tuple(x) for x in CFG['PHASES']]
 E_T = CFG['E_T']; BEST = CFG['BEST']; START_COUNT = CFG['START_COUNT']; HOOK = CFG['HOOK']
@@ -410,6 +412,28 @@ def drop_env(t):
     return e
 _yy = np.arange(H, dtype=np.float32)[:, None, None]; _xx = np.arange(W, dtype=np.float32)[None, :, None]
 VIG = np.clip(1.12 - 0.45 * (((_xx - CX) / 760) ** 2 + ((_yy - CY) / 1250) ** 2), 0.5, 1.0).astype(np.float32)
+def impact_at(t):
+    """the beat drop (break-out) of the last 0.7 s as (age, strength): drives the 'perfect timing' hit"""
+    best = None
+    for a_ in OUT_STARTS + [E_T]:
+        ag = t - a_
+        if 0 <= ag < 0.7 and (best is None or ag < best[0]): best = (ag, 1.0 if abs(a_ - BEST) < 0.02 else 0.7)
+    return best
+_SW = {}
+def shockwave(img, t):
+    """on every beat drop a lens ring runs from the core to the edge, together with the bright shock ring"""
+    im_ = impact_at(t)
+    if not im_ or im_[0] >= 0.6: return img
+    ag, s_ = im_; f = ag / 0.6; A_ = 15 * IMP * s_ * (1 - f) ** 1.4
+    if A_ < 0.6: return img
+    import cv2
+    if not _SW:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); dx, dy = xx - CX, yy - CY; rr = np.sqrt(dx * dx + dy * dy) + 1e-3
+        _SW.update(xx=xx, yy=yy, ux=dx / rr, uy=dy / rr, rr=rr)
+    R_ = 120 + 900 * f ** 0.6; z = (_SW['rr'] - R_) / (45 + 50 * f)
+    off = (A_ * -2.0 * z * np.exp(-z * z)).astype(np.float32)
+    out = cv2.remap(np.asarray(img), _SW['xx'] - _SW['ux'] * off, _SW['yy'] - _SW['uy'] * off, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return Image.fromarray(out)
 def post_fx(img, t, dp, ball_xy):
     # anticipation: camera slowly leans in on the ball before the best drop, snaps back on the drop
     zf = 1.0
@@ -429,6 +453,7 @@ def post_fx(img, t, dp, ball_xy):
             amp = CFG['roll'] * (7.0 if abs(a_ - BEST) < 0.02 else 4.0)
             roll += amp * (1 if i_ % 2 == 0 else -1) * math.exp(-ag / 0.22) * math.cos(ag * 9)
     if abs(roll) > 0.05: img = img.rotate(roll, resample=Image.BILINEAR, center=(CX, CY))
+    if IMP > 0: img = shockwave(img, t)
     arr = np.asarray(img).astype(np.float32)
     sh = int(round(CFG['chroma'] * dp))
     if sh > 0:
@@ -558,6 +583,7 @@ def frame(t):
     def gcirc(x, y, r, col): gd.ellipse([(x - r) / HS, (y - r) / HS, (x + r) / HS, (y + r) / HS], fill=col)
     def gring(r, col, w): gd.ellipse([(CX - r) / HS, (CY - r) / HS, (CX + r) / HS, (CY + r) / HS], outline=col, width=max(1, int(w / HS)))
     th_now = theta(tp)
+    imp_ = impact_at(t) if IMP > 0 else None
     ACT_ = RIP[np.searchsorted(RIP_T, tp - 0.9):np.searchsorted(RIP_T, tp)] if CFG.get('ripples') else []
     EQV_ = eq_at(t) if CFG.get('eq') else None
     q0 = max(0, math.ceil(u - 1e-9))
@@ -585,6 +611,12 @@ def frame(t):
                 col = cmix(hsv(q * 0.045 + ball_hue(t) * 0.6, 0.6 + 0.35 * be, 1), ce_d); bri *= 0.8 + 0.28 * ce_d
             if EQV_ is not None:
                 lev_ = float(EQV_[min(NB_ - 1, int(d_ * NB_ / 56))]); bri *= 0.5 + 0.8 * lev_; wdt += 1.6 * lev_
+            if imp_:                     # perfect timing: on the drop a white flash rushes outward through the whole tunnel
+                ag_, s_ = imp_; dl_ = d_ * 0.0045
+                if ag_ >= dl_:
+                    fw_ = IMP * s_ * math.exp(-(ag_ - dl_) / 0.11)
+                    bri *= 1 + 1.0 * fw_; col = tuple(int(c_ + (255 - c_) * min(1.0, 0.65 * fw_)) for c_ in col)
+            if BPULSE and d_ < 60: bri *= 1 + BPULSE * bp * (1.0 if d_ < 25 else 0.5)      # every beat: the tunnel breathes
             rip_drawn = False
             if LV_STYLE == 'rays': wdt *= 1.3
             if LV_STYLE == 'shards':
@@ -767,14 +799,15 @@ def frame(t):
                 al_ = int((150 + 100 * be) * fin)
                 sd.ellipse([x - rr, y - rr, x + rr, y + rr], fill=(235, 245, 255, min(255, al_)))
                 if sz_ > 3: gcirc(x, y, rr * 3, (180, 210, 255, al_ // 3))
+    u_h = cam_u(tphys(min(T_END, ((int(round(t * FPS)) + 1) // 2) * 2 / FPS)))   # count changes only every 2nd frame: no ghost digits at 30 fps
     if 'LEVELS' in CFG:
-        cnt_ = max(0.0, LV_END[LV_I] - max(u, 0.0))
+        cnt_ = max(0.0, LV_END[LV_I] - max(u_h, 0.0))
         if k_ == 'end': cnt_ = max(0.0, NR - cam_u(E_T)) * max(0.0, 1 - (t - E_T) / 0.45)
     elif CFG.get('count_rings'):
-        cnt_ = max(0.0, NR - max(u, 0.0))
+        cnt_ = max(0.0, NR - max(u_h, 0.0))
         if k_ == 'end': cnt_ = max(0.0, NR - cam_u(E_T)) * max(0.0, 1 - (t - E_T) / 0.45)
     else:
-        cnt_ = START_COUNT * max(0.0, NR - max(u, 0.0)) / NR
+        cnt_ = START_COUNT * max(0.0, NR - max(u_h, 0.0)) / NR
         if k_ == 'end': cnt_ = START_COUNT * max(0.0, NR - cam_u(E_T)) / NR * max(0.0, 1 - (t - E_T) / 0.45)
     c = int(math.floor(cnt_ + 0.5))
     fs_ = int(CFG.get('font', 104) * (1 + 0.1 * ke * oa + 0.05 * bp + 0.14 * dp)); fnt = font(fs_)

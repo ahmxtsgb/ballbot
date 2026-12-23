@@ -164,6 +164,15 @@ def do(job):
         run(['systemd-run', '--unit', unit, '--collect', f"--property=EnvironmentFile={os.path.join(ETC, 'ballbot.env')}",
              '--property=WorkingDirectory=/opt/ballbot', '/opt/ballbot/venv/bin/python', '-m', 'bot.bruvfill', day.isoformat()])
         return f'justliftbruv für {day:%d.%m.}: fehlende Videos werden gerendert und eingeplant (~15–20 Min., Übersicht kommt in Telegram)'
+    if a == 'fill_balls':                                                # ball bot: (re)render + plan justliftballs for a day with that day's songs
+        d = str(args.get('date', ''))
+        try: day = dt.date.fromisoformat(d)
+        except ValueError: raise ValueError('date: YYYY-MM-DD')
+        if not dt.date.today() <= day <= dt.date.today() + dt.timedelta(days=1): raise ValueError('date: nur heute oder morgen')
+        unit = 'claude-fillb-' + re.sub(r'[^a-zA-Z0-9-]', '-', str(job.get('id')))[:40]
+        run(['systemd-run', '--unit', unit, '--collect', f"--property=EnvironmentFile={os.path.join(ETC, 'ballbot.env')}",
+             '--property=WorkingDirectory=/opt/ballbot', '/opt/ballbot/venv/bin/python', '-m', 'bot.bruvfill', day.isoformat(), 'balls'])
+        return f'justliftballs für {day:%d.%m.}: Videos werden neu gerendert und eingeplant (~15 Min., Übersicht kommt in Telegram)'
     if a == 'restart_telegram':
         run(['systemctl', 'restart', 'ballbot-bot.service']); return 'Telegram-Bot neu gestartet'
     if a == 'git_pull':
@@ -206,7 +215,7 @@ def do(job):
         env, cmd = CATCHUP[b]; unit = 'claude-catchup-' + re.sub(r'[^a-zA-Z0-9-]', '-', str(job.get('id')))[:40]
         run(['systemd-run', '--unit', unit, '--collect', f'--property=EnvironmentFile={os.path.join(ETC, env)}'] + cmd)
         return f'{b}: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)'
-    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, fill_bruv, restart_telegram, git_pull, status, test_link, "
+    raise ValueError(f"unbekannte Aktion '{a}' (erlaubt: set_times, pause, resume, test_post, fill_bruv, fill_balls, restart_telegram, git_pull, status, test_link, "
                      f"posts, clear_scheduled, catchup)")
 
 
