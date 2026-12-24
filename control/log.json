@@ -365,5 +365,25 @@
   "at": "2026-12-24T20:00",
   "ok": true,
   "result": "Code aktualisiert:  4 files changed, 50 insertions(+), 25 deletions(-)"
+ },
+ {
+  "id": "2026-12-24-cube-nosong-clear",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "cubethat"
+  },
+  "at": "2026-12-24T20:15",
+  "ok": true,
+  "result": "cubethat: 1 geplante Posts gelöscht"
+ },
+ {
+  "id": "2026-12-24-cube-nosong-catchup",
+  "action": "catchup",
+  "args": {
+   "bot": "cubethat"
+  },
+  "at": "2026-12-24T20:15",
+  "ok": true,
+  "result": "cubethat: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)"
  }
 ]
