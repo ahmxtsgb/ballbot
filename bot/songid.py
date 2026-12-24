@@ -1,7 +1,7 @@
 # Find out which song a file is (for the caption): tags -> "Artist - Title" file name -> Shazam -> nothing.
 import os, re, asyncio
 from .common import log
-JUNK = re.compile(r'ssstik|snaptik|tiktok|musicaldown|^v\d|_\d{6,}|^\d+$|audio|sound|untitled', re.I)
+JUNK = re.compile(r'ssstik|snaptik|savefrom|sf_|tiktok|musicaldown|^v\d|_\d{6,}|^\d+$|audio|sound|untitled', re.I)
 
 
 def identify(path, orig_name):
