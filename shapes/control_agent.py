@@ -213,6 +213,11 @@ def do(job):
     if a == 'catchup':                                                   # 1 video right away + the rest of today's times
         b = bot_of(args)
         if b not in CATCHUP: raise ValueError(f"catchup gibt es für {', '.join(CATCHUP)}")
+        if b == 'ballbot2':                                              # LOOP videos need his sound effects in /srv/ballbot2/sounds (not in git)
+            need = ['pop_kurz_06', 'snap_05', 'party_konfetti_05', 'explosion_klein_13', 'kalimba_hoch_02']
+            miss = [n for n in need if not os.path.exists(os.path.join(SRV, 'ballbot2', 'sounds', n + '.wav'))]
+            if miss and dt.datetime.now().isoformat(timespec='minutes') < str(job.get('until', '9999')): raise Retry(f'LOOP-Sounds fehlen noch ({miss[0]}.wav …)')
+            if miss: raise ValueError(f'LOOP-Sounds fehlen in /srv/ballbot2/sounds ({len(miss)} von {len(need)} geprüft) – erst kopieren')
         env, cmd = CATCHUP[b]; unit = 'claude-catchup-' + re.sub(r'[^a-zA-Z0-9-]', '-', str(job.get('id')))[:40]
         run(['systemd-run', '--unit', unit, '--collect', f'--property=EnvironmentFile={os.path.join(ETC, env)}'] + cmd)
         return f'{b}: 1 Video sofort + die restlichen Zeiten von heute werden gerendert und eingeplant (Telegram meldet, ob TikTok es angenommen hat)'
