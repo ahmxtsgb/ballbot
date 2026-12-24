@@ -302,5 +302,22 @@
   },
   "reason": "dieselben 3 Songs von heute im neuen Look rendern und zu den gleichen Zeiten einplanen",
   "approved": "Nutzer am 23.12. 12:25: 'mach ab sofort egal ab jetzt alle videos die bei justliftballs hochkommen besser nimm auch die schrift runter ... dieses perfect timing soll noch mehr zu vorschein kommen'"
+ },
+ {
+  "id": "2026-12-24-loop-pull",
+  "action": "git_pull",
+  "args": {},
+  "reason": "neuer Code: letballout macht ab jetzt LOOP-Videos (10 Maschinen, gleiches Design) statt Song-Videos",
+  "approved": "Nutzer am 24.12. 18:28: 'ja passt solche videos ab jetzt auf dem kanal wo ich vorhin meinte posten ab jetzt stell das bei dem bot um er soll solche videos bauen und posten mach ihn viele varianten aber immer gleiche design'"
+ },
+ {
+  "id": "2026-12-24-loop-catchup",
+  "action": "catchup",
+  "args": {
+   "bot": "letballout"
+  },
+  "until": "2026-12-24T23:00",
+  "reason": "heute Abend schon ein LOOP-Video auf letballout (wartet, bis die Sounds auf dem Server liegen, längstens bis 23:00)",
+  "approved": "Nutzer am 24.12. 18:28: 'ja passt solche videos ab jetzt auf dem kanal wo ich vorhin meinte posten ab jetzt stell das bei dem bot um er soll solche videos bauen und posten mach ihn viele varianten aber immer gleiche design'"
  }
 ]
