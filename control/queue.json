@@ -319,5 +319,12 @@
   "until": "2026-12-24T23:00",
   "reason": "heute Abend schon ein LOOP-Video auf letballout (wartet, bis die Sounds auf dem Server liegen, längstens bis 23:00)",
   "approved": "Nutzer am 24.12. 18:28: 'ja passt solche videos ab jetzt auf dem kanal wo ich vorhin meinte posten ab jetzt stell das bei dem bot um er soll solche videos bauen und posten mach ihn viele varianten aber immer gleiche design'"
+ },
+ {
+  "id": "2026-12-24-cube-nosong-pull",
+  "action": "git_pull",
+  "args": {},
+  "reason": "neuer Code: cubethat nie mehr mit Song, nur Soundeffekte (+ Sounds aus dem Loop-Projekt)",
+  "approved": "Nutzer am 24.12. 19:45: 'ey cube that sofort entfernen das er songs nutzt ... außerdem soll er auch sounds nutzen wenn er will von dem neuen projekt ... aber ohne song also nur bei cubethat account'"
  }
 ]
