@@ -13,7 +13,8 @@ import os, sys, json, time, random, hashlib, fcntl, subprocess, datetime as dt, 
 from zoneinfo import ZoneInfo
 import requests
 
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'engine')); sys.path.insert(1, os.path.join(HERE, 'multi'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'engine')); sys.path.insert(1, os.path.join(HERE, 'multi')); sys.path.insert(2, os.path.dirname(HERE))
+from bot.captions import escape_tags, five                                   # 24.12.: same hashtags as justliftballs (escape ball), max 5
 DATA = os.environ.get('B2_DATA', '/srv/ballbot2'); os.makedirs(os.path.join(DATA, 'out'), exist_ok=True)
 KEY = os.environ.get('B2_ZERNIO_KEY', '')
 ACC = {'neo': os.environ.get('B2_NEO_ID', ''), 'ocean': os.environ.get('B2_OCEAN_ID', '')}
@@ -148,8 +149,7 @@ def caption(v, s, rnd, st=None):
     t = s.get('title')
     if st is not None: txt = pick_cap(st, v + ('_t' if t else '_n'), CAP[v] if t else CAP_NO[v], rnd).format(t=t)
     else: txt = rnd.choice(CAP[v]).format(t=t) if t else rnd.choice(CAP_NO[v])
-    tag = '#' + ''.join(c for c in (t or '').lower() if c.isalnum())[:28]
-    return txt + '\n' + ' '.join(rnd.sample(TAGS[v], 4) + ([tag] if len(tag) > 3 else []))
+    return txt + '\n' + ' '.join(escape_tags(rnd, t))
 
 
 def load():
@@ -268,7 +268,7 @@ def loop_posts(v, st, day, tagd, od, mode, lines, times=None):
         k = max(q['mult'] for q in loop.build(spec, seed)['obs'] if q['type'] == 8)
         rnd = random.Random(seed); fin = os.path.join(od, f"{i + 1}_{NAMES[v]}.mp4")
         cap = pick_cap(st, v + '_loop', CAP_LOOP, rnd).format(k=k, n=1400, s=int(round(info['full'])))
-        cap += '\n' + ' '.join(rnd.sample(TAGS_LOOP, 5))
+        cap += '\n' + ' '.join(five(rnd.sample(TAGS_LOOP, 5)))
         when = max(when, (dt.datetime.now(TZ).replace(tzinfo=None) + dt.timedelta(minutes=4)).replace(second=0, microsecond=0))
         try:
             for_tiktok(info['video'], fin)

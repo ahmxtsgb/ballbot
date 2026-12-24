@@ -6,8 +6,20 @@ BALLS = ['wait for the drop… {t} 🔥 did it hit?', 'can the ball escape on ev
 BALLS_NO = ['wait for the drop… 🔥 did it hit?', 'can the ball escape on every beat? 🎶', 'which song should be next? 👇']
 BRUV = ['can it escape? ✨ {t}', '{t} but it’s pure light 🤍 which song next? 👇', 'does it escape on every drop? {t} ✨', '{t} × neon halo 🤍 did the drop hit?']
 BRUV_NO = ['can it escape? ✨', 'does it escape on every drop? 🤍', 'which song should be next? 👇']
-TAGS = {'balls': (['#escapeball', '#perfecttiming', '#fy'], ['#satisfying', '#oddlysatisfying', '#beatdrop', '#music']),
-        'bruv': (['#neon', '#satisfying', '#aesthetic', '#fyp'], ['#visualizer', '#beatsync', '#musicvisualizer', '#edit'])}
+# 24.12.: every escape-ball account (justliftballs, justliftbruv, justproductslift) uses the justliftballs hashtags (test), TikTok max 5
+ESCAPE_TAGS = (['#escapeball', '#perfecttiming', '#fy'], ['#satisfying', '#oddlysatisfying', '#beatdrop', '#music'])
+TAGS = {'balls': ESCAPE_TAGS, 'bruv': ESCAPE_TAGS}
+MAX_TAGS = 5
+
+
+def five(tags):
+    """TikTok: at most 5 hashtags, no doubles"""
+    return list(dict.fromkeys(t for t in tags if t and len(t) > 2))[:MAX_TAGS]
+
+
+def escape_tags(r, title=None):
+    base, extra = ESCAPE_TAGS
+    return five(base + [r.choice(extra)] + ([song_tag(title)] if song_tag(title) else []))
 
 
 def song_tag(title):
@@ -19,6 +31,4 @@ def make(variant, title, artist=None, seed=None, part=None):
     r = random.Random(seed)
     txt = r.choice(BALLS if variant == 'balls' else BRUV).format(t=title) if title else r.choice(BALLS_NO if variant == 'balls' else BRUV_NO)
     if part: txt = f'part {part} · ' + txt
-    base, extra = TAGS[variant]
-    tags = base + [r.choice(extra)] + ([song_tag(title)] if song_tag(title) else [])
-    return txt + '\n' + ' '.join(tags)
+    return txt + '\n' + ' '.join(escape_tags(r, title))

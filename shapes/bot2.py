@@ -184,6 +184,11 @@ def pick_hook(st, key, hooks, rnd, avoid=2):
     i = rnd.choice(free); hist.append(i); del hist[:-10]; return hooks[i]
 
 
+def five(tags):
+    """24.12.: TikTok at most 5 hashtags (no doubles, the least important ones are at the end of each list)"""
+    return list(dict.fromkeys(t for t in tags if t and len(t) > 2))[:5]
+
+
 def caption_duel(res, rnd, st=None):
     a, b = res['left'], res['right']
     hooks = [f'{a} vs {b} – who wins? 👀', f'{a} or {b}? pick your side before the end 👇', f'{a} vs {b} … guess the winner 🏆',
@@ -194,14 +199,14 @@ def caption_duel(res, rnd, st=None):
     hook = pick_hook(st, 'duel', hooks, rnd) if st is not None else rnd.choice(hooks)
     tags = ['#whowins', '#satisfying', rnd.choice(['#oddlysatisfying', '#simulation']), rnd.choice(['#fyp', '#foryou', '#viral']),
             rnd.choice(['#math', '#exponential', '#mathtok'])]
-    return hook + '\n' + ' '.join(tags)
+    return hook + '\n' + ' '.join(five(tags))
 
 
 def caption_cube(cmp, rnd):
     hook = rnd.choice(['can $2 become $4 billion? 💸', 'watch $2 turn into $4,294,967,296 💸', 'from an apple to $4 billion 🍎➡️💰',
                        'every merge = squared 💸 wait for the end', 'how fast can $2 become a billion? 💰'])
-    tags = ['#money', '#satisfying', rnd.choice(['#oddlysatisfying', '#asmr']), rnd.choice(['#fyp', '#foryou', '#viral']), '#billionaire', '#merge']
-    return hook + '\n' + ' '.join(tags)
+    tags = ['#money', '#satisfying', '#billionaire', rnd.choice(['#fyp', '#foryou', '#viral']), '#merge']
+    return hook + '\n' + ' '.join(five(tags))
 
 
 RACE_HOOKS = ['{A} vs {B} parkour race – who wins? 👀', 'pick one before it starts: {a} or {b}? 👇', '{a} or {b}? comment your pick before the finish 👇',
@@ -215,14 +220,14 @@ def caption(mu, rnd, st=None):
     a, b = nice(mu['a']), nice(mu['b'])
     if STYLE == 'parkour':
         hook = (pick_hook(st, 'race', RACE_HOOKS, rnd) if st is not None else rnd.choice(RACE_HOOKS)).format(a=a, b=b, A=a, B=b)
-        tags = [tag(mu['a']), tag(mu['b']), '#whowins', rnd.choice(['#parkour', '#marblerace']), rnd.choice(['#satisfying', '#oddlysatisfying']),
-                rnd.choice(['#fyp', '#foryou', '#viral'])]
+        tags = [tag(mu['a']), tag(mu['b']), '#whowins', rnd.choice(['#parkour', '#marblerace']), rnd.choice(['#fyp', '#foryou', '#viral']),
+                rnd.choice(['#satisfying', '#oddlysatisfying'])]
         cta = pick_hook(st, 'cta', NEXT_CTA, rnd, 1) if st is not None else rnd.choice(NEXT_CTA)
-        return hook + '\n' + cta + '\n' + ' '.join(t for t in tags if len(t) > 2)
+        return hook + '\n' + cta + '\n' + ' '.join(five(tags))
     hook = rnd.choice([f'{a} vs {b} – who wins? 👀', f'{a} or {b}? comment your pick 👇', f'who is winning: {a} or {b}? 🏆',
                        f'{a} vs {b} 💸 guess the winner before the end', f'team {a} or team {b}? 👇'])
-    tags = [tag(mu['a']), tag(mu['b']), '#whowins', rnd.choice(['#satisfying', '#oddlysatisfying']), rnd.choice(['#fyp', '#foryou', '#viral']), '#marblerace']
-    return hook + ('\n' + rnd.choice(NEXT_CTA) if MIX else '') + '\n' + ' '.join(t for t in tags if len(t) > 2)
+    tags = [tag(mu['a']), tag(mu['b']), '#whowins', rnd.choice(['#fyp', '#foryou', '#viral']), '#marblerace', rnd.choice(['#satisfying', '#oddlysatisfying'])]
+    return hook + ('\n' + rnd.choice(NEXT_CTA) if MIX else '') + '\n' + ' '.join(five(tags))
 
 
 def flag_emoji(code): return ''.join(chr(0x1F1E6 + ord(ch) - 97) for ch in code) if len(code) == 2 else ''
@@ -233,14 +238,14 @@ def caption_country(mu, rnd, st=None):
     a, b = nice(mu['a']), nice(mu['b']); A = f"{flag_emoji(mu['ca'])} {a}".strip(); Bn = f"{b} {flag_emoji(mu['cb'])}".strip()
     if STYLE == 'parkour':
         hook = (pick_hook(st, 'race', RACE_HOOKS, rnd) if st is not None else rnd.choice(RACE_HOOKS)).format(a=a, b=b, A=A, B=Bn)
-        tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#whowins', rnd.choice(['#parkour', '#marblerace']), rnd.choice(['#fyp', '#foryou', '#viral'])]
+        tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#whowins', rnd.choice(['#fyp', '#foryou', '#viral']), rnd.choice(['#parkour', '#marblerace'])]
         cta = pick_hook(st, 'cta', NEXT_CTA, rnd, 1) if st is not None else rnd.choice(NEXT_CTA)
-        return hook + '\n' + cta + '\n' + ' '.join(t for t in tags if len(t) > 2)
+        return hook + '\n' + cta + '\n' + ' '.join(five(tags))
     hook = rnd.choice([f'{A} vs {Bn} – who wins? 👀', f'{a} or {b}? comment your country 👇', f'country battle: {A} vs {Bn} 🏆',
                        f'{A} vs {Bn} … guess the winner before the end', f'team {a} or team {b}? 👇'])
-    tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#countries', '#whowins', rnd.choice(['#satisfying', '#oddlysatisfying']),
-            rnd.choice(['#fyp', '#foryou', '#viral'])]
-    return hook + '\n' + rnd.choice(NEXT_CTA) + '\n' + ' '.join(t for t in tags if len(t) > 2)
+    tags = [tag(mu['a']), tag(mu['b']), '#countryballs', '#whowins', rnd.choice(['#fyp', '#foryou', '#viral']), '#countries',
+            rnd.choice(['#satisfying', '#oddlysatisfying'])]
+    return hook + '\n' + rnd.choice(NEXT_CTA) + '\n' + ' '.join(five(tags))
 
 
 # ---------------- state
