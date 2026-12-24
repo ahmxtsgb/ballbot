@@ -9,7 +9,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 60
 CX, CY, R = 540.0, 990.0, 450.0
 TAU = 2 * math.pi
-SND = os.environ.get('LOOP_SOUNDS', os.path.join(HERE, 'sounds'))
+SND_DIRS = [d for d in (os.environ.get('LOOP_SOUNDS'), '/srv/ballbot2/sounds', os.path.join(HERE, 'sounds')) if d]   # his sound library (not in git)
+SND = next((d for d in SND_DIRS if os.path.isdir(d)), SND_DIRS[-1])
 PALETTES = {
     'rainbow': ['#E53935', '#FB8C00', '#FDD835', '#7CB342', '#00A86B', '#00ACC1', '#1E88E5', '#3949AB', '#8E24AA', '#D81B60', '#FF7043', '#26C6DA'],
     'candy': ['#FF5D73', '#FFB84D', '#FFE66D', '#7BE495', '#4CC9F0', '#5E7CFF', '#B072FF', '#FF7AD9', '#FF8A5B', '#2EC4B6', '#E4FF6B', '#9EF0FF'],
@@ -447,7 +448,7 @@ def mix_neon(meta, plan, out_wav, lv):
 # ---------------------------------------------------------------- sound
 def load(name):
     import wave
-    f = os.path.join(SND, name)
+    f = next((os.path.join(d, name) for d in SND_DIRS if os.path.exists(os.path.join(d, name))), os.path.join(SND, name))
     with wave.open(f) as w:
         sr, ch, sw, n = w.getframerate(), w.getnchannels(), w.getsampwidth(), w.getnframes(); raw = w.readframes(n)
     if sw == 2: a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768

@@ -24,7 +24,8 @@ ZACC = {'triangletho': ('battlebot.env', 'BATTLE_ZERNIO_KEY', 'BATTLE_ACCOUNT_ID
         'letballout': ('ballbot2.env', 'B2_ZERNIO_KEY', 'B2_NEO_ID', '6b2455da3b352e8cb34868e3'),
         'justproductslift': ('ballbot2.env', 'B2_ZERNIO_KEY', 'B2_OCEAN_ID', '6b2454e4f7d9d941e59bc7eb')}
 CATCHUP = {'triangletho': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--catchup']),
-           'cubethat': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--cube', '--catchup'])}
+           'cubethat': ('battlebot.env', ['/opt/battlebot-venv/bin/python', '/opt/ballbot/shapes/bot2.py', '--cube', '--catchup']),
+           'ballbot2': ('ballbot2.env', ['/opt/ballbot/venv/bin/python', '/opt/ballbot/shapes/ballbot2.py', '--catchup'])}   # LOOP accounts only
 LOCKS = ['ballbot/daily.lock', 'battlebot/lock', 'battlebot/cube_lock', 'ballbot2/lock']
 HHMM = re.compile(r'^([01]\d|2[0-3]):[0-5]\d$')
 

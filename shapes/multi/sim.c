@@ -226,7 +226,8 @@ static void step(float t, float dt) {
             }
         }
     }
-    if (TFULL < 0 && NB >= NMAX) { TFULL = t; TB = t + HOLD; fprintf(EV, "%.4f 5 0 0 0 0 -1\n", t); }
+    if (TFULL < 0 && (NB >= NMAX || (GENCOL && t >= TF + 7.0f))) { TFULL = t; TB = t + HOLD;   // safety: never longer than TF + 7 s
+        fprintf(EV, "%.4f 5 0 0 0 0 -1\n", t); }
     if (!BURST && t >= TB) {                                              // the ring breaks: pressure pushes everything out
         BURST = 1; fprintf(EV, "%.4f 6 0 0 0 0 -1\n", t);
         for (int i = 0; i < NB; i++) {

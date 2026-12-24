@@ -5,17 +5,20 @@ Separate from everything else: own env (/etc/ballbot2.env), own data (/srv/ballb
 Reads (never writes) the ball bot's song library + titles and its Telegram owner.
    /opt/ballbot/venv/bin/python shapes/ballbot2.py          nightly run (plans today)
    ... --now        1 song -> both accounts, posted in ~5 min
-   ... --accounts   list the TikTok accounts of the Zernio key"""
+   ... --accounts   list the TikTok accounts of the Zernio key
+   ... --catchup    LOOP accounts only: today's remaining times (or one extra post tonight)
+Since 24.12. evening letballout posts LOOP videos instead (shapes/multi/loop.py: balls multiply in a circle until it bursts and
+rebuilds, many machines in the same look, no music). B2_LOOP = accounts that post LOOP videos, B2_LOOP_DAYS = days per machine."""
 import os, sys, json, time, random, hashlib, fcntl, subprocess, datetime as dt, logging, glob
 from zoneinfo import ZoneInfo
 import requests
 
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'engine'))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'engine')); sys.path.insert(1, os.path.join(HERE, 'multi'))
 DATA = os.environ.get('B2_DATA', '/srv/ballbot2'); os.makedirs(os.path.join(DATA, 'out'), exist_ok=True)
 KEY = os.environ.get('B2_ZERNIO_KEY', '')
 ACC = {'neo': os.environ.get('B2_NEO_ID', ''), 'ocean': os.environ.get('B2_OCEAN_ID', '')}
 NAMES = {'neo': os.environ.get('B2_NEO_NAME', 'letballout'), 'ocean': os.environ.get('B2_OCEAN_NAME', 'ocean')}
-ICON = {'neo': '💿', 'ocean': '🌊'}
+ICON = {'neo': '🔁', 'ocean': '🌊'}
 TIMES = os.environ.get('B2_TIMES', '11:30 15:30 19:30').split()
 KNOWN_GAP = int(os.environ.get('B2_KNOWN_GAP', '10'))     # B1 (23.12.): every 2nd post a known song justliftballs played >= 10 days ago
 SHORT_UNTIL = os.environ.get('SHORT_UNTIL', '2026-12-26')  # B3 (23.12.): first slot = ~14 s short version until this day
@@ -23,6 +26,7 @@ SHORT_LEN = float(os.environ.get('SHORT_LEN', '14'))
 LIB = os.environ.get('B2_LIBRARY', '/srv/ballbot/state.json')
 TZN = 'Europe/Berlin'; TZ = ZoneInfo(TZN); BASE = 'https://zernio.com/api/v1'; DRY = os.environ.get('B2_DRY') == '1'
 TG = os.environ.get('TELEGRAM_TOKEN', '')
+LOOP = set(os.environ.get('B2_LOOP', 'neo').split()); LOOP_DAYS = max(1, int(os.environ.get('B2_LOOP_DAYS', '1')))
 logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s',
                     handlers=[logging.StreamHandler(), logging.FileHandler(os.path.join(DATA, 'ballbot2.log'))])
 log = logging.getLogger('b2')
@@ -127,6 +131,12 @@ TAGS = {'neo': ['#vinyl', '#satisfying', '#beatdrop', '#fyp', '#musicvisualizer'
         'ocean': ['#ocean', '#satisfying', '#oddlysatisfying', '#foryou', '#beatsync']}
 
 
+CAP_LOOP = ['how many balls until the circle breaks? 🤯', 'watch till the end 💥', '1 ball… then this happened 😳', 'every pad = ×{k} 😮 wait for it',
+            'the machine never stops 🔁', 'can the circle hold them all? 🤔', 'this got out of hand fast 💥', '1 → {n} balls in {s} seconds 🤯',
+            'guess how many balls 👇', 'satisfying until it breaks 💥', 'which machine should be next? 👇', 'the ending gets me every time 🔁']
+TAGS_LOOP = ['#satisfying', '#oddlysatisfying', '#physics', '#simulation', '#loop', '#fyp', '#foryou', '#satisfyingvideo', '#asmr', '#physicssimulation']
+
+
 def pick_cap(st, key, lst, rnd, avoid=2):
     """B4 (23.12.): never the same caption template as one of the last posts of this account"""
     hist = st.setdefault('cap_hist', {}).setdefault(key, [])
@@ -219,6 +229,72 @@ def today_elsewhere(day):
     return out
 
 
+def loop_level(st, day):
+    """which machine today: each one for LOOP_DAYS days, then the next one of a shuffled round (never the same twice in a row)"""
+    import loop
+    L = st.setdefault('loop', {}); names = [s_['name'] for s_ in loop.SPECS]
+    L['order'] = [x for x in L.get('order', []) if x in names]
+    start = L.get('start'); cur = L.get('cur')
+    if cur in names and start and (day - dt.date.fromisoformat(start)).days < LOOP_DAYS: return cur
+    if not L['order']:
+        o = names[:]; random.Random(day.toordinal()).shuffle(o)
+        if o[0] == cur and len(o) > 1: o.append(o.pop(0))
+        L['order'] = o
+    L['cur'] = L['order'].pop(0); L['start'] = day.isoformat(); return L['cur']
+
+
+def loop_posts(v, st, day, tagd, od, mode, lines, times=None):
+    """LOOP videos for one account: today's machine, a different variation per slot, exported + scheduled like the song videos"""
+    import loop
+    name = loop_level(st, day); spec = loop.spec_of(name); now = dt.datetime.now(TZ).replace(tzinfo=None)
+    miss = loop.missing_sounds()
+    if miss:                                                                         # never post silent videos
+        lines.append(f"⚠️ {NAMES[v]}: LOOP-Sounds fehlen auf dem Server ({len(miss)} Stück, z. B. {miss[0]}.wav) – nichts gepostet"); return
+    if times is None: times = [None] if mode == 'now' else TIMES
+    for i, tt in enumerate(times):
+        if tt is None: when = (now + dt.timedelta(minutes=12)).replace(second=0, microsecond=0)
+        elif isinstance(tt, dt.datetime): when = tt
+        else: hh, mm = map(int, tt.split(':')); when = dt.datetime.combine(day, dt.time(hh, mm))
+        info = None
+        for att in range(3):                                                         # a variation that is not good enough: next seed
+            seed = int(hashlib.sha1(f"{tagd}-{v}-loop-{i}-{att}".encode()).hexdigest()[:8], 16)
+            wd = os.path.join(od, f'{v}_loop{i}_{att}'); os.makedirs(wd, exist_ok=True)
+            try:
+                info = loop.make(loop.build(spec, seed), wd, os.path.join(wd, 'master.mp4'), final=False)
+                if info['ok']: break
+                log.warning('loop %s seed %s not good enough: %s', name, seed, info)
+            except Exception: log.exception('loop %s', name); info = None
+        if not info: lines.append(f"⚠️ {NAMES[v]}: LOOP-Video {i + 1} ging nicht"); continue
+        k = max(q['mult'] for q in loop.build(spec, seed)['obs'] if q['type'] == 8)
+        rnd = random.Random(seed); fin = os.path.join(od, f"{i + 1}_{NAMES[v]}.mp4")
+        cap = pick_cap(st, v + '_loop', CAP_LOOP, rnd).format(k=k, n=1400, s=int(round(info['full'])))
+        cap += '\n' + ' '.join(rnd.sample(TAGS_LOOP, 5))
+        when = max(when, (dt.datetime.now(TZ).replace(tzinfo=None) + dt.timedelta(minutes=4)).replace(second=0, microsecond=0))
+        try:
+            for_tiktok(info['video'], fin)
+            schedule(ACC[v], upload(fin), cap, when, hashlib.sha1(f"{tagd}|loop|{i}|{v}".encode()).hexdigest())
+            lines.append(f"✅ {NAMES[v]} {when:%H:%M}  LOOP · Maschine '{name}' · {info['length']:.0f} s")
+            tg(f"{ICON.get(v, '🔁')} {NAMES[v]} · {when:%H:%M} · LOOP '{name}'\n{cap}", preview(fin))
+        except Exception as e:
+            log.exception('loop post'); lines.append(f"❌ {NAMES[v]}: {str(e)[:150]}")
+
+
+def catchup():
+    """LOOP accounts: render + schedule today's remaining times; if none are left, one extra post tonight"""
+    lk = open(os.path.join(DATA, 'lock'), 'w')
+    try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: print('läuft schon'); return
+    st = load(); day = dt.datetime.now(TZ).date(); now = dt.datetime.now(TZ).replace(tzinfo=None)
+    tagd = day.isoformat() + '-catchup'; od = os.path.join(DATA, 'out', tagd); os.makedirs(od, exist_ok=True); lines = []
+    slots = [dt.datetime.combine(day, dt.time(*map(int, x.split(':')))) for x in TIMES]
+    left = [x for x in slots if x > now + dt.timedelta(minutes=25)]
+    if not left: left = [max(now + dt.timedelta(minutes=30), max(slots) + dt.timedelta(hours=2)).replace(second=0, microsecond=0)]
+    tg(f"🔁 Ball-Bot 2: LOOP-Videos für heute ({', '.join(f'{x:%H:%M}' for x in left)}) werden gerendert …")
+    for v in ('neo', 'ocean'):
+        if v in LOOP: loop_posts(v, st, day, tagd, od, 'catchup', lines, times=left)
+    save(st); tg('🔁 Ball-Bot 2 heute nachgeholt:\n' + '\n'.join(lines or ['(nichts)'])); print('\n'.join(lines))
+
+
 def run(mode='nightly'):
     import run_song
     lk = open(os.path.join(DATA, 'lock'), 'w')
@@ -230,9 +306,11 @@ def run(mode='nightly'):
     st = load(); n = 1 if mode == 'now' else len(TIMES); day = dt.datetime.now(TZ).date(); O = orders(st, lib)
     excl = today_elsewhere(day.isoformat()); used = {'neo': [], 'ocean': []}
     tagd = day.isoformat() + ('-now' if mode == 'now' else ''); od = os.path.join(DATA, 'out', tagd); os.makedirs(od, exist_ok=True)
-    tg(f"🌅🌊 Ball-Bot 2: ich mache jetzt {n} Video(s) für {NAMES['neo']} und {n} für {NAMES['ocean']}, jeweils andere Songs (dauert ca. {10 * n} Min.) …")
+    tg(f"🌅🌊 Ball-Bot 2: ich mache jetzt {n} Video(s) für {NAMES['neo']}" + (' (LOOP)' if 'neo' in LOOP else '') + f" und {n} für {NAMES['ocean']}"
+       + (' (LOOP)' if 'ocean' in LOOP else '') + f" (dauert ca. {10 * n} Min.) …")
     lines = []
     for v in ('neo', 'ocean'):
+        if v in LOOP: loop_posts(v, st, day, tagd, od, mode, lines); continue
         o = O[v]; done = tries = 0
         while done < n and tries < n + 4:
             kn = st.setdefault('kn_ctr', {}).get(v, 0) % 2 == 1 and mode != 'now'                 # B1: every 2nd post a known song
@@ -285,4 +363,5 @@ if __name__ == '__main__':
     if '--accounts' in sys.argv:
         for a in zr('GET', '/accounts').get('accounts', []):
             print(a.get('_id') or a.get('id'), a.get('platform'), a.get('username') or a.get('displayName') or a.get('name'))
+    elif '--catchup' in sys.argv: catchup()
     else: run('now' if '--now' in sys.argv else 'nightly')
