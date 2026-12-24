@@ -326,5 +326,23 @@
   "args": {},
   "reason": "neuer Code: cubethat nie mehr mit Song, nur Soundeffekte (+ Sounds aus dem Loop-Projekt)",
   "approved": "Nutzer am 24.12. 19:45: 'ey cube that sofort entfernen das er songs nutzt ... außerdem soll er auch sounds nutzen wenn er will von dem neuen projekt ... aber ohne song also nur bei cubethat account'"
+ },
+ {
+  "id": "2026-12-24-cube-nosong-clear",
+  "action": "clear_scheduled",
+  "args": {
+   "account": "cubethat"
+  },
+  "reason": "den heutigen 20:30-Post von cubethat (noch mit Song) aus dem Plan nehmen",
+  "approved": "Nutzer am 24.12. 20:02: 'ja' auf meine Frage 'Soll ich den heutigen 20:30-Post von cubethat (mit Song) löschen und sofort durch ein Video ohne Song ersetzen?'"
+ },
+ {
+  "id": "2026-12-24-cube-nosong-catchup",
+  "action": "catchup",
+  "args": {
+   "bot": "cubethat"
+  },
+  "reason": "Ersatz für 20:30: 1 Duell-Video sofort, ohne Song, nur Soundeffekte",
+  "approved": "Nutzer am 24.12. 20:02: 'ja' auf meine Frage 'Soll ich den heutigen 20:30-Post von cubethat (mit Song) löschen und sofort durch ein Video ohne Song ersetzen?'"
  }
 ]
