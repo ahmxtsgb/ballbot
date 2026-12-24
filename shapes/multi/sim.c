@@ -10,13 +10,18 @@
 #define MAXB 8000
 #define MAXO 32
 typedef struct { float x, y, vx, vy, cd; int c; } Ball;
-typedef struct { int type, mult, arms; float cx, cy, len, thick, omega, phase; } Obs;   // 0 blades, 1 peg, 2 wall zone, 3 splitter nozzle, 4 arc wall
+typedef struct { int type, mult, arms; float cx, cy, len, thick, omega, phase; } Obs;   // 0 blades, 1 peg, 2 wall zone, 3 splitter nozzle, 4 arc wall, 5 rules
 
 static Ball B[MAXB]; static int NB = 0;
 static Obs O[MAXO]; static int NO = 0;
 static int W, H, SUB, NMAX, BURST = 0;
 static float CX, CY, R, BR, G, EW, EB, EO, FRIC, FPS, TMAX, LAMP, N0, COOL, TF, TB = 1e9f, TFULL = -1;
 static uint64_t rs = 88172645463325252ULL;
+// type 5 "rules" (one per level, optional): weightless swarm that keeps its speed, every ball that touches the ring divides in two
+// cx = speed px/s, cy = how fast speed returns (1/s), len = angle between the two halves, thick = speed left when full,
+// phase = gravity after the burst, omega = seconds the full ring holds before it bursts, mult = halves (2), arms = 1 colour by birth
+static int RULES = 0, WSPLIT = 0, HUEMODE = 0; static float V0 = 0, VRATE = 0, SPREADA = 0.5f, VEND = 1, GPOST = 0, HOLD = 0.9f;
+static float SWIRL = 0, SWEXP = 1.5f;   // type 6: cx = swirl push px/s^2 when full, cy = how late it starts (fill^cy)
 static double rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return (rs >> 11) * (1.0 / 9007199254740992.0); }
 static FILE *EV; static int nev_hit = 0;
 
@@ -25,13 +30,26 @@ static float target(float t) {                    // how many balls may exist at
     return N0 * expf(logf(NMAX / N0) * powf(u, LAMP));
 }
 static int wave(int n) { return (int)floorf(log2f((float)n + 1.0f)); }   // colour = doubling generation
+static int colof(int n) {                                                   // rules mode: colour 0..255 by birth order (log + linear mix)
+    if (!HUEMODE) return wave(n);
+    float u = 0.5f * logf(n + 1.0f) / logf(NMAX + 1.0f) + 0.5f * (float)n / NMAX; if (u > 1) u = 1; return (int)(u * 255.0f);
+}
+static void wall_split(Ball *b, float nx, float ny, float t) {              // a ball divides where it touches the ring
+    if (NB >= MAXB || NB >= NMAX) return;
+    Ball *c = &B[NB++]; float a = SPREADA * 0.5f, ca = cosf(a), sa = sinf(a), vx = b->vx, vy = b->vy, tx = -ny, ty = nx;
+    b->vx = vx * ca - vy * sa; b->vy = vx * sa + vy * ca; c->vx = vx * ca + vy * sa; c->vy = -vx * sa + vy * ca;
+    float s = (b->vx * tx + b->vy * ty) >= (c->vx * tx + c->vy * ty) ? 1.f : -1.f, ox = b->x, oy = b->y;
+    b->x = ox + tx * BR * 0.75f * s; b->y = oy + ty * BR * 0.75f * s; c->x = ox - tx * BR * 0.75f * s; c->y = oy - ty * BR * 0.75f * s;
+    b->cd = COOL; c->cd = COOL; c->c = colof(NB - 1);
+    fprintf(EV, "%.4f 0 %.1f %.1f %d %d -2\n", t, ox, oy, NB, wave(NB));
+}
 
 static void spawn(Ball *b, int k, float nx, float ny, float t, int src) {
     for (int i = 1; i < k && NB < MAXB && NB < NMAX; i++) {
         Ball *c = &B[NB++]; float side = (i % 2) ? 1.f : -1.f, off = BR * 2.05f * ((i + 1) / 2);
         c->x = b->x - ny * off * side; c->y = b->y + nx * off * side;           // next to the parent, along the surface
         float a = 0.45f * side * ((i + 1) / 2) + 0.25f * (float)(rnd() - 0.5), ca = cosf(a), sa = sinf(a);
-        c->vx = b->vx * ca - b->vy * sa; c->vy = b->vx * sa + b->vy * ca; c->cd = COOL; c->c = wave(NB);
+        c->vx = b->vx * ca - b->vy * sa; c->vy = b->vx * sa + b->vy * ca; c->cd = COOL; c->c = colof(NB - 1);
     }
     b->cd = COOL;
     fprintf(EV, "%.4f 0 %.1f %.1f %d %d %d\n", t, b->x, b->y, k, wave(NB), src);
@@ -59,9 +77,9 @@ static void burst_split(Ball *b, int k, float ox, float oy, float ux, float uy, 
         Ball *c = i == 0 ? b : &B[NB++];
         float a = base + spread * ((k == 1) ? 0 : (2.0f * i / (k - 1) - 1)) + 0.12f * (float)(rnd() - 0.5), sp = 230 + 140 * (float)rnd();
         c->x = ox + cosf(a) * BR * 1.2f * (i > 0); c->y = oy + sinf(a) * BR * 1.2f * (i > 0);
-        c->vx = cosf(a) * sp; c->vy = sinf(a) * sp; c->cd = COOL; if (i > 0) c->c = wave(NB);
+        c->vx = cosf(a) * sp; c->vy = sinf(a) * sp; c->cd = COOL; if (i > 0) c->c = colof(NB - 1);
     }
-    b->c = wave(NB);
+    if (!HUEMODE) b->c = wave(NB);
     fprintf(EV, "%.4f 0 %.1f %.1f %d %d %d\n", t, ox, oy, k, wave(NB), src);
 }
 
@@ -114,7 +132,19 @@ static void balls(void) {
 
 static void step(float t, float dt) {
     for (int i = 0; i < NB; i++) {                                         // integrate
-        Ball *b = &B[i]; b->vy += G * dt; b->vx *= 0.9996f; b->vy *= 0.9996f; b->x += b->vx * dt; b->y += b->vy * dt; b->cd -= dt;
+        Ball *b = &B[i]; b->vy += (RULES && BURST ? GPOST : G) * dt; if (!RULES) { b->vx *= 0.9996f; b->vy *= 0.9996f; }
+        b->x += b->vx * dt; b->y += b->vy * dt; b->cd -= dt;
+    }
+    if (RULES && !BURST) {                                                  // the swarm keeps buzzing, a little slower the fuller it gets
+        float fill = (float)NB / NMAX; if (fill > 1) fill = 1;
+        float vt = V0 * (1 - (1 - VEND) * fill * fill), k = VRATE * dt; if (k > 1) k = 1;
+        for (int i = 0; i < NB; i++) {
+            Ball *b = &B[i]; float sp = sqrtf(b->vx * b->vx + b->vy * b->vy);
+            if (sp < 1e-3f) { float a = 6.2831853f * (float)rnd(); b->vx = cosf(a) * vt * 0.2f; b->vy = sinf(a) * vt * 0.2f; continue; }
+            if (SWIRL > 0) { float dx = b->x - CX, dy = b->y - CY, d = sqrtf(dx * dx + dy * dy) + 1e-3f, sw = SWIRL * powf(fill, SWEXP) * dt;
+                b->vx -= dy / d * sw; b->vy += dx / d * sw; sp = sqrtf(b->vx * b->vx + b->vy * b->vy) + 1e-6f; }   // the swarm starts to spin
+            float f = 1 + (vt / sp - 1) * k; b->vx *= f; b->vy *= f;
+        }
     }
     grid(); balls(); balls();
     int can = !BURST && TFULL < 0 && NB < target(t);
@@ -165,16 +195,17 @@ static void step(float t, float dt) {
                         float a = atan2f(ny2, nx2) - (O[o].phase + O[o].omega * t); a = fmodf(a, 6.2831853f); if (a < 0) a += 6.2831853f;
                         if (a < O[o].len && O[o].mult > 1 && can && b->cd <= 0 && NB < target(t)) { spawn(b, O[o].mult, -nx2, -ny2, t, o); z = 1; break; }
                     }
+                    if (!z && WSPLIT > 1 && can && b->cd <= 0 && NB < target(t)) { wall_split(b, -nx2, -ny2, t); z = 1; }
                     if (!z && v > 250 && nev_hit < 4000) { fprintf(EV, "%.4f 1 %.1f %.1f %.0f 0 -1\n", t, b->x, b->y, v); nev_hit++; }
                 }
             }
         }
     }
-    if (TFULL < 0 && NB >= NMAX) { TFULL = t; TB = t + 0.9f; fprintf(EV, "%.4f 5 0 0 0 0 -1\n", t); }
+    if (TFULL < 0 && NB >= NMAX) { TFULL = t; TB = t + HOLD; fprintf(EV, "%.4f 5 0 0 0 0 -1\n", t); }
     if (!BURST && t >= TB) {                                              // the ring breaks: pressure pushes everything out
         BURST = 1; fprintf(EV, "%.4f 6 0 0 0 0 -1\n", t);
         for (int i = 0; i < NB; i++) {
-            float dx = B[i].x - CX, dy = B[i].y - CY, d = sqrtf(dx * dx + dy * dy) + 1e-3f, k = (260 + 520 * d / R) * (0.8f + 0.4f * (float)rnd());
+            float dx = B[i].x - CX, dy = B[i].y - CY, d = sqrtf(dx * dx + dy * dy) + 1e-3f, k = (260 + 520 * d / R) * (0.8f + 0.4f * (float)rnd()) * (RULES ? 0.72f : 1.0f);
             B[i].vx += dx / d * k; B[i].vy += dy / d * k - 120;
         }
     }
@@ -191,10 +222,15 @@ int main(int argc, char **argv) {
     for (int i = 0; i < NO; i++)
         if (fscanf(f, "%d %f %f %f %f %f %f %d %d", &O[i].type, &O[i].cx, &O[i].cy, &O[i].len, &O[i].thick, &O[i].omega, &O[i].phase, &O[i].mult, &O[i].arms) != 9) { fprintf(stderr, "bad obstacle %d\n", i); return 1; }
     fclose(f); rs ^= seed * 0x9E3779B97F4A7C15ULL; if (!rs) rs = 1;
+    for (int i = 0; i < NO; i++) if (O[i].type == 5) {
+        RULES = 1; V0 = O[i].cx; VRATE = O[i].cy; SPREADA = O[i].len; VEND = O[i].thick; GPOST = O[i].phase; HOLD = O[i].omega;
+        WSPLIT = O[i].mult; HUEMODE = O[i].arms == 1;
+    }
+    for (int i = 0; i < NO; i++) if (O[i].type == 6) { SWIRL = O[i].cx; SWEXP = O[i].cy; }
     CS = 2 * BR; GW = (int)(W / CS) + 6; GH = (int)((H + 1000) / CS) + 6; head = malloc(sizeof(int) * GW * GH);
     char p[512]; snprintf(p, sizeof p, "%s/events.txt", argv[2]); EV = fopen(p, "w");
     snprintf(p, sizeof p, "%s/frames.bin", argv[2]); FILE *fo = fopen(p, "wb");
-    B[0] = (Ball){sx, sy, svx, svy, 0.6f, 0}; NB = 1;
+    B[0] = (Ball){sx, sy, svx, svy, RULES ? 0.0f : 0.6f, 0}; NB = 1;
     float dt = 1.0f / (FPS * SUB), t = 0; int fr = 0, empty = 0;
     while (t < TMAX) {
         int32_t n = NB; fwrite(&n, 4, 1, fo);
