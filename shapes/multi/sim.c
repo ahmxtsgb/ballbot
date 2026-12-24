@@ -21,7 +21,11 @@ static uint64_t rs = 88172645463325252ULL;
 // cx = speed px/s, cy = how fast speed returns (1/s), len = angle between the two halves, thick = speed left when full,
 // phase = gravity after the burst, omega = seconds the full ring holds before it bursts, mult = halves (2), arms = 1 colour by birth
 static int RULES = 0, WSPLIT = 0, HUEMODE = 0; static float V0 = 0, VRATE = 0, SPREADA = 0.5f, VEND = 1, GPOST = 0, HOLD = 0.9f;
-static float SWIRL = 0, SWEXP = 1.5f;   // type 6: cx = swirl push px/s^2 when full, cy = how late it starts (fill^cy)
+static float SWIRL = 0, SWEXP = 1.5f;
+// type 8 launch zone on the ring: phase = centre angle, len = width (rad), mult = balls that come out, cx/cy = launch speed min/max,
+// omega = fan spread (rad), thick = launch direction (rad). The balls that come out are the next generation (colour = parent + 1).
+// type 9 timing: cx = seconds the full ring holds before it bursts
+static int GENCOL = 0;   // type 6: cx = swirl push px/s^2 when full, cy = how late it starts (fill^cy)
 static double rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return (rs >> 11) * (1.0 / 9007199254740992.0); }
 static FILE *EV; static int nev_hit = 0;
 
@@ -68,6 +72,16 @@ static int resolve(Ball *b, float qx, float qy, float rad, float px, float py, f
         b->vx = rvx + vsx; b->vy = rvy + vsy;
     }
     *vn_out = vn; *nx_o = nx; *ny_o = ny; return 1;
+}
+
+static void fountain(Ball *b, int k, float x, float y, float dir, float spread, float v0, float v1, float t, int src) {
+    int g = b->c + 1; float px = -sinf(dir), py = cosf(dir);
+    for (int i = 0; i < k && (i == 0 || (NB < MAXB && NB < NMAX)); i++) {
+        Ball *c = i == 0 ? b : &B[NB++]; float u = (k == 1) ? 0 : (2.0f * i / (k - 1) - 1);
+        float a = dir + spread * u + 0.08f * (float)(rnd() - 0.5), sp = v0 + (v1 - v0) * (float)rnd(), off = u * (k - 1) * BR * 1.08f;
+        c->x = x + px * off; c->y = y + py * off; c->vx = cosf(a) * sp; c->vy = sinf(a) * sp; c->cd = COOL; c->c = g;
+    }
+    fprintf(EV, "%.4f 0 %.1f %.1f %d %d %d\n", t, x, y, k, g, src);
 }
 
 static void burst_split(Ball *b, int k, float ox, float oy, float ux, float uy, float t, int src) {   // a ball touches a nozzle: k balls fan out of it
@@ -185,6 +199,17 @@ static void step(float t, float dt) {
         }
         if (!BURST) {                                                      // the circle
             float dx = b->x - CX, dy = b->y - CY, d = sqrtf(dx * dx + dy * dy);
+            if (GENCOL && d > R - BR - 1.5f && can && b->cd <= 0 && NB < target(t)) {   // launch zone: the ball shoots out as k new ones
+                int fired = 0; float aa = atan2f(dy, dx);
+                for (int o = 0; o < NO && !fired; o++) if (O[o].type == 8 && O[o].mult > 1) {
+                    float a = remainderf(aa - O[o].phase, 6.2831853f);
+                    if (fabsf(a) < O[o].len * 0.5f) {
+                        float nx3 = dx / d, ny3 = dy / d;
+                        fountain(b, O[o].mult, CX + nx3 * (R - BR - 4), CY + ny3 * (R - BR - 4), O[o].thick, O[o].omega, O[o].cx, O[o].cy, t, o); fired = 1;
+                    }
+                }
+                if (fired) continue;
+            }
             if (d > R - BR) {
                 float nx2 = dx / d, ny2 = dy / d; b->x = CX + nx2 * (R - BR); b->y = CY + ny2 * (R - BR);
                 float v = b->vx * nx2 + b->vy * ny2;
@@ -227,6 +252,7 @@ int main(int argc, char **argv) {
         WSPLIT = O[i].mult; HUEMODE = O[i].arms == 1;
     }
     for (int i = 0; i < NO; i++) if (O[i].type == 6) { SWIRL = O[i].cx; SWEXP = O[i].cy; }
+    for (int i = 0; i < NO; i++) { if (O[i].type == 8) GENCOL = 1; if (O[i].type == 9) HOLD = O[i].cx; }
     CS = 2 * BR; GW = (int)(W / CS) + 6; GH = (int)((H + 1000) / CS) + 6; head = malloc(sizeof(int) * GW * GH);
     char p[512]; snprintf(p, sizeof p, "%s/events.txt", argv[2]); EV = fopen(p, "w");
     snprintf(p, sizeof p, "%s/frames.bin", argv[2]); FILE *fo = fopen(p, "wb");
