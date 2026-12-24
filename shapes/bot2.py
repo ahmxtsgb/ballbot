@@ -308,7 +308,7 @@ def run(mode='nightly'):
         seed = int(hashlib.sha1(f'{tagd}-{i}-{st["round"]}'.encode()).hexdigest()[:8], 16) % 100000
         rnd = random.Random(seed + (77 if CUBE else 0)); rivalry = isinstance(mi, tuple); mu = R[mi[1] % len(R)] if rivalry else M[mi % len(M)]
         if rnd.random() < 0.5: mu = {k: mu[{'a': 'b', 'b': 'a', 'ea': 'eb', 'eb': 'ea', 'ca': 'cb', 'cb': 'ca'}[k]] for k in mu}   # random side
-        song = rnd.choice(songs) if songs else None
+        song = None if CUBE else (rnd.choice(songs) if songs else None)          # 24.12.: cubethat NEVER a song, only sound effects
         raw = os.path.join(od, f'{i + 1}_raw.mp4'); fin = os.path.join(od, f'{i + 1}_{NAME}.mp4')
         try:
             t0 = time.time()

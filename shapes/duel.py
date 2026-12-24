@@ -21,6 +21,12 @@ COLORS = {'pink': (1.0, 0.18, 0.53), 'cyan': (0.10, 0.88, 1.0), 'lime': (0.68, 1
           'violet': (0.64, 0.40, 1.0), 'red': (1.0, 0.24, 0.24)}
 WHITE = (1.0, 1.0, 1.0)
 SFX = os.path.join(HERE, 'sfx')
+LOOP_SND = [d for d in (os.environ.get('LOOP_SOUNDS'), '/srv/ballbot2/sounds', os.path.join(HERE, 'multi', 'sounds')) if d]   # 24.12.: his library sounds
+
+
+def loop_snd(name):
+    """a sound effect from the letballout LOOP project (his own library, copied to the server), or None if it is not there"""
+    return next((os.path.join(d, name + '.wav') for d in LOOP_SND if os.path.exists(os.path.join(d, name + '.wav'))), None)
 ENDS = ['DID YOU GUESS RIGHT?', 'WHO DID YOU PICK?', 'WAS YOUR GUESS RIGHT?', 'COMMENT IF YOU CALLED IT']
 
 # growth rules: (rule, start values, parameters, weight)
@@ -282,7 +288,8 @@ def mix(P, dur, out, song=None):
     rc = P['race']; L = rc.L; n = int(dur * SR); y = np.zeros((n, 2), np.float32); cache = {}; rnd = np.random.default_rng(7)
     def put(f, t, g, st=0.0, pan=0.0):
         key = (f, st)
-        if key not in cache: cache[key] = pitch(load_wav(os.path.join(SFX, f)), st)
+        if not f: return
+        if key not in cache: cache[key] = pitch(load_wav(f if os.path.isabs(f) else os.path.join(SFX, f)), st)
         x = cache[key]; i = int(t * SR); j = min(n, i + len(x))
         if 0 <= i < n: y[i:j, 0] += x[:j - i, 0] * g * (1 - pan); y[i:j, 1] += x[:j - i, 1] * g * (1 + pan)
     win_t = rc.fin[P['w']]; tt = np.arange(300) / SR
@@ -307,8 +314,11 @@ def mix(P, dur, out, song=None):
             if t > win_t + 1e-6: break
             put(f'impact/impactGlass_heavy_00{k % 5}.ogg', t, 0.45, 0, pan); put('fm/boom-hit-soft.flac', t, 0.3 + 0.05 * k, 0, pan)
             put('fm/shimmer-short-bright.flac', t + 0.05, 0.22, min(k, 6), pan)
+            put(loop_snd('kalimba_hoch_02'), t + 0.02, 0.22, [0, 2, 4, 7, 9, 12, 14, 16][min(k, 7)], pan)   # LOOP sounds: a climbing note + a snap per barrier
+            put(loop_snd('snap_05'), t, 0.18, min(k, 6), pan)
     for f, g in (('fm/boom-drop-strong.flac', 1.0), ('fm/celebration-confetti.flac', 0.8), ('fm/celebration-applause-small.flac', 0.6),
-                 ('fm/shimmer-long-sparkle.flac', 0.5)): put(f, win_t, g)
+                 ('fm/shimmer-long-sparkle.flac', 0.5), (loop_snd('party_konfetti_05'), 0.45), (loop_snd('pops_mehrere_03'), 0.35)): put(f, win_t, g)
+    put(loop_snd('luft_lang_02'), 0.0, 0.25)                         # the start: a soft whoosh
     ref = np.percentile(np.abs(y[:int(win_t * SR)]), 99.7) + 1e-9
     y = np.tanh(y / ref * 0.35).astype(np.float32)
     if song:                                                       # strongest part of the song, as quiet as in the approved test
