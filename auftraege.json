@@ -68,5 +68,42 @@
    "url": "https://media.zernio.com/temp/1798239118355_e8f78835bf15ce82_dn02-curupira-tiktok.mp4",
    "sha256": "e19477b2107dbf75f4adce3a30a40417343b16ee0140f8c16b4b9c47570560ee"
   }
+ },
+ {
+  "id": "dn03-dullahan",
+  "titel": "Dullahan",
+  "tag": "2026-12-26",
+  "platz": 2,
+  "texte": {
+   "tiktok": {
+    "text": "If you hear a horse behind you tonight, keep walking 🐎🌫️\nThis is the Dullahan, an old legend from Ireland. He carries his own head, and he may only speak one name a night.\nWhose name was next? 👇 (and look at the water again 👀)\n#horrorstories #folklore #scarystories #ireland #creepy"
+   },
+   "youtube": {
+    "titel": "If the hooves stop, pray he doesn't say a name | Dullahan, Ireland",
+    "text": "If you hear a horse on an empty road at night, keep walking. But if the hooves stop, pray he doesn't say a name. In Ireland they call him the Dullahan: a headless rider who carries his own glowing head and may speak only once a night. No gate and no lock keeps him out. There is only one thing he can't stand.\n\nBased on the old Irish legend of the Dullahan.\nLook at the water on the way home. Did you see it?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #ireland",
+    "tags": [
+     "dullahan",
+     "irish folklore",
+     "headless horseman",
+     "irish legend",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "monster legends",
+     "animated horror",
+     "celtic mythology",
+     "creepy stories",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798239456841_c24d5d9771a0804b_dn03-dullahan-youtube.mp4",
+   "sha256": "08cc8b38a66d017b2b696e008cbe27badd6671a9695858486bd2fd2560a7cb4c"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798239457352_00d63b57aeffece7_dn03-dullahan-tiktok.mp4",
+   "sha256": "46a79ebdb262e740df9f74c8893d4d658fa40501e3ae9375da90d86f221418db"
+  }
  }
 ]
