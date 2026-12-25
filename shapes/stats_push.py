@@ -25,7 +25,7 @@ E1, E2, E3 = envfile(f'{ETC}/ballbot.env'), envfile(f'{ETC}/battlebot.env'), env
 ACCOUNTS = [  # name, key, account id, bot, format
     ('justliftballs', E1.get('ZERNIO_API_KEY'), E1.get('ZERNIO_BALLS_ID', '6b210fc12f7e36fda9ac2595'), 'ballbot', 'ball escape, pastel rings. Since 24.12. (B2): named songs before unnamed sounds (max 1 unnamed/day at 17:30), former hits (>=50k views) return after >=10 days at 20:30'),
     ('justliftbruv', E1.get('ZERNIO_API_KEY'), E1.get('ZERNIO_BRUV_ID', '6aff1338b7eed013b9bcff7d'), 'ballbot', 'PAUSED since 21.12. 18:24 by the user (something new is coming) - no new posts. Before: ball escape, NEON-WHITE HALO look since 19.12. (song-matched tints; before: black hole look)'),
-    ('triangletho', E2.get('BATTLE_ZERNIO_KEY'), E2.get('BATTLE_ACCOUNT_ID'), 'triangletho', 'PARKOUR RACE since 23.12. (bright toy-arena look, NO music - only sound effects; spinners/plinko/moving floors/bounce pads/hammers/conveyors; first across the finish wins; 13:00+21:30 brand rivalries, 17:30 country battle; hook PICK ONE BEFORE IT STARTS). 19.-22.12.: neon country battles with x2 POWER orbs'),
+    ('triangletho', E2.get('BATTLE_ZERNIO_KEY'), E2.get('BATTLE_ACCOUNT_ID'), 'triangletho', 'ZEITBOMBE since 26.12. (his own project: clock hands split pearls 1 -> 10 000, ring cracks, glass bursts, seamless loop; 19-22.5 s, 60 fps, 4 sound variants, sometimes other colours; 3 posts/day at random times 12:45-14:45, 18:00-20:00, 23:00-00:45 Berlin for US+EU; tags #oddlysatisfying #physics #hydraulicpress #fy #goviral). 23.-25.12.: parkour races; 19.-22.12.: neon country battles'),
     ('cubethat', E2.get('BATTLE_ZERNIO_KEY'), E2.get('CUBE_ACCOUNT_ID'), 'cubethat', 'STRENGTH vs NUMBERS duel (1 ball xN vs swarm +N, since 18.12.; before: $2 -> $4 billion merge). B3 test 24.-26.12.: 12:00 slot = 14 s short version'),
     (E3.get('B2_NEO_NAME', 'letballout'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_NEO_ID'), 'ballbot2', 'LOOP since 24.12. evening: balls multiply in a circle (a machine pushes them into launch pads, x3-x5 per pad, every round a new colour) until the ring bursts and rebuilds (endless loop), NO music - only sound effects; a different machine every day (10 machines, same look). Before 24.12.: ball escape with songs (neon-white vinyl look)'),
     (E3.get('B2_OCEAN_NAME', 'ocean'), E3.get('B2_ZERNIO_KEY'), E3.get('B2_OCEAN_ID'), 'ballbot2', 'ball escape, NEON-WHITE SONAR look since 21.12. (sweep beam, depth in metres; 19.-21.12. DOTS, before: deep ocean + streak). Since 24.12.: every 2nd post a known song (as letballout); B3 test 24.-26.12.: first slot = ~14 s short version'),
@@ -63,7 +63,7 @@ def bot_context():
                 out[name].update(times=st.get('times'), paused=st.get('paused'), songs_total=len(st.get('songs', [])),
                                  songs={s['id']: (s.get('title') or s.get('orig')) for s in st.get('songs', [])})
         except Exception as e: out[name] = {'error': str(e)[:120]}
-    out['triangletho_times'] = E2.get('BATTLE_TIMES', '13:00 17:30 21:30'); out['cubethat_times'] = E2.get('CUBE_TIMES', '12:00 16:30 20:30')
+    out['triangletho_times'] = 'random: 12:45-14:45, 18:00-20:00, 23:00-00:45 (Zeitbombe)'; out['cubethat_times'] = E2.get('CUBE_TIMES', '12:00 16:30 20:30')
     out['ballbot2_times'] = E3.get('B2_TIMES', '11:30 15:30 19:30')
     return out
 

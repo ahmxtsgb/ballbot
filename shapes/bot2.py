@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 DATA = os.environ.get('BATTLE_DATA', '/srv/battlebot'); os.makedirs(os.path.join(DATA, 'out'), exist_ok=True)
 CUBE = '--cube' in sys.argv                     # cubethat account
 FORMAT = os.environ.get('CUBE_FORMAT', 'duel') if CUBE else os.environ.get('BATTLE_FORMAT', 'countries')   # triangletho: country battles since 19.12.
+if not CUBE and os.environ.get('ZB_TRIANGLE', '1') == '1': FORMAT = 'zeitbombe'                                  # 25.12.: triangletho = Zeitbombe
 KEY = os.environ.get('BATTLE_ZERNIO_KEY', '')
 ACC = os.environ.get('CUBE_ACCOUNT_ID' if CUBE else 'BATTLE_ACCOUNT_ID', '')
 TIMES = os.environ.get('CUBE_TIMES' if CUBE else 'BATTLE_TIMES', '12:00 16:30 20:30' if CUBE else '13:00 17:30 21:30').split()
@@ -279,7 +280,83 @@ def next_rivalries(st, n, R):
     return out
 
 
+# ---------------- Zeitbombe (triangletho since 25.12.): his own project in shapes/zeitbombe (clock hands split pearls up to 10 000,
+# the glass breaks, seamless loop). 15-23 s, 60 fps, 3 posts a day at random times in windows that suit US + EU viewers.
+ZB = os.path.join(HERE, 'zeitbombe')
+ZB_TAGS = '#oddlysatisfying #physics #hydraulicpress #fy #goviral'          # 25.12.: always exactly these 5 (his wish)
+ZB_HOOKS = ['wait for the last second… 💥', '1 → 10,000… then the glass breaks 💥', 'how long can the clock hold them? ⏱️',
+            'the clock hands split everything they catch 😳', 'tick… tick… BOOM 💥', 'watch till the glass breaks 💥', 'this clock is a ticking bomb ⏱️💥',
+            'satisfying until it explodes 💥', 'guess when it breaks 👇', 'every time the hands meet, they double 😳']
+ZB_WINDOWS = [('12:45', '14:45'), ('18:00', '20:00'), ('23:00', '00:45')]   # Berlin time: EU lunch/US morning, EU evening/US lunch, US afternoon
+ZB_PALETTES = ['{0x2FC8FF,0x3D7BFF,0x8A4DFF,0xFF2E7A,0xFF5A1F,0xFF9A2A}', '{0x2EE6A6,0x2BB3FF,0x6B5BFF,0xE23BD0,0xFF3A3A,0xFF8A1F}']
+
+
+def zb_times(day):
+    """3 random times a day (the same all day long), one per window"""
+    rnd = random.Random(day.toordinal() * 7919); out = []
+    for a, b in ZB_WINDOWS:
+        t0 = dt.datetime.combine(day, dt.time(*map(int, a.split(':')))); t1 = dt.datetime.combine(day, dt.time(*map(int, b.split(':'))))
+        if t1 <= t0: t1 += dt.timedelta(days=1)
+        out.append(t0 + dt.timedelta(minutes=rnd.randrange(int((t1 - t0).total_seconds() // 60))))
+    return out
+
+
+def zb_render(seed, rnd, od, i):
+    """one Zeitbombe video: same design, per video another seed, length (19-22.5 s), sound variant, sometimes other colours"""
+    lang = round(rnd.uniform(0.80, 1.00), 2); flags = f'-DC_LANG={lang:.2f}f'; info = dict(seed=seed, klang=rnd.randrange(4), farben='original')
+    if rnd.random() < 0.25: k = rnd.randrange(len(ZB_PALETTES)); flags += f' -DC_PALETTE={ZB_PALETTES[k]}'; info['farben'] = f'Variante {k + 1}'
+    dur = 34.5 * lang / 2 + 5.2; name = f'zb_{seed}'
+    env = dict(os.environ, ZB_FAST='2', ZB_CFLAGS=flags, KLANG=str(info['klang']), MB=f'{0.94 * dur:.1f}',     # ~7.2 Mbit/s at 60 fps (TikTok API lane)
+               PATH=os.path.dirname(sys.executable) + ':' + os.environ.get('PATH', ''))
+    r = subprocess.run(['bash', os.path.join(ZB, 'build.sh'), 'video', str(seed), name], env=env, capture_output=True, text=True, timeout=3600)
+    out = (r.stdout or '') + (r.stderr or ''); src = os.path.join(ZB, 'out', name + '.mp4')
+    for x in glob.glob(os.path.join(ZB, 'build', '[st]_*.mp4')): os.remove(x)                          # keep the disk clean
+    subprocess.run(['rm', '-rf', os.path.join(ZB, 'build', f'run_{seed}')])
+    if not os.path.exists(src): raise RuntimeError('Zeitbombe: kein Video – ' + out[-300:])
+    fin = os.path.join(od, f'{i + 1}_{NAME}.mp4'); os.replace(src, fin); info.update(length=round(dur, 1), ok='alles in Ordnung' in out)
+    return fin, info, out
+
+
+def run_zeitbombe(mode):
+    lk = open(os.path.join(DATA, PFX + 'lock'), 'w')
+    try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError: print('läuft schon'); return
+    st = load(); now = dt.datetime.now(TZ).replace(tzinfo=None); day = now.date()
+    if mode in ('test', 'now'): slots = [None]
+    elif mode == 'catchup': slots = [None] + [x for x in zb_times(day) if x > now + dt.timedelta(minutes=50)]
+    else: slots = zb_times(day)
+    if mode in ('nightly', 'catchup'): check_failed()
+    tagd = day.isoformat() + ('-' + mode if mode != 'nightly' else '') + '-zb'; od = os.path.join(DATA, 'out', PFX + tagd); os.makedirs(od, exist_ok=True)
+    lines, checks = [], []
+    tg(f'{ICON} {NAME}: ich mache jetzt {len(slots)} Zeitbombe-Video(s) …')
+    for i, when in enumerate(slots):
+        try:
+            t0 = time.time()
+            for att in range(2):                                                    # not "alles in Ordnung": one more try with another seed
+                seed = 2 + int(hashlib.sha1(f'{tagd}-{i}-{att}'.encode()).hexdigest()[:8], 16) % 99997; rnd = random.Random(seed)
+                fin, info, out = zb_render(seed, rnd, od, i)
+                if info['ok']: break
+                log.warning('zeitbombe seed %s: %s', seed, out[-400:])
+            if when is None: when = (dt.datetime.now(TZ) + dt.timedelta(minutes=5)).replace(tzinfo=None, second=0, microsecond=0)
+            cap = pick_hook(st, 'zb', ZB_HOOKS, rnd) + '\n' + ZB_TAGS
+            title = f"Zeitbombe · {info['length']:.0f} s · Klang {info['klang']} · Farben {info['farben']}" + ('' if info['ok'] else ' · ⚠️ Prüfung nicht ok')
+            status = '🧪'
+            if mode != 'test':
+                r = schedule(upload(fin), cap, when, hashlib.sha1(f'{tagd}|{i}'.encode()).hexdigest()); status = '✅'
+                if mode != 'nightly' and i == 0: checks.append((when, pid_of(r), title))
+            lines.append(f"{status} {when:%d.%m. %H:%M}  {title}"); log.info('%s in %.0fs: %s', fin, time.time() - t0, info)
+            tg(f"{ICON} {NAME} · {when:%H:%M}\n{cap}", preview(fin))
+        except Exception as e:
+            log.exception('zeitbombe %d', i); lines.append(f"❌ Video {i + 1}: {str(e)[:150]}")
+    if mode != 'test': save(st)
+    tg(f'{ICON} {NAME} ' + ('Test fertig' if mode == 'test' else f'für {day:%d.%m.} geplant (Zeitbombe)') + ':\n' + '\n'.join(lines))
+    for d in glob.glob(os.path.join(DATA, 'out', PFX + '*' if PFX else '[0-9]*')):
+        if os.path.getmtime(d) < time.time() - 7 * 86400: subprocess.run(['rm', '-rf', d])
+    print('\n'.join(lines)); verify(checks)
+
+
 def run(mode='nightly'):
+    if not CUBE and FORMAT == 'zeitbombe': return run_zeitbombe(mode)
     import battle, merge, duel, country, parkour
     lk = open(os.path.join(DATA, PFX + 'lock'), 'w')
     try: fcntl.flock(lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
