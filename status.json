@@ -1,0 +1,114 @@
+{
+ "stand": "2026-12-26 18:13",
+ "konten": {
+  "tiktok": "dreadnamed",
+  "youtube": "dreadnamed"
+ },
+ "pause": false,
+ "wartet": 3,
+ "folgen": {
+  "dn01-karakoncolos": {
+   "titel": "Karakoncolos",
+   "zeit": "2026-12-25T19:38:00+01:00",
+   "status": {
+    "tiktok": "online",
+    "youtube": "online"
+   },
+   "url": {
+    "tiktok": "https://www.tiktok.com/@dreadnamed/video/7723313010256776481",
+    "youtube": "https://www.youtube.com/watch?v=vs1mSME-J9U"
+   },
+   "fertig": true
+  },
+  "dn02-curupira": {
+   "titel": "Curupira",
+   "zeit": "2026-12-26T18:00:00+01:00",
+   "status": {
+    "tiktok": "online",
+    "youtube": "online"
+   },
+   "url": {
+    "youtube": "https://www.youtube.com/watch?v=C3m7b0c-110",
+    "tiktok": "https://www.tiktok.com/@dreadnamed/video/7723659385930829095"
+   },
+   "fertig": true
+  },
+  "dn03-dullahan": {
+   "titel": "Dullahan",
+   "zeit": "2026-12-26T22:01:00+01:00",
+   "status": {
+    "tiktok": "geplant",
+    "youtube": "geplant"
+   }
+  },
+  "dn04-perchta": {
+   "titel": "Perchta",
+   "zeit": "2026-12-27T18:15:00+01:00",
+   "status": {
+    "tiktok": "geplant",
+    "youtube": "geplant"
+   }
+  },
+  "dn05-tiktik": {
+   "titel": "Tiktik",
+   "zeit": "2026-12-27T22:28:00+01:00",
+   "status": {
+    "tiktok": "geplant",
+    "youtube": "geplant"
+   }
+  }
+ },
+ "zahlen": {
+  "tiktok": [
+   {
+    "text": "If someone asks where you're coming from tonight, your answer needs on",
+    "am": "2026-12-25T18:38:43.000Z",
+    "impressions": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0,
+    "views": 0,
+    "follows": 0,
+    "igReelsAvgWatchTime": 5100,
+    "igReelsVideoViewTotalTime": 20000,
+    "reelsSkipRate": 0,
+    "completionRate": 0,
+    "profileViews": 0,
+    "websiteClicks": 0,
+    "replays": 0,
+    "reposts": 0,
+    "videoDurationSeconds": 145.474,
+    "engagementRate": 0
+   }
+  ],
+  "youtube": [
+   {
+    "text": "Say the wrong word and he starts combing | Karakoncolos, Turkey\n\nOn th",
+    "am": "2026-12-25T18:38:20.000Z",
+    "impressions": 0,
+    "reach": 0,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0,
+    "clicks": 0,
+    "views": 6,
+    "follows": 0,
+    "igReelsAvgWatchTime": 0,
+    "igReelsVideoViewTotalTime": 0,
+    "reelsSkipRate": 0,
+    "completionRate": 0,
+    "profileViews": 0,
+    "websiteClicks": 0,
+    "replays": 0,
+    "reposts": 0,
+    "videoDurationSeconds": 146,
+    "engagementRate": 33.33
+   }
+  ]
+ },
+ "pech": {}
+}
