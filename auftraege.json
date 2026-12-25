@@ -32,5 +32,41 @@
     ]
    }
   }
+ },
+ {
+  "id": "dn02-curupira",
+  "titel": "Curupira",
+  "tag": "2026-12-26",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "When the whole jungle goes silent, look down 👣🔥\nThis is the Curupira, an old legend from Brazil's Amazon. Small as a child, hair like fire... and something is very wrong with his feet.\nDid you spot him before the boy did? 👇\n#horrorstories #folklore #scarystories #monster #creepy"
+   },
+   "youtube": {
+    "titel": "Don't follow his footprints. Don't run from them either | Curupira, Brazil",
+    "text": "When the whole jungle goes silent and something knocks on a tree, look down. Deep in Brazil's Amazon they tell of a small forest guardian with hair like fire, who comes for hunters that take more than they need. If you find his footprints, don't follow them. And don't walk away from them either.\n\nBased on the old Brazilian legend of the Curupira.\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #monster",
+    "tags": [
+     "curupira",
+     "brazilian folklore",
+     "amazon legend",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "monster legends",
+     "animated horror",
+     "jungle horror",
+     "creepy stories",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798236395883_35e4196913f4c7f7_dn02-curupira-youtube.mp4",
+   "sha256": "d24f988b1c1299bae5a0fea4fb681d46090a8338641c5e6aa0f155696fb8b6fe"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798236396374_6836b6596d57700c_dn02-curupira-tiktok.mp4",
+   "sha256": "61826af3ae126573652cf417ed8bbab8c726b8955ad81cb019cb90908c504740"
+  }
  }
 ]
