@@ -3,7 +3,10 @@
 import random, re
 BALLS = ['wait for the drop… {t} 🔥 did it hit?', 'can the ball escape on every beat? {t} 🎶', '{t} but every drop hits perfectly – which song next? 👇',
          'did this drop hit? {t} 🔥']
-BALLS_NO = ['wait for the drop… 🔥 did it hit?', 'can the ball escape on every beat? 🎶', 'which song should be next? 👇']
+# B2 (27.12.): unnamed sounds -> song-guessing question (easiest comment to write)
+BALLS_NO = ["what's this song called? 👀 wrong answers only 👇", 'name this song in 3 words 👇🎶', 'who knows this song? 👀 drop the name 👇']
+# B3 (27.12.): a former hit coming back
+BALLS_HIT = ['{t} part {n} – you asked for it 🔁', '{t} part {n} 🔁 did it hit even harder?']
 BRUV = ['can it escape? ✨ {t}', '{t} but it’s pure light 🤍 which song next? 👇', 'does it escape on every drop? {t} ✨', '{t} × neon halo 🤍 did the drop hit?']
 BRUV_NO = ['can it escape? ✨', 'does it escape on every drop? 🤍', 'which song should be next? 👇']
 # 24.12.: every escape-ball account (justliftballs, justliftbruv, justproductslift) uses the justliftballs hashtags (test), TikTok max 5
@@ -27,8 +30,10 @@ def song_tag(title):
     return '#' + t[:28] if len(t) >= 3 else ''
 
 
-def make(variant, title, artist=None, seed=None, part=None):
+def make(variant, title, artist=None, seed=None, part=None, hit_n=None):
     r = random.Random(seed)
+    if variant == 'balls' and title and hit_n:                       # B3: hit comeback, no series number
+        return r.choice(BALLS_HIT).format(t=title, n=hit_n) + '\n' + ' '.join(escape_tags(r, title))
     txt = r.choice(BALLS if variant == 'balls' else BRUV).format(t=title) if title else r.choice(BALLS_NO if variant == 'balls' else BRUV_NO)
     if part: txt = f'part {part} · ' + txt
     return txt + '\n' + ' '.join(escape_tags(r, title))

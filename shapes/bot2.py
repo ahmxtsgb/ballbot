@@ -22,7 +22,7 @@ ACC = os.environ.get('CUBE_ACCOUNT_ID' if CUBE else 'BATTLE_ACCOUNT_ID', '')
 TIMES = os.environ.get('CUBE_TIMES' if CUBE else 'BATTLE_TIMES', '12:00 16:30 20:30' if CUBE else '13:00 17:30 21:30').split()
 MIX = not CUBE and FORMAT == 'countries' and os.environ.get('BATTLE_MIX', '1') == '1'   # B5 (23.12.): 2 rivalries + 1 country battle per day
 STYLE = os.environ.get('BATTLE_STYLE', 'parkour')    # triangletho since 23.12.: parkour race, no music (old looks: 'classic')
-SHORT_UNTIL = os.environ.get('SHORT_UNTIL', '2026-12-26')   # B3 (23.12.): cubethat's first slot = 14 s short version until this day
+SHORT_UNTIL = os.environ.get('SHORT_UNTIL', '2099-12-31')   # B5 (27.12.): cubethat's first slot (12:00) stays a 14 s short version (test B3 ended 26.12.)
 SHORT_LEN = float(os.environ.get('SHORT_LEN', '14'))
 NEXT_CTA = ['which battle next? 👇', 'comment if you guessed right 👇', 'comment the next battle 👇', 'did you guess right? 👇']
 NAME, ICON, PFX = ('cubethat', '🟪', 'cube_') if CUBE else ('triangletho', '🔺', '')
@@ -390,10 +390,10 @@ def run(mode='nightly'):
         try:
             t0 = time.time()
             if CUBE and FORMAT == 'duel':
-                short = mode == 'nightly' and i == 0 and day.isoformat() <= SHORT_UNTIL                 # B3: 3-day test with a short version
+                short = mode == 'nightly' and i == 0 and day.isoformat() <= SHORT_UNTIL                 # B5: 12:00 slot always short
                 res = duel.make(raw, seed, song=song, length=SHORT_LEN if short else None); cap = caption_duel(res, rnd, st)
                 title = f"{res['left']} vs {res['right']} · {res['color']} → {res['winner']} gewinnt" + (' (Comeback)' if res.get('comeback') else '')
-                if short: title += f' · ⏱ {SHORT_LEN:.0f}-s-Kurzversion (Test B3)'
+                if short: title += f' · ⏱ {SHORT_LEN:.0f}-s-Kurzversion '
             elif CUBE:
                 cmp = [rnd.choice(POOL[str(k)]) for k in range(6)]
                 res = merge.make(raw, 'cube', seed % 1000, cmp=cmp, song=song, variety=True); cap = caption_cube(cmp, rnd); title = cmp[-1][1]

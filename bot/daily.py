@@ -13,7 +13,8 @@ PART0 = {'balls': 35, 'bruv': 15}   # B4: series number of the next video (≈ n
 HOOKS = {'balls': ['WAIT FOR THE DROP', 'EVERY DROP HITS', 'WATCH THE TIMING'], 'bruv': ['CAN IT ESCAPE?', 'WAIT FOR THE DROP', 'WATCH THE TIMING']}
 END = ['COMMENT THE', 'NEXT SONG']
 OV_Y = {'balls': 0, 'bruv': 135}    # justliftbruv's HALO look has its 'ESCAPE / rings left' header up there -> texts a bit lower
-HIT_VIEWS, HIT_GAP = 50000, 10      # B2 (23.12.): a song whose justliftballs video got >= 50k views comes back after >= 10 days (new palette)
+HIT_VIEWS, HIT_GAP = 25000, 5       # B3 (27.12., was 50k/10 days): a song whose justliftballs video got >= 25k views comes back after >= 5 days (new palette)
+HIT_WEEK = 7                        # B3: at most one hit comeback per 7 days
 LOOKAHEAD = 15                      # B2: find out the titles of the next 15 songs before picking (Shazam), so named songs can go first
 
 
@@ -53,7 +54,9 @@ def known_first(st, k, hits, day):
     a former hit (>= HIT_VIEWS, last played >= HIT_GAP days ago) goes into the middle slot (20:30). Only reorders the queue."""
     q = st['queue']; named = [x for x in q if (song_by_id(st, x) or {}).get('title')]; unnamed = [x for x in q if x not in named]
     lim = (day - dt.timedelta(days=HIT_GAP)).isoformat(); hit = None
-    for sid, v in sorted(hits.items(), key=lambda kv: -kv[1]):
+    if (st.get('hit_last') or '0000') > (day - dt.timedelta(days=HIT_WEEK)).isoformat(): hits = {}     # B3: max 1 comeback per week
+    # B3: the most recent hit first (its wave is still running), then by views
+    for sid, v in sorted(hits.items(), key=lambda kv: ((song_by_id(st, kv[0]) or {}).get('last_used') or '', kv[1]), reverse=True):
         x = song_by_id(st, sid) or {}
         if (x.get('last_used') or '9999') <= lim and x.get('fails', 0) < 2 and sid not in q[:k + 2]: hit = sid; break
     plan = [unnamed[0]] if (unnamed and named) else []
@@ -61,6 +64,7 @@ def known_first(st, k, hits, day):
     plan += [x for x in named if x not in plan]; plan = plan[:k + 2]
     if len(plan) < k + 2: plan += [x for x in unnamed if x not in plan][:k + 2 - len(plan)]
     st['queue'] = plan + [x for x in q if x not in plan]
+    if hit: st['hit_last'] = day.isoformat()
     return hit
 
 
@@ -204,7 +208,8 @@ def run(test=False):
             s = songs[sid]; hh, mm = map(int, times[i % len(times)].split(':'))
             when = dt.datetime.combine(day, dt.time(hh, mm)) + (dt.timedelta(minutes=rnd.randint(*offs)) if v == 'bruv' else dt.timedelta(0))
             part = part0[v] + i; hook = random.Random(f'{tag}-{i}-{v}-hook').choice(HOOKS[v])
-            cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}', part=part)
+            cap = captions.make(v, s.get('title'), s.get('artist'), seed=f'{tag}-{i}-{v}', part=part,
+                                hit_n=(s.get('uses', 0) + 1) if (sid == hit and v == 'balls') else None)          # B3: 'part 2 – you asked'
             final = os.path.join(out_dir, f'{i + 1}_{NAMES[v]}_{sid}.mp4')
             for_tiktok(res['variants'][v]['video'], final, v, overlay=None if v in NO_TEXT else dict(part=part, hook=hook, end=END, y0=OV_Y.get(v, 0), dir=os.path.join(day_dir, v, sid, 'ov')))
             status = '🧪'
