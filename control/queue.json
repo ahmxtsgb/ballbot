@@ -344,5 +344,14 @@
   },
   "reason": "Ersatz für 20:30: 1 Duell-Video sofort, ohne Song, nur Soundeffekte",
   "approved": "Nutzer am 24.12. 20:02: 'ja' auf meine Frage 'Soll ich den heutigen 20:30-Post von cubethat (mit Song) löschen und sofort durch ein Video ohne Song ersetzen?'"
+ },
+ {
+  "id": "2026-12-27-b4-pause-triangletho",
+  "action": "pause",
+  "args": {
+   "bot": "triangletho"
+  },
+  "reason": "Analyse 25.12. B4 (geändert vom Nutzer): triangletho pausieren statt justproductslift",
+  "approved": "Nutzer am 27.12.: 'B2 B3 B4 aber pausier nicht den acc sondern triangletho B5 B7'"
  }
 ]
