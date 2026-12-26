@@ -105,5 +105,42 @@
    "url": "https://media.zernio.com/temp/1798241643112_553e31d357b0e836_dn03-dullahan-49s-tiktok.mp4",
    "sha256": "aa0a8bd6bdb1b9a5c210ca16f475c0c5c1ac300c01fd866e65b3439cc64701a2"
   }
+ },
+ {
+  "id": "dn04-perchta",
+  "titel": "Perchta",
+  "tag": "2026-12-27",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "Count the footsteps on your stairs tonight. One of them is too big 👣✂️\nThis is Perchta, an old winter legend from the Alps. For twelve nights after Christmas, one bowl belongs to her.\nWould you have touched it? 👇 (and look at the sleeve at the start 👀)\n#horrorstories #folklore #scarystories #christmas #creepy"
+   },
+   "youtube": {
+    "titel": "If one footstep sounds too big, don't open your eyes | Perchta, Austria",
+    "text": "If one footstep on your stairs sounds bigger than the other, don't open your eyes. In the Alps they call her Perchta. For twelve nights after Christmas she goes from house to house, with one foot far too big, and one bowl of porridge is hers. If somebody else eats it, she takes it back and leaves straw instead.\n\nBased on the old Alpine legend of Perchta, told in Austria and Bavaria for hundreds of years.\nLook at the sleeve in the first seconds. Did you see whose hand it was?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #christmas",
+    "tags": [
+     "perchta",
+     "frau perchta",
+     "austrian folklore",
+     "alpine legend",
+     "christmas horror",
+     "christmas witch",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "monster legends",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798296823309_c674d8852c24e746_dn04-perchta-youtube.mp4",
+   "sha256": "16ccfbc3390eef2fb2b1d7117dfaace097e6ae3e9f2d03fd7c7f54abed3e9d11"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798296823784_50998f880b2a8ffc_dn04-perchta-tiktok.mp4",
+   "sha256": "aa7a940e2e5d62b2550399d382726539e7e3c3f5f6a13f78aa42c618ba95cd9c"
+  }
  }
 ]
