@@ -353,5 +353,14 @@
   },
   "reason": "Analyse 25.12. B4 (geändert vom Nutzer): triangletho pausieren statt justproductslift",
   "approved": "Nutzer am 27.12.: 'B2 B3 B4 aber pausier nicht den acc sondern triangletho B5 B7'"
+ },
+ {
+  "id": "2026-12-27-b4-resume-triangletho",
+  "action": "resume",
+  "args": {
+   "bot": "triangletho"
+  },
+  "reason": "B4 rückgängig: triangletho wieder starten",
+  "approved": "Nutzer am 27.12.: 'b4 wieder starten sorry'"
  }
 ]
