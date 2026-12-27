@@ -216,5 +216,42 @@
    "url": "https://media.zernio.com/temp/1798383272253_55fc82e1a0e1f500_dn06-julkatze-tiktok.mp4",
    "sha256": "ea71ed6b58c7cf30304e6b62b8c7862d9b8d23204fb713683b7b9d7737d0bb02"
   }
+ },
+ {
+  "id": "dn07-babajaga",
+  "titel": "Baba Yaga",
+  "tag": "2026-12-28",
+  "platz": 2,
+  "texte": {
+   "tiktok": {
+    "text": "If a house in the forest has no door, it just has its back to you. And if something knocks inside, don't knock back 🤫🚪\nThis is Baba Yaga, the old witch from Russia. Her house walks on chicken legs.\nWould you knock back? One word 👇 (and look at the fence again when it starts over 👀)\n#horrorstories #folklore #scarystories #babayaga #creepy"
+   },
+   "youtube": {
+    "titel": "If a house in the forest has no door, don't knock back | Baba Yaga, Russia",
+    "text": "If a house in the forest has no door, it just has its back to you. And if something knocks inside, don't knock back. In Russia they tell of Baba Yaga, the witch with iron teeth. Her house walks on chicken legs, her fence is made of bones, and only one post is always empty.\n\nBased on old Russian folk tales about Baba Yaga, first written down in 1755.\nThe end leads straight back to the beginning. Look at the fence the second time: did you see what is hanging there?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #babayaga",
+    "tags": [
+     "baba yaga",
+     "russian folklore",
+     "slavic folklore",
+     "slavic mythology",
+     "witch horror",
+     "chicken leg house",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "monster legends",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798385351577_dfb7423abc432ab9_dn07-babajaga-youtube.mp4",
+   "sha256": "e541589fc4fd44f68486b7e82843cdb9a5e8538e8b86686b2c3d0044375223e3"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798385352060_fe116a22c7b2a720_dn07-babajaga-tiktok.mp4",
+   "sha256": "48ed584be6ecb055f4eadfe5fccf708e4cb237719d5d22f5629051e0ec7bbd2c"
+  }
  }
 ]
