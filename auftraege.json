@@ -179,5 +179,42 @@
    "url": "https://media.zernio.com/temp/1798298622502_6f00d6c178f34262_dn05-tiktik-tiktok.mp4",
    "sha256": "21934c161bb3e9305c471d87621bc79ef9b0c4bcabd22ba48cae7f90f6d7f3a6"
   }
+ },
+ {
+  "id": "dn06-julkatze",
+  "titel": "Yule Cat",
+  "tag": "2026-12-28",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "If something purrs outside your window tonight, check your socks 🧦🐈‍⬛\nThis is the Yule Cat, an old Christmas legend from Iceland. It is as big as a house, and it eats anyone who got nothing new to wear.\nDid you get socks this Christmas? One word 👇 (and look at the heel of the sock 👀)\n#horrorstories #folklore #scarystories #iceland #creepy"
+   },
+   "youtube": {
+    "titel": "If something purrs outside tonight, check your socks | Yule Cat, Iceland",
+    "text": "If something purrs outside your window tonight, look at what you're wearing. In Iceland they tell of the Yule Cat, a black cat as big as a house. At Christmas it looks into every window. New clothes, and it walks on. Nothing new, and it eats you. Suddenly socks are the best Christmas gift of all.\n\nBased on the old Icelandic legend of the Yule Cat (Jólakötturinn), written down in 1862.\nLook at the heel of the sock the first time you see it. Did you notice?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #iceland",
+    "tags": [
+     "yule cat",
+     "jolakotturinn",
+     "icelandic folklore",
+     "iceland christmas",
+     "christmas horror",
+     "christmas monster",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "monster legends",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798383271671_ef718b81171ce2a9_dn06-julkatze-youtube.mp4",
+   "sha256": "f4fc8e51edff265a01ccac76f42f15c645f78e70bbce1b8106cf48fd25b6da04"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798383272253_55fc82e1a0e1f500_dn06-julkatze-tiktok.mp4",
+   "sha256": "ea71ed6b58c7cf30304e6b62b8c7862d9b8d23204fb713683b7b9d7737d0bb02"
+  }
  }
 ]
