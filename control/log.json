@@ -395,5 +395,15 @@
   "at": "2026-12-27T01:00",
   "ok": true,
   "result": "triangletho pausiert (Zeitplan aus)"
+ },
+ {
+  "id": "2026-12-27-b4-resume-triangletho",
+  "action": "resume",
+  "args": {
+   "bot": "triangletho"
+  },
+  "at": "2026-12-27T01:15",
+  "ok": true,
+  "result": "triangletho läuft wieder (Zeitplan an)"
  }
 ]
