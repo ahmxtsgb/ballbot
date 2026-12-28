@@ -253,5 +253,42 @@
    "url": "https://media.zernio.com/temp/1798385352060_fe116a22c7b2a720_dn07-babajaga-tiktok.mp4",
    "sha256": "48ed584be6ecb055f4eadfe5fccf708e4cb237719d5d22f5629051e0ec7bbd2c"
   }
+ },
+ {
+  "id": "dn08-vodnik",
+  "titel": "Vodník",
+  "tag": "2026-12-29",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "If you find a cup upside down tonight, don't lift it 🤫 Even if something taps inside.\nThis is the Vodník, an old water spirit from Czechia. He keeps every soul he drowns under a porcelain cup.\nWould you lift it? One word 👇 (and look at what's sticking out under the cup in the first second 👀)\n#horrorstories #folklore #scarystories #czech #creepy"
+   },
+   "youtube": {
+    "titel": "If you find a cup upside down tonight, don't lift it | Vodník, Czechia",
+    "text": "If you find a cup upside down tonight, don't lift it. Even if something taps inside. In Czechia they tell of the Vodník, a green man who lives in rivers and mill ponds. You can recognise him by his coat, because it never stops dripping. He keeps the souls of the drowned under porcelain cups, and when somebody lifts one, the soul escapes as a bubble. But whose rule was that at the beginning?\n\nBased on the old Czech legend of the Vodník, known from Karel Jaromír Erben's ballad from 1853.\nThe end leads straight back to the beginning. Look at the cup in the first second again: who is tapping?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #czech",
+    "tags": [
+     "vodnik",
+     "czech folklore",
+     "slavic folklore",
+     "slavic mythology",
+     "water goblin",
+     "prague legend",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "monster legends",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798470026683_699bf1c25f179dea_dn08-vodnik-youtube.mp4",
+   "sha256": "5b425b2a9ecee0be5b2b8489ad7fdb363321cdd8b584ec7b7fa0d19920d9f44e"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798470027303_d06691b46be52e7f_dn08-vodnik-tiktok.mp4",
+   "sha256": "d53e34fe671ac2183833674545c841a4a21a4aed833f86ed18397e03bf50ff01"
+  }
  }
 ]
