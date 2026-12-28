@@ -290,5 +290,42 @@
    "url": "https://media.zernio.com/temp/1798470027303_d06691b46be52e7f_dn08-vodnik-tiktok.mp4",
    "sha256": "d53e34fe671ac2183833674545c841a4a21a4aed833f86ed18397e03bf50ff01"
   }
+ },
+ {
+  "id": "dn09-cucuy",
+  "titel": "El Cucuy",
+  "tag": "2026-12-29",
+  "platz": 2,
+  "texte": {
+   "tiktok": {
+    "text": "If you know this song, don't finish it 🤫🎶\nThis is El Cucuy, the bogeyman from Mexico. He can be any shadow in your room, and he only takes kids who are still awake.\nHe's hiding in almost every shot, look for three little holes 👀 How many did you find? 👇\n#horrorstories #folklore #scarystories #mexico #elcucuy"
+   },
+   "youtube": {
+    "titel": "If you know this song, don't finish it | El Cucuy, Mexico",
+    "text": "If you know this song, don't finish it. In Mexico it's a lullaby and a warning at the same time. El Cucuy has no face of his own, he can be any shadow in your room, and he only takes children who are still awake. Lupe's grandma always stopped before the last line. One night she stopped, and the closet went on.\n\nBased on the old legend of El Cucuy, also known as El Coco. People have been singing about him since the 1600s.\nHe is hiding in almost every shot, look for three little holes. And you just finished the song in your head, didn't you?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #mexico",
+    "tags": [
+     "el cucuy",
+     "cucuy",
+     "el coco",
+     "mexican folklore",
+     "mexican legends",
+     "leyendas mexicanas",
+     "scary lullaby",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798471947379_d97dc41870c53e82_dn09-cucuy-youtube.mp4",
+   "sha256": "ad97607e12f18f1382f3a41da486b220909aed1703044dd6eeac0e7ec50162b9"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798471947966_e54651da73b2dc6c_dn09-cucuy-tiktok.mp4",
+   "sha256": "2b99cd45b33683c1c19b78cbd8b4a1a91cdfa498d033896ec44b3dee51b73434"
+  }
  }
 ]
