@@ -327,5 +327,42 @@
    "url": "https://media.zernio.com/temp/1798471947966_e54651da73b2dc6c_dn09-cucuy-tiktok.mp4",
    "sha256": "2b99cd45b33683c1c19b78cbd8b4a1a91cdfa498d033896ec44b3dee51b73434"
   }
+ },
+ {
+  "id": "dn11-chassegalerie",
+  "titel": "Chasse-galerie",
+  "tag": "2026-12-31",
+  "platz": 2,
+  "texte": {
+   "tiktok": {
+    "text": "If you hear paddles in the sky tonight, don't wave 🛶🌕\nThis is the Chasse-galerie, the flying canoe from Québec. On New Year's Eve it carries lumberjacks home, but the devil has rules.\nWe were eight in that canoe. Did you spot number nine before I did? 👀👇\n#horrorstories #folklore #scarystories #quebec #newyearseve"
+   },
+   "youtube": {
+    "titel": "If you hear paddles in the sky tonight, don't wave | Chasse-galerie, Québec",
+    "text": "If you hear paddles in the sky tonight, don't wave. In Québec they call it the Chasse-galerie, the flying canoe. On New Year's Eve, homesick lumberjacks make a deal with the devil and paddle home through the air. He has three rules: don't swear, don't touch the cross on a church tower, and be back before six in the morning. We were eight. We kept every rule. But my little sister waved.\n\nBased on the old French-Canadian legend of the Chasse-galerie, written down by Honoré Beaugrand in the 1890s. The little sister is our own twist.\nLook closely when the canoe lands. Somebody is already sitting in the back.\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #quebec",
+    "tags": [
+     "chasse galerie",
+     "flying canoe",
+     "quebec legend",
+     "canadian folklore",
+     "new years eve horror",
+     "devil legend",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "creepy stories",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798643134100_31e0d4290e988d0d_dn11-chassegalerie-youtube.mp4",
+   "sha256": "1ed481c032dc90d9362a03fb236825f62aaaa419c195e97d736cb3a335ad303d"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798643134821_462818a6a3bb629e_dn11-chassegalerie-tiktok.mp4",
+   "sha256": "9406c42b9684e819318610149f7c4b77773a53cbc852265d18560f74ac0eeb0d"
+  }
  }
 ]
