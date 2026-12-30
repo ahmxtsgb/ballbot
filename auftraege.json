@@ -364,5 +364,42 @@
    "url": "https://media.zernio.com/temp/1798643134821_462818a6a3bb629e_dn11-chassegalerie-tiktok.mp4",
    "sha256": "9406c42b9684e819318610149f7c4b77773a53cbc852265d18560f74ac0eeb0d"
   }
+ },
+ {
+  "id": "dn10-marilwyd",
+  "titel": "Mari Lwyd",
+  "tag": "2026-12-31",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "If a dead horse knocks tonight, answer in rhyme 🐴🕯️\nThis is the Mari Lwyd from Wales, a real horse skull under a white sheet. At New Year it goes from door to door, and if you run out of rhymes, it comes in.\nIt asks: \"Did you lock the back door, too?\" Quick, what rhymes? 👇\n#horrorstories #folklore #scarystories #wales #marilwyd"
+   },
+   "youtube": {
+    "titel": "If a dead horse knocks tonight, answer in rhyme | Mari Lwyd, Wales",
+    "text": "If a dead horse knocks tonight, answer in rhyme. In Wales, around Christmas and New Year, the Mari Lwyd goes from door to door: a horse's skull with ribbons and glass eyes under a long white sheet. It gives you a line, you give one back. Whoever runs out of rhymes has to let it in. We did well for two rounds. Then it asked about the back door.\n\nBased on the real Welsh custom of the Mari Lwyd, first written down in 1800 and still alive today. In real life there is a friendly neighbor under the sheet. In our story there wasn't.\nWhat would you have answered? \"Did you lock the back door, too?\"\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #wales",
+    "tags": [
+     "mari lwyd",
+     "welsh folklore",
+     "wales",
+     "horse skull",
+     "new year tradition",
+     "rhyme battle",
+     "christmas horror",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798644120052_ec08e13811d4e8f3_dn10-marilwyd-youtube.mp4",
+   "sha256": "5f4659cc2e124e36dbd0322eb72b6ce9c19d3800cef1877355c494a5a6b8e1a0"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798644120470_946ba20c00e7a63e_dn10-marilwyd-tiktok.mp4",
+   "sha256": "eba59bce02557baa0c97f53b6bb3552d9e8dd4585ea2c32dcf16802cc0e92ddd"
+  }
  }
 ]
