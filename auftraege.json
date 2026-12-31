@@ -401,5 +401,42 @@
    "url": "https://media.zernio.com/temp/1798644120470_946ba20c00e7a63e_dn10-marilwyd-tiktok.mp4",
    "sha256": "eba59bce02557baa0c97f53b6bb3552d9e8dd4585ea2c32dcf16802cc0e92ddd"
   }
+ },
+ {
+  "id": "dn12-ankou",
+  "titel": "Ankou",
+  "tag": "2027-01-01",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "If a bell strikes midnight tonight, count. One of the twelve strokes isn't the bell 🔔🕯️\nThis is the Ankou from Brittany, France. The last one to die each year has to drive the death cart through the next.\nWhich stroke was the wrong one? Just the number 👇 (watch the candles 👀)\n#horrorstories #folklore #scarystories #newyear #creepy"
+   },
+   "youtube": {
+    "titel": "Count the bells. One of them isn't a bell | Ankou, Brittany",
+    "text": "If a bell strikes midnight tonight, count. In Brittany they say the last one to die each year becomes the Ankou and has to drive the creaking death cart until the next year is over. He is tall and thin, wears a wide felt hat, and his head turns like a weathervane so he can see the whole village at once. This year, nobody in our village had died. And he needed one before midnight.\n\nBased on the old Breton legend of the Ankou, written down by Anatole Le Braz in 1893. On the bone house of La Roche-Maurice he is carved in stone with the words \"Je vous tue tous\": I kill you all.\nWhich stroke wasn't the bell? Watch the candles and tell us the number.\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #newyear",
+    "tags": [
+     "ankou",
+     "brittany",
+     "breton folklore",
+     "french legend",
+     "new year horror",
+     "grim reaper",
+     "death cart",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798728450357_81dde4e7781a6e48_dn12-ankou-youtube.mp4",
+   "sha256": "84d794b494e0fb8f8724b0c1aaad3d98629171afa65a070e65719b512c0a617d"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798728450890_a4899c4fa9d350b0_dn12-ankou-tiktok.mp4",
+   "sha256": "62906525e275e22b445d12688a482ee88f4f312e855e9950389e6977c77f6739"
+  }
  }
 ]
