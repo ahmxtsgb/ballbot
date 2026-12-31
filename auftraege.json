@@ -438,5 +438,42 @@
    "url": "https://media.zernio.com/temp/1798728450890_a4899c4fa9d350b0_dn12-ankou-tiktok.mp4",
    "sha256": "62906525e275e22b445d12688a482ee88f4f312e855e9950389e6977c77f6739"
   }
+ },
+ {
+  "id": "dn13-baku",
+  "titel": "Baku",
+  "tag": "2027-01-01",
+  "platz": 2,
+  "texte": {
+   "tiktok": {
+    "text": "If you have a nightmare tonight, say it three times. Never four 🏮🏮🏮\nThis is the Baku from Japan, built from the leftovers of other animals. It eats bad dreams. And if it stays hungry, it eats the good ones too.\nWhat should it eat tonight? One word 👇\n#horrorstories #folklore #scarystories #japan #yokai"
+   },
+   "youtube": {
+    "titel": "Say it three times, never four | Baku, Japan",
+    "text": "If you have a nightmare tonight, say this three times: Baku, come eat my dream. Never four. In Japan they say the gods built the Baku from leftovers: an elephant's trunk, a bear's body, a tiger's paws, an ox's tail. It eats nightmares. But if it is still hungry, it eats everything else: the lanterns, the masks, the moon, your birthday, and what you want to be when you grow up.\n\nBased on the old Japanese legend of the Baku, the dream eater. A child who wakes from a nightmare calls it three times, and people kept its picture by the bed. But the legend also warns that a Baku that stays hungry eats your hopes and wishes too. The part about the fourth call is our own.\nIn Japan the first dream of the new year is said to show how your year will go. So sleep well tonight.\nWhat should it eat? One word.\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #japan",
+    "tags": [
+     "baku",
+     "yokai",
+     "japanese folklore",
+     "japanese legend",
+     "dream eater",
+     "nightmare",
+     "japan",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798731028449_d4e78b562aca85db_dn13-baku-youtube.mp4",
+   "sha256": "18ea053dd915dc720da144c81e6d3fe66fbec3122bfecf5cbebf4a4da89fdb1b"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798731029037_c97eec92bd6682f5_dn13-baku-tiktok.mp4",
+   "sha256": "57ad3cc09b43b6bc177620b8a562c328e614e3d7b25fea1ac17500ab9062ad02"
+  }
  }
 ]
