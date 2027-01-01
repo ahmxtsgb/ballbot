@@ -475,5 +475,42 @@
    "url": "https://media.zernio.com/temp/1798731029037_c97eec92bd6682f5_dn13-baku-tiktok.mp4",
    "sha256": "57ad3cc09b43b6bc177620b8a562c328e614e3d7b25fea1ac17500ab9062ad02"
   }
+ },
+ {
+  "id": "dn14-tataduende",
+  "titel": "Tata Duende",
+  "tag": "2027-01-02",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "If a tiny old man asks to see your hands tonight, hide your thumbs 🤚🌙\nThis is Tata Duende, an old legend from Belize. He guards the jungle, he has no thumbs of his own... and he checks.\nBe honest: where is your thumb right now? 👇\n#horrorstories #folklore #scarystories #belize #creepy"
+   },
+   "youtube": {
+    "titel": "If a tiny old man asks to see your hands, hide your thumbs | Tata Duende, Belize",
+    "text": "If a tiny old man asks to see your hands tonight, hide your thumbs. In Belize they call him Tata Duende, Grandfather Goblin. He is as small as a child, wears a hat wider than a doorway, walks on feet that point backwards and guards the jungle and its animals. He has no thumbs. Show him only four fingers and he thinks you are one of his.\n\nBased on the old legend of Tata Duende, told by Maya, Mestizo and Creole families in Belize, where children still learn to hide their thumbs. For many Maya he is a good guardian of the forest, and people ask him for permission before they go in. The part about your phone is our own.\nDid you hide your thumbs in time?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #belize",
+    "tags": [
+     "tata duende",
+     "duende",
+     "belize",
+     "belize folklore",
+     "maya folklore",
+     "central american legend",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "creepy stories",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798815129620_bcda9c02014d5337_dn14-tataduende-youtube.mp4",
+   "sha256": "2a5ed3ac97f8d3cb83a307fa5df8b37a64e2e6b08a328f722c15133c7ff05a9e"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798815130055_ebf3b655debc95a0_dn14-tataduende-tiktok.mp4",
+   "sha256": "5274df5dc7439610b1d52a2abebfc714c512563bfe39fd810855133cae3c9d55"
+  }
  }
 ]
