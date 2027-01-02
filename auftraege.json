@@ -585,5 +585,41 @@
    "url": "https://media.zernio.com/temp/1798901686006_e5fecc7bfa50f47f_dn16-boggart-tiktok.mp4",
    "sha256": "295092da46550fddf99fcd34b37df1e100df7fd96fbbf684ad24d67d23720dd9"
   }
+ },
+ {
+  "id": "dn17-suzheny",
+  "titel": "Suzheny",
+  "tag": "2027-01-03",
+  "platz": 2,
+  "texte": {
+   "tiktok": {
+    "text": "If your screen goes black tonight, say this word before he reaches the glass 🪞🕯️\nThis is the Suzheny, “the promised one”, an old winter legend from Russia. Young women looked for him between two mirrors at midnight... and sometimes something else came down instead.\nDid you say it in time? Type the word 👇\n#horrorstories #folklore #scarystories #mirror #creepy"
+   },
+   "youtube": {
+    "titel": "If you put two mirrors face to face, someone starts walking | Suzheny, Russia",
+    "text": "If you put two mirrors face to face and light one candle, someone starts walking. Don't let him reach the glass. Only one word stops him: Chur.\n\nBased on an old Russian winter custom. In the days after Christmas, young women sat down at midnight between two mirrors with a candle and stared into the long corridor of reflections. They called for the suzheny, \"the promised one\", to see the man they would marry. It was said to be the most dangerous way to ask, because something else could come down the corridor wearing his face. Whoever saw him had to shout \"Chur!\" in time and throw a white towel over the mirror. The reflection that walks on its own, the mask and the third mirror in your hand are our own idea.\nDid you say it in time?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #mirror",
+    "tags": [
+     "suzheny",
+     "russian folklore",
+     "slavic folklore",
+     "mirror ritual",
+     "scary mirror",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "creepy stories",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798904353236_eb783048d9ac296e_dn17-suzheny-youtube.mp4",
+   "sha256": "ed9c8ede51529d272c956b1af410f53978ab928ff034af5cf80ea5580f8e001a"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798904353841_3a5fe4fab49e2f65_dn17-suzheny-tiktok.mp4",
+   "sha256": "99d0611d821477a30fb8b35fcef949de1d9a22862be7318cf646e227ef543fef"
+  }
  }
 ]
