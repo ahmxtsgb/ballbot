@@ -549,5 +549,41 @@
    "url": "https://media.zernio.com/temp/1798817077853_b343d88a09e5ddc5_dn15-langewapper-tiktok.mp4",
    "sha256": "b28751a86be5ebbac412c918d51064bccec73fdb79b0dd7dd0a2753198d021be"
   }
+ },
+ {
+  "id": "dn16-boggart",
+  "titel": "Boggart",
+  "tag": "2027-01-03",
+  "platz": 1,
+  "texte": {
+   "tiktok": {
+    "text": "If one sock keeps going missing, never give it a name 🧦👀\nThis is the Boggart, an old legend from Lancashire in the north of England. It hides in your house and takes things. And once it has a name... it never leaves.\nWhat would YOU have called it? 👇 (and look at its fingers again)\n#horrorstories #folklore #scarystories #england #creepy"
+   },
+   "youtube": {
+    "titel": "If one sock keeps going missing, never give it a name | Boggart, England",
+    "text": "If one sock keeps going missing, never give it a name. In the north of England they call it a boggart. It hides in your house, it pulls off your blanket, and it lays one cold hand on your face. Without a name it might still leave. With a name, it's family.\n\nBased on old legends from Lancashire and Yorkshire. People said a household boggart crawls into your bed at night, strips off the sheets and puts a cold, clammy hand on your face. An old Lancashire source warns never to name one, because then nobody can reason with it any more. And there is the old story of a family that moves away to get rid of theirs: a neighbour asks if they are leaving, and a voice from the butter churn answers, \"Aye, aye, we're flitting, you see.\" The socks, the spoons, the cat and Bob are our own idea.\nWhat would you have called it?\nTwo new monsters every day. Which country should we visit next?\n\n#shorts #horror #folklore #scarystories #england",
+    "tags": [
+     "boggart",
+     "english folklore",
+     "lancashire",
+     "yorkshire legend",
+     "house spirit",
+     "horror story",
+     "scary stories",
+     "folklore monsters",
+     "animated horror",
+     "creepy stories",
+     "dreadnamed"
+    ]
+   }
+  },
+  "video_youtube": {
+   "url": "https://media.zernio.com/temp/1798901685460_df986ed62546ba75_dn16-boggart-youtube.mp4",
+   "sha256": "423751c4eaa253a884b30bd7c2b2967fa1f8897c23044372ee8b48ff106590eb"
+  },
+  "video_tiktok": {
+   "url": "https://media.zernio.com/temp/1798901686006_e5fecc7bfa50f47f_dn16-boggart-tiktok.mp4",
+   "sha256": "295092da46550fddf99fcd34b37df1e100df7fd96fbbf684ad24d67d23720dd9"
+  }
  }
 ]
